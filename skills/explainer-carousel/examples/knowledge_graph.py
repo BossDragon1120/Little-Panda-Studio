@@ -3,8 +3,9 @@ then one infographic that names the key terms: node (entity), edge (relationship
 Dana wanted it funny enough that people like and save it, and the word "edges" on the slide.
 
 Look: "conspiracy-board" - a detective's corkboard. Things are pinned index cards, relationships are the
-red string between them, properties are yellow sticky notes. The example is a whodunit: who broke the glass
-in the kitchen? (It was the cat. It's always the cat.)
+red string between them, properties are yellow sticky notes. The example is a whodunit: who's after the
+mango smoothie on the cafe table? (It's the cat. It's always the cat.) Dana's photo (bg-cat-smoothie.jpg): a white
+cat beside a mango smoothie at a mountain cafe; with BG set it is the full-bleed background and the suspect's polaroids.
 Fonts: Anton heads, Permanent Marker for the handwritten string labels, Special Elite (typewriter) for case
 file labels, Inter body.
 
@@ -64,6 +65,20 @@ def base():
     return bg
 
 
+def snap(d, box, x, y, w, h):
+    """Paste a crop of Dana's photo (box in photo pixels) into the slide at (x, y), size w x h."""
+    p = os.environ.get('BG')
+    if not (p and os.path.exists(p)): return False
+    im = ImageOps.exif_transpose(Image.open(p)).convert('RGBA').crop(box)
+    s = max(w / im.width, h / im.height); im = im.resize((int(im.width * s) + 1, int(im.height * s) + 1), Image.LANCZOS)
+    l, t = (im.width - w) // 2, (im.height - h) // 2
+    d._image.paste(im.crop((l, t, l + w, t + h)), (int(x), int(y)))
+    return True
+
+
+CAT_FACE, SMOOTHIE = (180, 470, 490, 780), (505, 425, 755, 680)   # crops in Dana's cat + mango smoothie photo
+
+
 def pin(d, x, y, col=RED, r=13):
     d.ellipse((x - r + 3, y - r + 5, x + r + 3, y + r + 5), fill=(0, 0, 0, 90))
     d.ellipse((x - r, y - r, x + r, y + r), fill=col)
@@ -95,10 +110,13 @@ def glass(d, cx, cy, s=1.0, col=INK):
     d.line((cx - 30 * s, cy - 36 * s, cx - 8 * s, cy - 24 * s, cx - 18 * s, cy - 10 * s), fill=RED, width=int(4 * s))   # crack
 
 
-def card(d, cx, cy, w, h, title, sub=None, icon=None):
+def card(d, cx, cy, w, h, title, sub=None, icon=None, photo=None):
+    """An index card (or a polaroid, when photo is a crop box of Dana's photo) pinned to the board."""
     x0, y0 = cx - w / 2, cy - h / 2
     d.rectangle((x0 + 5, y0 + 8, x0 + w + 5, y0 + h + 8), fill=(0, 0, 0, 60))
     d.rectangle((x0, y0, x0 + w, y0 + h), fill=CARD, outline=(214, 204, 184), width=2)
+    foot = 76 if sub else 52
+    if photo and snap(d, photo, x0 + 12, y0 + 12, w - 24, h - 24 - foot): icon = None
     if icon: icon(d, cx, cy - 16, 0.62)
     T(d, (cx, y0 + h - (52 if sub else 30)), title, fit(D, title, w - 20, 34), INK, 1, 'mm')
     if sub: T(d, (cx, y0 + h - 20), sub, TY(22), FADE, 1, 'mm')
@@ -137,7 +155,7 @@ def s_hook(d, t):
     for ln, col in rows:
         T(d, (L, y), ln, fh, col, 1); y += fh.size + 12
     # the suspect's mugshot, pinned beside the punchline
-    card(d, 860, y + 190, 280, 300, 'SUSPECT #1', 'alibi: none', lambda d_, x, y_, s: cat(d_, x, y_ - 16, 1.45))
+    card(d, 840, y + 200, 320, 380, 'SUSPECT #1', 'alibi: none', lambda d_, x, y_, s: cat(d_, x, y_ - 16, 1.45), CAT_FACE)
     T(d, (L, y + 70), 'Pins.', S(60, 700), INK, 1)
     T(d, (L, y + 144), 'Red string.', S(60, 700), INK, 1)
     T(d, (L, y + 218), 'One very', S(60, 800), RED, 1)
@@ -150,26 +168,26 @@ def s_hook(d, t):
 
 def s_info(d, t):
     T(d, (L, 336), 'KNOWLEDGE GRAPHS, EXPLAINED', TY(30), FADE, 1, 'lm')
-    ft = fit(D, 'WHO BROKE THE GLASS?', R - L, 104)
-    T(d, (L, 372), 'WHO BROKE THE ', ft, INK, 1); T(d, (L + tw('WHO BROKE THE ', ft), 372), 'GLASS?', ft, RED, 1)
+    ft = fit(D, "WHO'S AFTER THE SMOOTHIE?", R - L, 104)
+    T(d, (L, 372), "WHO'S AFTER THE ", ft, INK, 1); T(d, (L + tw("WHO'S AFTER THE ", ft), 372), 'SMOOTHIE?', ft, RED, 1)
     # the board: four things (nodes), three strings (edges), one sticky note (property)
     yA, yB = 620, 830
-    cw, ch = 210, 170
-    cA, cK, cG, cY = (190, yA), (540, yB), (890, yA), (190, yB + 10)
-    string(d, cA, cK, 'was in', 0.66, 0)
-    string(d, cG, cK, 'was in', 0.66, 0)
+    cw, ch = 220, 200
+    cA, cK, cG, cY = (190, yA), (540, yB), (890, yA), (190, yB + 30)
+    string(d, cA, cK, 'sits on', 0.66, 0)
+    string(d, cG, cK, 'sits on', 0.66, 0)
     string(d, cA, cY, 'ignores', 0.55, 0)
-    card(d, *cA, cw, ch, 'MR. WHISKERS', None, lambda d_, x, y_, s: cat(d_, x, y_ - 4, 0.9))
-    card(d, *cG, cw, ch, 'THE GLASS', None, lambda d_, x, y_, s: glass(d_, x, y_ - 6, 1.0))
-    card(d, *cK, cw, 120, 'KITCHEN', '3:12 AM')
-    card(d, *cY, cw, 110, 'YOU', 'asleep')
-    sticky(d, 300, 520, ('age: 7', 'alibi: none'), 200)
+    card(d, *cA, cw, ch, 'MR. WHISKERS', None, lambda d_, x, y_, s: cat(d_, x, y_ - 4, 0.9), CAT_FACE)
+    card(d, *cG, cw, ch, 'MANGO SMOOTHIE', None, lambda d_, x, y_, s: glass(d_, x, y_ - 6, 1.0), SMOOTHIE)
+    card(d, *cK, cw, 120, 'CAFE TABLE', 'scene of the crime')
+    card(d, *cY, cw, 110, 'YOU', 'on your phone')
+    sticky(d, 314, 510, ('fur: white', 'alibi: none'), 210)
     # glossary
     f, fb = S(42, 500), S(42, 800)
-    rows = (('NODE', '(entity)', 'A thing on the board: the cat, the glass, you.'),
-            ('EDGE', '(relationship)', 'The red string between two things: "was in", "ignores".'),
-            ('PROPERTY', '', 'A sticky note on one thing: age 7, alibi none.'),
-            ('TRIPLE', '', 'One fact = thing + edge + thing: cat, was in, kitchen.'))
+    rows = (('NODE', '(entity)', 'A thing on the board: the cat, the smoothie, you.'),
+            ('EDGE', '(relationship)', 'The red string between two things: "sits on", "ignores".'),
+            ('PROPERTY', '', 'A sticky note on one thing: fur white, alibi none.'),
+            ('TRIPLE', '', 'One fact = thing + edge + thing: cat, sits on, table.'))
     y = 940
     for term, alt, body in rows:
         T(d, (L, y), term, D(52), RED, 1)
@@ -179,7 +197,7 @@ def s_info(d, t):
     vb = "AI follows the edges to answer questions. Google Search has used one since 2012."
     fv = S(38, 600); vl = wrap(vb, fv, R - L - 56); y0 = y + 12; h = 98 + len(vl) * 46 + 10
     d.rectangle((L, y0, R, y0 + h), outline=RED, width=5)
-    T(d, (L + 28, y0 + 48), 'VERDICT: IT WAS THE CAT.', D(56), RED, 1, 'lm')
+    T(d, (L + 28, y0 + 48), 'VERDICT: IT WILL BE THE CAT.', D(56), RED, 1, 'lm')
     for k, ln in enumerate(vl): T(d, (L + 28, y0 + 92 + k * 46), ln, fv, INK, 1)
     T(d, (L, y0 + h + 30), 'SOURCES: GOOGLE 2012 · W3C RDF', M(22, 700), FADE, 1, 'lm')
     assert y0 + h + 46 < BOX[3], y0 + h + 46
