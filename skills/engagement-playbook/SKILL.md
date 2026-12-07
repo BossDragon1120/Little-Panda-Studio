@@ -26,6 +26,7 @@ Every post gets exactly one, chosen to fit the topic. Record it in the episode h
 How to find it: ask "what everyday drama, game or guessing moment could this idea star in?" Cats, pets, food, dating, office life, group chats and parents are reliably funny and relatable. Give the idea a character with a name (Mr. Whiskers, Pizza) when you can.
 
 ## 2. Make the hook a promise the swipe keeps
+- **The topic name is the biggest text on both slides** (e.g. KNOWLEDGE GRAPHS), with the joke or hook under it in smaller type. Fun gets the stop; the name tells people what they're learning. Model: the [knowledge graph cat post](../../episodes/ai-concepts/2026-12-06-007-knowledge-graph.md).
 - Slide 1 (or the first 2 seconds) is a **short teaser**: the hook, one line, a swipe prompt. No diagram, no answer.
 - Open a question the viewer wants closed: a whodunit, a guess, two answers that disagree, a surprising claim. Slide 2 pays it off in the first thing they read.
 - Write it with `tiktok-hook`; the `quiz`, `mystery` and `funny-scenario` patterns there pair with the devices above.
@@ -68,6 +69,7 @@ If the on-screen hook differs from the title, give it in a second code block.
 - [ ] No unexplained jargon; full sentences, not clipped fragments.
 
 **Layout** (Dana's rules)
+- [ ] The topic name is the largest text on slide 1 and slide 2.
 - [ ] Body text on a dense info slide is about **42 px or larger** on the 1080×1920 canvas; if it doesn't fit, cut words or add a slide.
 - [ ] The panel sits centered in TikTok's safe band; nothing under the caption area or the right-hand buttons.
 - [ ] Clutter in the photo is cropped or zoomed away, never covered by moving the panel.

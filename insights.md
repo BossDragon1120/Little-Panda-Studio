@@ -12,6 +12,6 @@ _Updated 2026-12-07 from [`metrics/2026-12-07.csv`](metrics/2026-12-07.csv): 17 
 5. **Nobody is commenting** (17 posts, 1 comment): captions haven't asked for anything. Every caption now ends with one easy ask (see `engagement-playbook`).
 
 ## Watching
-- **Humor and mystery posts** (knowledge-graph cat whodunit, embeddings dating app, RAG dog memo): the first posts built on the playbook. Compare their likes and comments with the 17 above once they're up.
+- **Humor and mystery posts** (knowledge-graph cat whodunit, posted 2026-12-07 as the model example; embeddings dating app, RAG dog memo): the first posts built on the playbook. Compare their likes and comments with the 17 above once they're up.
 - **Views:** add views from TikTok Studio to the next snapshot, so the analyst can tell whether low likes mean few viewers or posts that don't land.
 - **Carousel vs video:** needs the format of every post and views and saves per view before comparing.
