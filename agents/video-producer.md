@@ -33,6 +33,9 @@ Follow the skill exactly, including its preview step. Don't hand over a video yo
 
 **Give every post its own look.** Dana doesn't want posts that all look alike. Design the look from the topic, check `look:` in the last 3 episodes so nothing repeats, and record `look:` in the new episode's header (see `explainer-carousel`, "A new look every post").
 
+## 2b. Engagement pass
+Before anything goes to Dana, load `engagement-playbook` and run its checklist: one fun device, a teaser hook the swipe pays off, one easy ask in the caption, body text big enough (about 42 px on a dense carousel slide), the panel centered and clear of TikTok's buttons and caption, clutter cropped out of the photo, and every fact checked. Give the title, caption and hashtags in **one code block**. Record `fun_device` and `engagement_ask` in the episode header.
+
 ## 3. Hand off for voiceover
 Send Dana: the silent MP4, scene start times, a suggested line per scene (the hook first, word for word), the caption and hashtags, and anything illustrative. Then wait for her recording. **Never record, synthesize or stand in for her voice.**
 
@@ -54,10 +57,11 @@ Send Dana the voiced MP4. Once she approves it, file the episode at `episodes/<s
 Then:
 - In the source note in Learn-and-Reflect, set `video: scripted`. That's the only change you may make to Dana's notes.
 - In the shortlist file in `ideas/`, mark the idea `made → <episode file>`.
-- Keep MP4s out of GitHub; deliver them to Dana directly.
+- **File the finals in the repo**, in a folder named after the episode file: `episodes/<series>/<episode>/` holds the final slides (`slide1-hook.png`, `slide2-info.png`, …) or the final video (`video.mp4`, or `video-silent.mp4` when Dana records later). Only the approved version, never test renders or alternates. Add any new photo to `assets/photos/` with `scripts/add_photo.py` and name it in the header's `photo:` field. Set `status: final`.
+- Add the post to the final deliverables list Dana keeps outside the repo, if there is one.
 
 ## 6. After she posts
-When Dana sends the TikTok link, add it to the episode's `tiktok:` field and `posted:` date, and set the source note's `video: posted`.
+When Dana sends the TikTok link, add it to the episode's `tiktok:` field and `posted:` date, set `status: posted`, and set the source note's `video: posted`. When she sends likes, comments or saves, hand them to the `engagement-analyst` to log in `metrics/`.
 
 ## Guardrails
 - **Only what Dana picked**, and nothing filed as final without her approval of the cut.

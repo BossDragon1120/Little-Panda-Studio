@@ -27,7 +27,14 @@ The learning inputs are the flywheel: every course I take and every book I read 
             └────────────────── engagement data shapes what gets made next ◀──────────────┘
 ```
 
-**Why split it up this way:** **agents** handle stages that run on their own, make decisions or call other pieces (scouting, picking topics, assembling, posting). **Skills** hold the house formats: how a Deal Decoded script is shaped, how an AI Vocab slide looks. Formats change often and agents change rarely, so keeping them apart means a format change never touches an agent.
+**Why split it up this way:** **agents** are the team (who does the work): they run on their own, make decisions and call other pieces (scouting, picking topics, producing, analysing). **Skills** are the prompts and recipes (how the work is done): how a Deal Decoded script is shaped, how a carousel looks, how a post earns likes. Formats and lessons change often and agents change rarely, so a new lesson goes into one skill and every agent that loads it picks it up.
+
+| Put it in… | When it's… | Examples |
+|---|---|---|
+| `agents/` | a role with a job and judgment, that decides what to do next | `topic-picker`, `video-producer`, `engagement-analyst` |
+| `skills/` | a reusable recipe or prompt: a format, a checklist, a house rule | `explainer-carousel`, `tiktok-hook`, `engagement-playbook` |
+| `insights.md` | what the numbers currently say (data, rewritten by the analyst) | "playful posts beat plain definitions" |
+| `episodes/` | finished work and its final files | slides, videos, captions, fact checks |
 
 ## Built for TikTok first
 Every format is designed for TikTok before any other platform:
@@ -42,7 +49,7 @@ Every format is designed for TikTok before any other platform:
 | Subject | Series | Input | What it is | Look |
 |---|---|---|---|---|
 | **Business** | [**Deal Decoded**](series/deal-decoded.md) | 📰 News | $1B+ M&A announcements explained for people who don't work in finance | Navy + lime |
-| **AI** | [**AI Vocab**](series/ai-vocab.md) | 📚 Notes | One AI term per video, in plain language | Same look as Course Explainers (first 10 used Golden Gate Bridge photos) |
+| **AI · Tech** | [**AI Concepts**](series/ai-concepts.md) (formerly AI Vocab) | 📚 Notes | One AI or tech idea per post, usually 2 slides (teaser + infographic), made fun: a whodunit, a dating app, a game screen | A fresh look every post, on my photos |
 | **AI · Tech · Business** | [**Course Explainers**](series/course-explainers.md) | 📚 Notes | The key ideas from a course module I just took | Frosted text panel over a dusk gradient, one animated diagram per idea |
 | **Any** | _Book series (name TBD)_ | 📖 Books | One idea from this month's book and what it changed in my thinking | |
 | **Tech** | _coming_ | 📰 / 📚 | _To be defined_ | |
@@ -53,15 +60,14 @@ Every format is designed for TikTok before any other platform:
 |---|---|---|---|---|
 | ① Input | [`deal-decoded-scout`](agents/deal-decoded-scout.md) | Agent | Deal Decoded | ✅ Running daily |
 | ① Input | [`topic-picker`](agents/topic-picker.md) | Agent | Course Explainers, Books, Podcasts | ✅ Built (suggests; I pick) |
-| ② Script | [`tiktok-hook`](skills/tiktok-hook) | Skill (shared) | Every series | ✅ Built |
-| ③ Slides | [`explainer-carousel`](skills/explainer-carousel) | Skill | Course Explainers, Books, Podcasts (swipe format) | ✅ Built |
+| ② Script | [`tiktok-hook`](skills/tiktok-hook) | Skill (shared) | Every series | ✅ Built (now with quiz, mystery and funny-scenario hooks) |
+| ②–③ Engage | [`engagement-playbook`](skills/engagement-playbook) | Skill (shared) | Every series | ✅ Built: fun device, easy ask, caption block, layout and honesty checks |
+| ③ Slides | [`explainer-carousel`](skills/explainer-carousel) | Skill | AI Concepts, Course Explainers, Books, Podcasts (swipe format) | ✅ Built |
 | ② Script | [`deal-decoded-script`](skills/deal-decoded-script) | Skill | Deal Decoded | ✅ Built |
-| ② Script | `ai-vocab-script` | Skill | AI Vocab | 🛠️ Planned |
 | ② Script | `course-explainer-script` | Skill | Course Explainers | 🛠️ Planned |
 | ③ Slides | `tiktok-format` | Skill (shared) | All slide builders | 🛠️ Planned |
 | ③ Slides + ④ Video | [`deal-decoded-video`](skills/deal-decoded-video) | Skill | Deal Decoded | ✅ Built (silent video; voiceover added by me) |
-| ③ Slides | `ai-vocab-slides` | Skill | AI Vocab | 🛠️ Planned |
-| ③ Slides + ④ Video | [`course-explainer-video`](skills/course-explainer-video) | Skill | Course Explainers, AI Vocab | ✅ Built (silent video; voiceover added by me) |
+| ③ Slides + ④ Video | [`course-explainer-video`](skills/course-explainer-video) | Skill | Course Explainers, Books | ✅ Built (silent video; voiceover added by me) |
 | ③–④ Produce | [`video-producer`](agents/video-producer.md) | Agent | All | ✅ Built (from my pick to a filed episode) |
 | ⑤ Publish | `tiktok-poster` | Agent | All | 💡 Idea |
 | ⑤ Learn | [`engagement-analyst`](agents/engagement-analyst.md) | Agent | All, plus topic-picker | ✅ Built (needs metrics) |
@@ -86,14 +92,16 @@ Every format is designed for TikTok before any other platform:
 ## Repo layout
 
 ```
-agents/            the team: scout, topic-picker, video-producer, (poster), engagement-analyst
-ideas/             topic-picker shortlists, one file per run
-metrics/           TikTok numbers, one snapshot file per reading
+agents/            the team (who): scout, topic-picker, video-producer, (poster), engagement-analyst
+skills/            the recipes and prompts (how): formats, hooks, engagement-playbook
+episodes/          the finished work: one .md per post (caption, sources, fact check) + a folder with its final slides or video
+assets/photos/     every photo used in a post, metadata stripped
+metrics/           TikTok numbers, one snapshot file per reading (engagement log)
+insights.md        what's working now (read by topic-picker and engagement-playbook)
 reports/           weekly engagement reports
-insights.md        what's working now (read by topic-picker)
-skills/            house formats (scripts and slides for each series)
+ideas/             topic-picker shortlists, one file per run
 series/            premise, look and status for each series
-episodes/          the finished work, one file per video with its theme and TikTok link (see episodes/README.md)
+scripts/           small helpers (add_photo.py)
 .claude-plugin/    plugin and marketplace manifests
 ```
 
@@ -106,6 +114,7 @@ episodes/          the finished work, one file per video with its theme and TikT
 - **Primary sources only.** Figures come from filings and press releases. If a number wasn't disclosed, it isn't shown.
 - **No panda on slides.** The name stays; the mascot doesn't appear on screen in any series.
 - **One format per series, kept in a skill**, so each series stays consistent and is easy to change in one place.
+- **Entertaining first, then clear.** Every post gets a fun device (humor, quiz, mystery, game) and an easy ask, because clear-but-plain posts earned 0–3 likes. See [`engagement-playbook`](skills/engagement-playbook/SKILL.md).
 
 ## About
 

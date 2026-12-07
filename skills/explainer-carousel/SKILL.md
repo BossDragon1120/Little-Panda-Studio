@@ -16,6 +16,9 @@ Why a separate format: swiping makes the viewer act on every slide, each slide c
 - Viewers can swipe or let the post auto-advance, usually with music Dana picks when she posts.
 - **TikTok covers parts of the screen:** the Following / For You row and search icon at the top, the like, comment and share buttons on the right, and the caption at the bottom. The renderer handles this: you lay a slide out in design coordinates (content above y = 1370 in the design), and it scales the whole text layer into the safe band x 64–944, y 410–1430 (the same band `deal-decoded-video` uses). Only the background reaches the edges. Never draw text outside the design box.
 
+## Make it fun first
+Before designing anything, load [`engagement-playbook`](../engagement-playbook/SKILL.md) and pick the post's **fun device** (humor, quiz, mystery, game, myth vs fact) and its **engagement ask**. Plain explainers have earned 0–3 likes; the game-screen post earned the most (see [`insights.md`](../../insights.md)). The look then grows out of the device: a dating app for embeddings, a conspiracy board for knowledge graphs, a stamped memo for RAG.
+
 ## Story shape
 | Slide | Job | Notes |
 |---|---|---|
@@ -49,7 +52,7 @@ Dana wants each post to look different and interesting, not a template repeated.
 4. **Fit the photo, when there is one.** Take the palette from the photo itself (sample its sky, water, stone, light), keep the photo's natural colours if they're good or duotone it if they fight the design, and put a dark plate behind any text that sits on a busy part of the picture. `multiplayer.py` shows both: `PALETTE=night` duotones, `PALETTE=cliffs` keeps a cliffs-and-water photo natural with teal, rust and sand pulled from it.
 5. **Record it:** `look: <short-name>` in the episode header (e.g. `look: player-select`).
 
-What stays the same on every post, whatever the look: the series label, the slide counter and progress, the swipe cue, the safe zones, a source line on every factual slide, body text at 36 px or larger with strong contrast, and the honesty rules below.
+What stays the same on every post, whatever the look: the series label, the slide counter and progress, the swipe cue, the safe zones, a source line on every factual slide, body text at 36 px or larger with strong contrast (**about 42 px or larger on the dense slide 2 of a 2-slide post**: Dana found 36–40 px too small on her phone), and the honesty rules below.
 
 ## How to make one
 1. **Confirm the inputs:** the idea, its source note in Learn-and-Reflect, and the hook Dana chose (if none, use `tiktok-hook` first).
@@ -58,11 +61,13 @@ What stays the same on every post, whatever the look: the series label, the slid
 4. **Render:** `python3 explainer_carousel.py examples/<slug>.py` writes `01.png …` and `sheet.png` (all slides side by side) to the output folder.
 5. **Look at every slide** at full size, not just the sheet: nothing overlapping, nothing cut off at the panel edge, nothing below y = 1370, and every arrow and character showing correctly. Fix and re-render until clean.
 6. **Check every word against the source note.** Each fact must be in the note or its listed sources. Dana's angle must come from her take; never write something she didn't say. If a slide needs a fact the note doesn't have, add the fact and its source to the note's research section first, and say so.
-7. **Hand off** the slides, the caption and 4–6 hashtags to Dana. Rendered slides stay out of GitHub (`examples/out/` is ignored). Put the caption and hashtags together in **one fenced code block** in the reply (and in the post's caption file), exactly as they should be pasted into TikTok, so Dana can copy it in one tap:
+7. **Hand off** the slides, the caption and 4–6 hashtags to Dana. Test renders stay out of GitHub (`examples/out/` is ignored); once Dana approves, the final slides are filed with the episode (see `video-producer`, step 5). Put the **title, description (caption text ending with the engagement ask) and hashtags** together in **one fenced code block** in the reply (and in the post's caption file), exactly as they should be pasted into TikTok, so Dana can copy it in one tap:
 
    ````
    ```
-   Your AI didn't change. The world did. 🧭
+   Why your AI gets worse over time 🧭
+
+   AI learns from the past. When the world changes, like it did during COVID, its answers slowly drift off course. Ever had an app get worse for no reason? Tell me which one 👇
 
    #AIConcepts #MachineLearning #AIExplained #TechTok #LearnOnTikTok #ArtificialIntelligence
    ```
@@ -94,4 +99,6 @@ Every photo used in a post lives in [`assets/photos/`](../../assets/photos/). Ad
 - [`examples/daemon.py`](examples/daemon.py): why your computer is full of daemons (myth-to-bust hook, physics diagram, myth vs fact).
 - [`examples/git.py`](examples/git.py): the tool behind GitHub is named after a British insult (surprising-fact hook, timeline, dictionary card).
 - [`examples/multiplayer.py`](examples/multiplayer.py): single-player vs multiplayer AI, look `player-select`: a video-game versus screen with a duotoned photo option.
+- [`examples/knowledge_graph.py`](examples/knowledge_graph.py): knowledge graph terms as a cat whodunit, look `conspiracy-board` (`fun_device: mystery`, tag-a-friend ask).
+- [`examples/embeddings.py`](examples/embeddings.py): embeddings + cosine similarity as a dating app for words, look `dating-app` (`fun_device: humor`, comment ask).
 - [`examples/drift.py`](examples/drift.py): AI drift as a 2-slide hook + infographic, look `nautical-chart`: "Your AI is an old map" analogy, a fully told COVID example, and a natural photo behind smoked glass (`PALETTE=auto` or `bar`).

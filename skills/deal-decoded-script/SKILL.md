@@ -38,7 +38,9 @@ Style: second person, short sentences, no jargon left unexplained, one idea per 
 Fields, in this order, skipping any that weren't disclosed: **Value & structure · Terms & premium · Ownership after · Customer overlap · Synergy targets · Scale · Leadership · Expected close & approvals**. End with: *Synergy targets are company projections.*
 
 ## 4. Caption and hashtags
-- Caption under ~300 characters, ending with `Deal card at the end 📌`.
+Load [`engagement-playbook`](../engagement-playbook/SKILL.md) and give the episode one fun device. A **quiz** suits deals well: "Guess what Sanofi paid before the deal card" in the hook, answered on the card.
+- Caption under ~300 characters, ending with one easy ask ("Guess the price in the comments before the deal card 👇") and then `Deal card at the end 📌`.
+- Give Dana the title, caption and hashtags in **one fenced code block**, in that order, ready to paste.
 - 6–9 hashtags, always including `#DealDecoded`, `#MergersAndAcquisitions` and both company names.
 
 ## 5. Output

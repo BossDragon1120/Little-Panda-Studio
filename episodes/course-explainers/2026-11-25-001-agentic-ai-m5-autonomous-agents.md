@@ -6,12 +6,21 @@ theme: ai                   # business | leadership | tech | ai | m&a
 date: 2026-11-25
 source: "Andrew Ng, Agentic AI (DeepLearning.AI), Module 5"
 hook_pattern: what-if
+format: video
+background: photo
+photo: "assets/photos/presidio-view.jpg"
+look: frosted
+length_s: 113
+fun_device: none
+engagement_ask: none
+status: posted
+posted: ""
 tiktok: ""                  # paste the TikTok link once posted
 ---
 
 # Agentic AI, Module 5: Patterns for autonomous agents
 
-Final video (kept outside the repo): `agentic-ai-m5-voiced.mp4` (1:53, 1080x1920, your voiceover, Presidio photo background).
+Final video: [`video.mp4`](2026-11-25-001-agentic-ai-m5-autonomous-agents/video.mp4) (1:53, 1080x1920, your voiceover, Presidio photo background).
 Rendered with the `course-explainer-video` skill: `skills/course-explainer-video/examples/agentic-ai-m5-autonomous-agents.py`.
 
 ## Voiceover as recorded

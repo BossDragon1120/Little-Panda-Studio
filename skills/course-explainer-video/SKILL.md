@@ -36,6 +36,9 @@ One idea per scene. Show it, don't list it: each scene needs a moving diagram, n
 ## Helpers you write scenes with
 `label(d, t, text)`, `title(d, t, text)`, `rise(...)` (fade-and-rise text), `para(...)` (wrapped text), `box(...)` (white card), `chip(...)`, `node(...)` (circle with a letter), `arrow(...)`, `check(...)`, `fit(font, text, maxw, size)` (shrinks to fit), `prog(t, start, dur)` (eased 0→1). Every scene is `def s_name(d, t)` where `t` is seconds into the scene and `d` draws on a transparent layer; pass the fade value `a` as the alpha to every draw call.
 
+## Make it land
+Before writing scenes, load [`engagement-playbook`](../engagement-playbook/SKILL.md) and choose one fun device for the video. For a video that usually means a **quiz** beat ("Pause: which pattern would you use here?", answered in the next scene), a running **funny scenario** (one character the patterns happen to), or a **game** framing (levels, a scoreboard). End on the cheat sheet with one easy comment ask, and hand Dana the title, caption and hashtags in one code block.
+
 ## Steps
 1. **Get the ideas.** If no hook was chosen yet, write one with the `tiktok-hook` skill first. Read the module note (in Learn-and-Reflect, or notes the creator pastes). Pick the 3–5 ideas that teach best. Put only claims from the notes on screen; mark any example you invent (sample code, sample steps, role names) as illustrative when you hand off.
 2. **Install fonts** (once per machine), same as `deal-decoded-video`:
