@@ -18,7 +18,7 @@ A hook is a promise. The viewer stays because the first line makes them want som
 
 1. **Find the tension.** Before writing, name in a few words what makes this idea interesting to an outsider: a surprise, a stake, a myth it breaks, a question people already have, or a way it shows up in their life. If you can't find one, say so; the idea may not be ready for a video.
 
-2. **Write 3 options, each with a different pattern** from the table below, so Dana gets a real choice rather than three versions of one line. For each option give:
+2. **Write 3 options, each with a different pattern** from the table below, so Dana gets a real choice rather than three versions of one line. For carousels the hook is slide 1, a short teaser: hook, one line, swipe prompt, nothing else. For each option give:
    - **Say:** the spoken line. Aim for 6–14 words and under about 3 seconds read aloud. A second short sentence is fine if it sets up the payoff.
    - **Show:** the on-screen text, 3–7 words. It must work with the sound off, because many people watch muted.
    - **Pattern:** which one it uses.
@@ -39,8 +39,13 @@ A hook is a promise. The viewer stays because the first line makes them want som
 | **Myth to bust** | A common belief the video corrects | "Nvidia isn't the only one making AI chips." |
 | **Count and promise** | A small, exact number of things the video delivers | "One business book says there are only seven ways. Here they are in 60 seconds." |
 | **Stakes** | What goes wrong, or what's at risk, if you miss this | "Reshuffle a sales team mid-launch and growth can stall." |
+| **Quiz** | Ask the viewer to guess; the next slide or beat reveals it | "Same question. Opposite answers. Which AI would you trust?" |
+| **Mystery** | A whodunit or puzzle the post solves | "AI thinks like a detective's conspiracy board. Pins. Red string. One very guilty cat." |
+| **Funny scenario** | Put the idea in a silly, relatable situation with characters | "AI runs a dating app for words. Who will Pizza match with?" |
 
-Every example except the myth comes from Dana's own Little Panda scripts (Sanofi → Insmed, 7 Powers, Agentic AI Module 5); they're the house voice. Patterns can combine (the Sanofi hook pairs a surprising fact with "your life"), but each option should lead with a different one.
+**Lead with play when you can.** Posts that read like a game, a joke or a puzzle have beaten straight definitions so far (see [`insights.md`](../../insights.md)), so at least one of the three options should use **quiz**, **mystery** or **funny scenario**, matched to the fun device chosen with [`engagement-playbook`](../engagement-playbook/SKILL.md). Clever never beats true: the checklist below still applies.
+
+The first seven examples come from Dana's own Little Panda scripts (Sanofi → Insmed, 7 Powers, Agentic AI Module 5); they're the house voice. Patterns can combine (the Sanofi hook pairs a surprising fact with "your life"), but each option should lead with a different one.
 
 ## Checklist
 
@@ -50,6 +55,7 @@ Every example except the myth comes from Dana's own Little Panda scripts (Sanofi
 - **Plain words.** No unexplained jargon. "Reflection pattern" needs a plain gloss; "agentic" usually does too.
 - **Starts strong.** The first three words carry meaning. Cut warm-ups: "Hey guys", "So", "In this video", "Today we're going to talk about".
 - **Works muted.** The on-screen text alone makes sense and creates curiosity.
+- **Fun, when it fits.** At least one option makes people smile, guess or want to know whodunit.
 - **Fair to people.** No mocking, fear-mongering or invented urgency. M&A synergies are hypotheses; a hook doesn't present them as fact.
 
 ## Weak hooks, and what's wrong with them
@@ -62,4 +68,4 @@ Every example except the myth comes from Dana's own Little Panda scripts (Sanofi
 | "The AI chip war is over." | Overclaims; not in any source | "Nvidia isn't the only one making AI chips." |
 
 ## Output
-For each option, in this order: **Say**, **Show**, **Pattern**, **Pays off by**. Then **Recommended:** the option and one sentence on why. When a script skill calls this skill, put the chosen hook in the script's Hook section and record its pattern in the episode header as `hook_pattern:`, using one of `surprising-fact`, `your-life`, `question`, `what-if`, `myth-to-bust`, `count-and-promise`, `stakes`, so engagement can later be compared by pattern.
+For each option, in this order: **Say**, **Show**, **Pattern**, **Pays off by**. Then **Recommended:** the option and one sentence on why. When a script skill calls this skill, put the chosen hook in the script's Hook section and record its pattern in the episode header as `hook_pattern:`, using one of `surprising-fact`, `your-life`, `question`, `what-if`, `myth-to-bust`, `count-and-promise`, `stakes`, `quiz`, `mystery`, `funny-scenario`, so engagement can later be compared by pattern.

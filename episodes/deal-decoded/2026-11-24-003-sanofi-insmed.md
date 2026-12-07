@@ -6,10 +6,19 @@ theme: m&a                  # business | leadership | tech | ai | m&a
 date: 2026-11-24
 source: "Sanofi 6-K and Insmed 8-K deal releases"
 hook_pattern: surprising-fact
+format: video
+background: gradient
+look: market-terminal
+fun_device: none
+engagement_ask: none
+status: final
+posted: ""
 tiktok: ""                  # paste the TikTok link once posted
 ---
 
 # Deal Decoded #003: Sanofi buys Insmed — talk track
+
+Silent video (for voiceover): [`video-silent.mp4`](2026-11-24-003-sanofi-insmed/video-silent.mp4)
 
 Video spec: [`skills/deal-decoded-video/examples/sanofi-insmed.json`](../../skills/deal-decoded-video/examples/sanofi-insmed.json)
 

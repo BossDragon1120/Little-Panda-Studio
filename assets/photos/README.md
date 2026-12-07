@@ -12,5 +12,15 @@ The script turns the photo the right way up, **removes all metadata** (including
 
 | Photo | Used in |
 |---|---|
+| `alhambra-street.jpg` | Silicon vs. optics, 2-slide post (AI Concepts #2) |
 | `bar-interior.jpg` | Daemon and Git carousels, photo versions (frosted look) |
+| `bar-string-lights.jpg` | Drift (AI Concepts #3) |
+| `cafe-bar-laptop.jpg` | ML toolbox still (AI Concepts #1) |
+| `cat-and-smoothie.jpg` | Knowledge graph cat whodunit (AI Concepts #7) |
+| `church-golden-hour.jpg` | Handoverism (AI Concepts #4) |
 | `cliffs-and-water.jpg` | Single-player vs multiplayer carousel (`PALETTE=cliffs`) |
+| `fort-mason-pier.jpg` | Post-quantum cryptography (AI Concepts #6) |
+| `mushrooms.jpg` | 7 Powers book explainer video |
+| `pink-dahlia.jpg` | Hobbling (AI Concepts #5) |
+| `presidio-view.jpg` | Agentic AI Module 5 video |
+| `victorian-house.jpg` | Post-quantum cryptography, alternate look (not posted) |

@@ -14,6 +14,8 @@ The temptation in this job is to find patterns that aren't there. A new account 
 - If posted videos are missing metrics, or the newest snapshot is more than a week old, tell Dana which videos need numbers and how to add them (see the `engagement-report` skill). Don't guess any value.
 - If you're asked to read the numbers from TikTok in Dana's browser, follow the **TikTok is read-only** rule in the `engagement-report` skill exactly: read her own analytics, nothing else.
 
+**Numbers from Dana in chat.** Dana often sends a quick list ("drift 3 likes, PQC 1 like 2 bookmarks"). Write it to a new `metrics/YYYY-MM-DD.csv` exactly as given (bookmarks = `saves`), with the `post` column in her words. When there are no views, rates can't be computed: compare raw likes, comments and saves, say so, and ask her for views from TikTok Studio next time.
+
 ## 2. Run the numbers
 Load the `engagement-report` skill and run its script, at least:
 1. the default report (latest snapshot), for the overall picture;
@@ -27,6 +29,7 @@ The script cuts by theme, series, hook pattern, length, weekday and month. Don't
 | Question | Cut | Why Dana cares |
 |---|---|---|
 | Does swiping beat watching? | format, compared on save %, share %, engagement % and follows / 1k (watch-time measures don't apply to carousels) | Dana's open question: carousels are faster to make, so if they land as well, she can post more |
+| Does fun beat plain? | fun_device and engagement_ask (`--by fun_device --by engagement_ask`), on likes, comments, saves and shares | Dana's bet since Dec 2026: humor, quizzes and mysteries earn more than straight explainers. This is the question that matters most right now |
 | Do my own photos help? | background (photo vs gradient), on the same measures | A cheap change to keep or drop |
 | Which topics should I make more of? | theme, series | Where to spend her learning and recording time |
 | Which openings work? | hook pattern | Feeds `tiktok-hook` and the picker |
@@ -69,7 +72,9 @@ One or two sentences: the most useful thing Dana should know this week.
 
 Label every finding: **strong** (consistent across measures, at least 5 videos per group), **moderate** (consistent, 3–4 per group) or **early signal** (fewer, or only one measure). Never call an early signal a trend.
 
-## 5. Update insights.md
+## 5. Update insights.md and the playbook
+When a finding about fun devices, hooks, asks or layout gets to **moderate** or stronger, update the "Why this exists" and the examples in `skills/engagement-playbook/SKILL.md` too, so the makers use it.
+
 Rewrite `insights.md` (root of this repo) so it holds only what's currently true: up to 5 findings with their strength and date, plus "Watching" items. The topic-picker reads this file, so keep it short and current, and remove findings that no longer hold.
 
 ## 6. Tell Dana

@@ -39,12 +39,13 @@ Rate each one roughly (strong / okay / weak) on:
 | **Is there a real hook?** | A surprise, a stake, a myth, a question people have. No tension, no video. |
 | **Does it carry Dana's angle?** | Her take, her integration experience, what changed her mind. That's what no other account has. |
 | **Does it balance the feed?** | Check the `theme:` of recent episodes; favor themes with fewer recent videos. |
+| **Can it be fun?** | Is there a joke, a guessing game, a whodunit or a game screen in it (see `engagement-playbook`)? Plain definitions have earned 0–1 likes; the playful post earned the most. An idea with no fun angle needs a very strong hook to make the list. |
 | **Does it fit what's working?** | Read `insights.md` (from the engagement analyst). Use its findings as a tiebreaker, weighted by how strong it says the evidence is. Never drop a good idea because of a weak signal. |
 
 Pick the **3–5 strongest** in a sweep, or the **1–3 strongest** for one note. Fewer is fine. If nothing qualifies, say so; a weak video costs more than no video.
 
 ## 3. Write hooks
-For each pick, load the `tiktok-hook` skill and write its options from the note and its sources. Keep the recommended hook first.
+For each pick, load `engagement-playbook` to choose its fun device and ask, then load `tiktok-hook` and write its options from the note and its sources (at least one quiz, mystery or funny-scenario hook). Keep the recommended hook first.
 
 ## 4. Pitch the shortlist
 Suggest a format for each idea. **Carousel** (`explainer-carousel`) suits ideas that break into clear beats or a list, myth-vs-fact, definitions and quick stories, and needs no voiceover. **Video** (`course-explainer-video`) suits ideas that need a process shown moving, or Dana's voice to land. Dana makes the final call.
@@ -56,6 +57,8 @@ Video ideas from your notes (<date>)
 
 1. <Working title>  ·  <theme>  ·  from <note title>
    Format: <video or carousel, and why in a few words>
+   Fun angle: <the fun device and the scene, e.g. "mystery: the cat whodunit">
+   Ask: <the one easy comment or tag ask>
    Why: <one line on why it would land>
    Hook: "<recommended Say line>"  [on screen: <Show text>]
    Other hooks: "<option 2>" / "<option 3>"
