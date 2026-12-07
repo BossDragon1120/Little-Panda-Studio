@@ -150,10 +150,13 @@ META = {'series': 'AI CONCEPTS', 'output': 'out/kg', 'base': base, 'chrome': chr
 
 def s_hook(d, t):
     T(d, (L, 350), 'CASE FILE: HOW AI CONNECTS THE DOTS', TY(32), FADE, 1, 'lm')
-    y = 400; rows = (("AI THINKS LIKE", INK), ("A DETECTIVE'S", INK), ("CONSPIRACY", RED), ("BOARD.", RED))
-    fh = min((fit(D, ln, R - L, 190) for ln, _ in rows), key=lambda f: f.size)
-    for ln, col in rows:
-        T(d, (L, y), ln, fh, col, 1); y += fh.size + 12
+    # "knowledge graph" is the point of the post, so it is the biggest thing on the slide
+    y = 396; big = min((fit(D, ln, R - L, 230) for ln in ('KNOWLEDGE', 'GRAPHS')), key=lambda f: f.size)
+    for ln in ('KNOWLEDGE', 'GRAPHS'):
+        T(d, (L, y), ln, big, RED, 1); y += big.size + 34
+    sm = min((fit(D, ln, R - L, 110) for ln in ("ARE AI'S CONSPIRACY", 'BOARD.')), key=lambda f: f.size)
+    for ln in ("ARE AI'S CONSPIRACY", 'BOARD.'):
+        T(d, (L, y), ln, sm, INK, 1); y += sm.size + 8
     # the suspect's mugshot, pinned beside the punchline
     card(d, 840, y + 200, 320, 380, 'SUSPECT #1', 'alibi: none', lambda d_, x, y_, s: cat(d_, x, y_ - 16, 1.45), CAT_FACE)
     T(d, (L, y + 70), 'Pins.', S(60, 700), INK, 1)
@@ -167,32 +170,33 @@ def s_hook(d, t):
 
 
 def s_info(d, t):
-    T(d, (L, 336), 'KNOWLEDGE GRAPHS, EXPLAINED', TY(30), FADE, 1, 'lm')
-    ft = fit(D, "WHO'S AFTER THE SMOOTHIE?", R - L, 104)
-    T(d, (L, 372), "WHO'S AFTER THE ", ft, INK, 1); T(d, (L + tw("WHO'S AFTER THE ", ft), 372), 'SMOOTHIE?', ft, RED, 1)
+    fk = fit(D, 'KNOWLEDGE GRAPHS', R - L, 150)
+    T(d, (L, 318), 'KNOWLEDGE GRAPHS', fk, RED, 1)
+    ft = fit(D, "THE CASE: WHO'S AFTER THE SMOOTHIE?", R - L, 60)
+    T(d, (L, 318 + fk.size + 14), "THE CASE: WHO'S AFTER THE SMOOTHIE?", ft, INK, 1)
     # the board: four things (nodes), three strings (edges), one sticky note (property)
-    yA, yB = 620, 830
-    cw, ch = 220, 200
+    yA, yB = 660, 850
+    cw, ch = 220, 190
     cA, cK, cG, cY = (190, yA), (540, yB), (890, yA), (190, yB + 30)
-    string(d, cA, cK, 'sits on', 0.66, 0)
-    string(d, cG, cK, 'sits on', 0.66, 0)
+    string(d, cA, cK, 'sits on', 0.5, 0)
+    string(d, cG, cK, 'sits on', 0.5, 0)
     string(d, cA, cY, 'ignores', 0.55, 0)
     card(d, *cA, cw, ch, 'MR. WHISKERS', None, lambda d_, x, y_, s: cat(d_, x, y_ - 4, 0.9), CAT_FACE)
     card(d, *cG, cw, ch, 'MANGO SMOOTHIE', None, lambda d_, x, y_, s: glass(d_, x, y_ - 6, 1.0), SMOOTHIE)
     card(d, *cK, cw, 120, 'CAFE TABLE', 'scene of the crime')
     card(d, *cY, cw, 110, 'YOU', 'on your phone')
-    sticky(d, 314, 510, ('fur: white', 'alibi: none'), 210)
+    sticky(d, 314, 556, ('fur: white', 'alibi: none'), 210)
     # glossary
     f, fb = S(42, 500), S(42, 800)
     rows = (('NODE', '(entity)', 'A thing on the board: the cat, the smoothie, you.'),
             ('EDGE', '(relationship)', 'The red string between two things: "sits on", "ignores".'),
             ('PROPERTY', '', 'A sticky note on one thing: fur white, alibi none.'),
             ('TRIPLE', '', 'One fact = thing + edge + thing: cat, sits on, table.'))
-    y = 940
+    y = 960
     for term, alt, body in rows:
         T(d, (L, y), term, D(52), RED, 1)
         if alt: T(d, (L, y + 66), alt, TY(28), FADE, 1)
-        y = max(para(d, DONE, 0, L + 240, y + 6, body, f, INK, R - L - 240, 52), y + 104) + 12
+        y = max(para(d, DONE, 0, L + 240, y + 6, body, f, INK, R - L - 240, 52), y + 104) + 8
     # verdict
     vb = "AI follows the edges to answer questions. Google Search has used one since 2012."
     fv = S(38, 600); vl = wrap(vb, fv, R - L - 56); y0 = y + 12; h = 98 + len(vl) * 46 + 10
