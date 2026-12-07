@@ -89,33 +89,44 @@ def pill(d, x, y, text, f, fg, bg, padx=26, h=None):
     return x + w
 
 
+def topic(d, y):
+    """EMBEDDINGS (biggest text on the slide) over + COSINE SIMILARITY, both in pink."""
+    big = fit(lambda z: F(z, 700), 'EMBEDDINGS', R - L, 190)
+    T(d, (L, y), 'EMBEDDINGS', big, PINK, 1)
+    sub = fit(lambda z: F(z, 700), '+ COSINE SIMILARITY', R - L, 110)
+    T(d, (L, y + big.size + 10), '+ COSINE SIMILARITY', sub, PINK, 1)
+    return big, sub
+
+
 def s_hook(d, t):
-    y = 360
-    for ln, col in (('AI RUNS A', INKC), ('DATING APP', PINK), ('FOR WORDS.', PINK)):
-        T(d, (L, y), ln, F(136, 700), col, 1); y += 150
+    # the topic is the point of the post, so it is the biggest thing on the slide (Dana's rule, 2026-12-07)
+    big, sub = topic(d, 330)
+    y = 330 + big.size + sub.size + 34
+    T(d, (L, y), "= AI's dating app for words.", fit(lambda z: F(z, 600), "= AI's dating app for words.", R - L, 66), INKC, 1)
+    y += 130
     # profile card: PIZZA, looking for love
-    cx0, cy0, cx1, cy1 = L, y + 50, R, y + 520
+    cx0, cy0, cx1, cy1 = L, y, R, y + 440
     d.rounded_rectangle((cx0 + 6, cy0 + 12, cx1 + 6, cy1 + 12), 40, fill=(240, 210, 222))
     d.rounded_rectangle((cx0, cy0, cx1, cy1), 40, fill=SOFT, outline=(246, 196, 214), width=4)
     # a cartoon pizza slice as the profile picture
-    px, py = cx0 + 60, cy0 + 60
-    d.polygon(((px, py + 20), (px + 260, py + 20), (px + 130, py + 300)), fill=(255, 196, 84))
+    px, py = cx0 + 60, cy0 + 50
+    d.polygon(((px, py + 20), (px + 260, py + 20), (px + 130, py + 290)), fill=(255, 196, 84))
     d.rounded_rectangle((px - 10, py, px + 270, py + 48), 24, fill=(214, 140, 60))
     for ox, oy in ((70, 90), (170, 100), (125, 170), (110, 240)):
         d.ellipse((px + ox - 22, py + oy - 22, px + ox + 22, py + oy + 22), fill=(214, 60, 48))
     tx = cx0 + 380
-    T(d, (tx, cy0 + 70), 'Pizza, 7', F(76, 700), INKC, 1)
-    T(d, (tx, cy0 + 160), '1 mile away · cheesy', S(38, 500), GREY, 1)
-    para(d, DONE, 0, tx, cy0 + 220, 'Into: parties, Friday nights, being shared. Looking for my perfect match.', S(38, 600), INKC, cx1 - tx - 40, 50)
+    T(d, (tx, cy0 + 50), 'Pizza, 7', F(72, 700), INKC, 1)
+    T(d, (tx, cy0 + 136), '1 mile away · cheesy', S(38, 500), GREY, 1)
+    para(d, DONE, 0, tx, cy0 + 194, 'Into: parties, Friday nights, being shared. Looking for my perfect match.', S(38, 600), INKC, cx1 - tx - 40, 50)
     # swipe buttons
     by = cy1 - 6
     for bx, kind in ((cx0 + 330, 'x'), (cx1 - 330, 'h')):
         d.ellipse((bx - 62, by - 62, bx + 62, by + 62), fill=CARDW, outline=(240, 200, 214), width=4)
         if kind == 'x': xmark(d, bx, by, 24, GREY, 10)
         else: heart(d, bx, by + 2, 32, PINK)
-    yb = cy1 + 96
-    T(d, (L, yb), 'Who will Pizza match with?', F(60, 600), INKC, 1)
-    yb += 96; assert yb + 96 < BOX[3] - 20, yb
+    yb = cy1 + 120
+    T(d, (L, yb), 'Who will Pizza match with?', F(56, 600), INKC, 1)
+    yb += 100; assert yb + 96 < BOX[3] - 20, yb
     d.rounded_rectangle((L, yb, L + 700, yb + 96), 48, fill=PINK)
     T(d, (L + 44, yb + 48), 'SWIPE TO SEE THE MATCHES', F(40, 700), CARDW, 1, 'lm')
     arrow(d, L + 600, yb + 48, L + 664, yb + 48, CARDW, 1, w=7, head=20)
@@ -135,49 +146,54 @@ def step(d, y, n, head, rest):
 
 
 def s_info(d, t):
-    T(d, (L, 336), 'EMBEDDINGS + COSINE SIMILARITY, EXPLAINED', F(30, 600), GREY, 1, 'lm')
-    T(d, (L, 372), 'HOW AI PLAYS MATCHMAKER', fit(lambda s: F(s, 700), 'HOW AI PLAYS MATCHMAKER', R - L, 92), INKC, 1)
+    big = fit(lambda z: F(z, 700), 'EMBEDDINGS', R - L, 150)
+    T(d, (L, 318), 'EMBEDDINGS', big, PINK, 1)
+    sub = fit(lambda z: F(z, 700), '+ COSINE SIMILARITY', R - L, 96)
+    y = 318 + big.size + 6; T(d, (L, y), '+ COSINE SIMILARITY', sub, PINK, 1)
+    y += sub.size + 14; T(d, (L, y), 'How AI plays matchmaker', F(44, 600), INKC, 1)
+    fb = S(42, 500)
     # step 1: the embedding model writes the profile
-    step(d, 500, '1', 'The embedding model', 'writes the profiles.')
-    y = para(d, DONE, 0, L, 580, 'It turns each word into a list of numbers that captures its meaning. Picture that list as an arrow. Similar meanings point the same way.', S(37, 500), INKC, 500, 48)
-    T(d, (L, y + 18), 'PIZZA = [0.64, 0.77, …]', M(30, 700), PURPLE, 1)
+    y += 72; step(d, y, '1', 'Embedding model:', 'writes the profiles.')
+    y0 = y + 66
+    y1 = para(d, DONE, 0, L, y0, 'Turns each word into a list of numbers, drawn here as an arrow. Similar meanings point the same way.', fb, INKC, 500, 52)
     # the map: arrows from one origin (a 2D drawing of the idea)
-    bx0, by0, bx1, by1 = 600, 576, R, 900
+    bx0, by0, bx1, by1 = 600, y0 - 6, R, max(y1, y0 + 280) + 4
     d.rounded_rectangle((bx0, by0, bx1, by1), 30, fill=SOFT)
-    ox, oy, rr = 805, 790, 150
+    ox, oy, rr = 805, by1 - 100, 150
     d.line((bx0 + 20, oy, bx1 - 20, oy), fill=(236, 210, 222), width=2); d.line((ox, by0 + 20, ox, by1 - 20), fill=(236, 210, 222), width=2)
-    lab = {'PIZZA': ((14, 0), 'lm'), 'TACOS': ((12, -4), 'lm'), 'PINEAPPLE': ((0, -12), 'mb'), 'TAXES': ((-6, 6), 'rt')}
-    ln = {'PIZZA': 0.8, 'TACOS': 1.0, 'PINEAPPLE': 1.0, 'TAXES': 0.62}   # arrow lengths: only the direction matters
-    for w_, ang, col in WORDS:
-        a = math.radians(ang); ex, ey = ox + ln[w_] * rr * math.cos(a), oy - ln[w_] * rr * math.sin(a)
+    lab = {'PIZZA': ((14, 0), 'lm'), 'TACOS': ((10, 14), 'lm'), 'PINEAPPLE': ((0, -12), 'mb'), 'TAXES': ((-6, 6), 'rt')}
+    ln = {'PIZZA': 0.8, 'TACOS': 1.0, 'PINEAPPLE': 1.0, 'TAXES': 0.55}   # arrow lengths: only the direction matters
+    for w_, ang_, col in WORDS:
+        a = math.radians(ang_); ex, ey = ox + ln[w_] * rr * math.cos(a), oy - ln[w_] * rr * math.sin(a)
         arrow(d, ox, oy, ex, ey, col, 1, w=7, head=22)
         (dx, dy), anc = lab[w_]
         T(d, (ex + dx, ey + dy), w_, F(30, 700), col, 1, anc)
     d.ellipse((ox - 8, oy - 8, ox + 8, oy + 8), fill=INKC)
     # step 2: cosine similarity is the matchmaker
-    step(d, 918, '2', 'Cosine similarity', 'is the matchmaker.')
-    y = para(d, DONE, 0, L, 994, 'It checks the angle between two arrows. Same direction scores 1, a perfect match. A right angle scores 0: nothing in common.', S(37, 500), INKC, R - L, 48) + 16
+    y = max(y1, by1) + 22
+    step(d, y, '2', 'Cosine similarity:', 'the matchmaker.')
+    y = para(d, DONE, 0, L, y + 66, 'Scores the angle between two arrows. Same direction = 1, a perfect match. Right angle = 0.', fb, INKC, R - L, 52) + 14
     rows = (('TACOS', GREEN, "IT'S A MATCH!", 'h'), ('PINEAPPLE', AMBER, "IT'S COMPLICATED", 'q'), ('TAXES', GREY, 'SWIPED LEFT', 'x'))
     ang = {w_: a for w_, a, _ in WORDS}
     for w_, col, verdict, kind in rows:
-        d.rounded_rectangle((L, y, R, y + 74), 37, fill=SOFT)
-        T(d, (L + 28, y + 37), f'PIZZA + {w_}', F(34, 700), INKC, 1, 'lm')
-        T(d, (L + 400, y + 37), f'{score(50, ang[w_]):.2f}', M(36, 800), col, 1, 'lm')
-        T(d, (R - 84, y + 37), verdict, F(34, 700), col, 1, 'rm')
-        if kind == 'h': heart(d, R - 46, y + 39, 21, PINK)
-        elif kind == 'x': xmark(d, R - 46, y + 39, 14, GREY, 7)
-        else: T(d, (R - 46, y + 37), '?', F(46, 700), AMBER, 1, 'mm')
-        y += 86
+        d.rounded_rectangle((L, y, R, y + 78), 39, fill=SOFT)
+        T(d, (L + 26, y + 39), f'PIZZA + {w_}', F(38, 700), INKC, 1, 'lm')
+        T(d, (L + 420, y + 39), f'{score(50, ang[w_]):.2f}', M(40, 800), col, 1, 'lm')
+        T(d, (R - 80, y + 39), verdict, F(36, 700), col, 1, 'rm')
+        if kind == 'h': heart(d, R - 44, y + 41, 21, PINK)
+        elif kind == 'x': xmark(d, R - 44, y + 39, 14, GREY, 7)
+        else: T(d, (R - 44, y + 39), '?', F(46, 700), AMBER, 1, 'mm')
+        y += 84
     # where you've already met it
-    y += 10; f = S(34, 600)
-    tip = 'Same trick behind "you might also like" picks, search that gets what you mean, and chatbots finding the right page to answer you.'
-    h = 40 + len(wrap(tip, f, R - L - 60)) * 44
+    y += 4; f = S(42, 600)
+    tip = 'Same trick behind "you might also like" and chatbot search.'
+    h = 34 + len(wrap(tip, f, R - L - 56)) * 52
     d.rounded_rectangle((L, y, R, y + h), 30, fill=INKC)
-    para(d, DONE, 0, L + 30, y + 22, tip, f, CARDW, R - L - 60, 44)
-    y += h + 24
-    T(d, (L, y), 'Drawn in 2D for fun. Real profiles have hundreds to thousands of numbers.', S(26, 500), GREY, 1)
-    T(d, (L, y + 38), 'SOURCES: OPENAI EMBEDDINGS GUIDE · GOOGLE ML CRASH COURSE', M(22, 700), GREY, 1)
-    assert y + 66 < BOX[3], y + 66
+    para(d, DONE, 0, L + 28, y + 18, tip, f, CARDW, R - L - 56, 52)
+    y += h + 22
+    T(d, (L, y), '2D drawing, scores are its angles. Real ones use 1,000s of numbers.', S(26, 500), GREY, 1)
+    T(d, (L, y + 36), 'SOURCES: OPENAI EMBEDDINGS GUIDE · GOOGLE ML CRASH COURSE', M(22, 700), GREY, 1)
+    print('END', y + 64); assert y + 64 < BOX[3], y + 64
 
 
 SLIDES = [s_hook, s_info]
