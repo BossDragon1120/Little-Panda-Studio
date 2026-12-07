@@ -3,5 +3,5 @@
 __pycache__/
 
 # rendered carousel slides (delivered to Dana, not stored)
-skills/explainer-carousel/examples/out/
-skills/course-explainer-video/examples/ce_scenes/
+shared/skills/explainer-carousel/examples/out/
+shared/skills/course-explainer-video/examples/ce_scenes/
