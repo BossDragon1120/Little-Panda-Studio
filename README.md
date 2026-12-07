@@ -1,6 +1,14 @@
 # 🐼 Little Panda Studio
 
-**Little Panda Studio** makes the Little Panda TikTok ([@littlepanda1321](https://www.tiktok.com/@littlepanda1321)), which teaches **Business, Tech, AI and M&A** in short videos. This repo holds the Claude agents and skills that produce it, and every finished episode: finding the story, writing the script, building vertical slides, assembling video with my own voiceover, and (later) posting and learning from engagement.
+**Little Panda Studio** makes two TikTok accounts, each with its own audience:
+
+| Account | Folder | What it teaches |
+|---|---|---|
+| **Little Panda** ([@littlepanda1321](https://www.tiktok.com/@littlepanda1321)) | [`little-panda-ai/`](little-panda-ai/) | AI and tech, made fun and clear: AI Concepts, Course Explainers |
+| **Deal Decoded** _(new account, link to come)_ | [`deal-decoded/`](deal-decoded/) | $1B+ M&A deals explained for people who don't work in finance, plus M&A podcast episodes |
+| _Books and podcasts_ (account to be decided) | [`books-and-podcasts/`](books-and-podcasts/) | One idea from a book or podcast I'm reading or hearing |
+
+Both use the same studio: the skills and agents in [`shared/`](shared/). This repo holds the Claude agents and skills that produce it, and every finished episode: finding the story, writing the script, building vertical slides, assembling video with my own voiceover, and (later) posting and learning from engagement.
 
 ## Inputs
 
@@ -33,8 +41,10 @@ The learning inputs are the flywheel: every course I take and every book I read 
 |---|---|---|
 | `agents/` | a role with a job and judgment, that decides what to do next | `topic-picker`, `video-producer`, `engagement-analyst` |
 | `skills/` | a reusable recipe or prompt: a format, a checklist, a house rule | `explainer-carousel`, `tiktok-hook`, `engagement-playbook` |
-| `insights.md` | what the numbers currently say (data, rewritten by the analyst) | "playful posts beat plain definitions" |
-| `episodes/` | finished work and its final files | slides, videos, captions, fact checks |
+| `<account>/insights.md` | what that account's numbers currently say (rewritten by the analyst) | "playful posts beat plain definitions" |
+| `<account>/episodes/` | that account's finished work and its final files | slides, videos, captions, fact checks |
+
+Agents and skills both accounts use live in `shared/`. Ones only one account uses live in that account's folder (Deal Decoded's scout, script and video).
 
 ## Built for TikTok first
 Every format is designed for TikTok before any other platform:
@@ -46,32 +56,32 @@ Every format is designed for TikTok before any other platform:
 
 ## Subjects and series
 
-| Subject | Series | Input | What it is | Look |
+| Subject | Series (account) | Input | What it is | Look |
 |---|---|---|---|---|
-| **Business** | [**Deal Decoded**](series/deal-decoded.md) | 📰 News | $1B+ M&A announcements explained for people who don't work in finance | Navy + lime |
-| **AI · Tech** | [**AI Concepts**](series/ai-concepts.md) (formerly AI Vocab) | 📚 Notes | One AI or tech idea per post, usually 2 slides (teaser + infographic), made fun: a whodunit, a dating app, a game screen | A fresh look every post, on my photos |
-| **AI · Tech · Business** | [**Course Explainers**](series/course-explainers.md) | 📚 Notes | The key ideas from a course module I just took | Frosted text panel over a dusk gradient, one animated diagram per idea |
-| **Any** | _Book series (name TBD)_ | 📖 Books | One idea from this month's book and what it changed in my thinking | |
+| **M&A** | [**Deal Decoded**](deal-decoded/series/deal-decoded.md) (Deal Decoded account) | 📰 News | $1B+ M&A announcements explained for people who don't work in finance | Navy + lime |
+| **AI · Tech** | [**AI Concepts**](little-panda-ai/series/ai-concepts.md) (formerly AI Vocab) | 📚 Notes | One AI or tech idea per post, usually 2 slides (teaser + infographic), made fun: a whodunit, a dating app, a game screen | A fresh look every post, on my photos |
+| **AI · Tech · Business** | [**Course Explainers**](little-panda-ai/series/course-explainers.md) | 📚 Notes | The key ideas from a course module I just took | Frosted text panel over a dusk gradient, one animated diagram per idea |
+| **Any** | _Books and podcasts_ ([`books-and-podcasts/`](books-and-podcasts/)) | 📖 Books | One idea from this month's book and what it changed in my thinking | |
 | **Tech** | _coming_ | 📰 / 📚 | _To be defined_ | |
 
 ## Components
 
 | Stage | Component | Type | Feeds | Status |
 |---|---|---|---|---|
-| ① Input | [`deal-decoded-scout`](agents/deal-decoded-scout.md) | Agent | Deal Decoded | ✅ Running daily |
-| ① Input | [`topic-picker`](agents/topic-picker.md) | Agent | Course Explainers, Books, Podcasts | ✅ Built (suggests; I pick) |
-| ② Script | [`tiktok-hook`](skills/tiktok-hook) | Skill (shared) | Every series | ✅ Built (now with quiz, mystery and funny-scenario hooks) |
-| ②–③ Engage | [`engagement-playbook`](skills/engagement-playbook) | Skill (shared) | Every series | ✅ Built: fun device, easy ask, caption block, layout and honesty checks |
-| ③ Slides | [`explainer-carousel`](skills/explainer-carousel) | Skill | AI Concepts, Course Explainers, Books, Podcasts (swipe format) | ✅ Built |
-| ② Script | [`deal-decoded-script`](skills/deal-decoded-script) | Skill | Deal Decoded | ✅ Built |
+| ① Input | [`deal-decoded-scout`](deal-decoded/agents/deal-decoded-scout.md) | Agent | Deal Decoded | ✅ Running daily |
+| ① Input | [`topic-picker`](shared/agents/topic-picker.md) | Agent | Course Explainers, Books, Podcasts | ✅ Built (suggests; I pick) |
+| ② Script | [`tiktok-hook`](shared/skills/tiktok-hook) | Skill (shared) | Every series | ✅ Built (now with quiz, mystery and funny-scenario hooks) |
+| ②–③ Engage | [`engagement-playbook`](shared/skills/engagement-playbook) | Skill (shared) | Every series | ✅ Built: fun device, easy ask, caption block, layout and honesty checks |
+| ③ Slides | [`explainer-carousel`](shared/skills/explainer-carousel) | Skill | AI Concepts, Course Explainers, Books, Podcasts (swipe format) | ✅ Built |
+| ② Script | [`deal-decoded-script`](deal-decoded/skills/deal-decoded-script) | Skill | Deal Decoded | ✅ Built |
 | ② Script | `course-explainer-script` | Skill | Course Explainers | 🛠️ Planned |
 | ③ Slides | `tiktok-format` | Skill (shared) | All slide builders | 🛠️ Planned |
-| ③ Slides + ④ Video | [`deal-decoded-video`](skills/deal-decoded-video) | Skill | Deal Decoded | ✅ Built (silent video; voiceover added by me) |
-| ③ Slides + ④ Video | [`course-explainer-video`](skills/course-explainer-video) | Skill | Course Explainers, Books | ✅ Built (silent video; voiceover added by me) |
-| ③–④ Produce | [`video-producer`](agents/video-producer.md) | Agent | All | ✅ Built (from my pick to a filed episode) |
+| ③ Slides + ④ Video | [`deal-decoded-video`](deal-decoded/skills/deal-decoded-video) | Skill | Deal Decoded | ✅ Built (silent video; voiceover added by me) |
+| ③ Slides + ④ Video | [`course-explainer-video`](shared/skills/course-explainer-video) | Skill | Course Explainers, Books | ✅ Built (silent video; voiceover added by me) |
+| ③–④ Produce | [`video-producer`](shared/agents/video-producer.md) | Agent | All | ✅ Built (from my pick to a filed episode) |
 | ⑤ Publish | `tiktok-poster` | Agent | All | 💡 Idea |
-| ⑤ Learn | [`engagement-analyst`](agents/engagement-analyst.md) | Agent | All, plus topic-picker | ✅ Built (needs metrics) |
-| ⑤ Learn | [`engagement-report`](skills/engagement-report) | Skill | engagement-analyst | ✅ Built |
+| ⑤ Learn | [`engagement-analyst`](shared/agents/engagement-analyst.md) | Agent | All, plus topic-picker | ✅ Built (needs metrics) |
+| ⑤ Learn | [`engagement-report`](shared/skills/engagement-report) | Skill | engagement-analyst | ✅ Built |
 
 **House style: a fresh look every post.** Each post gets its own design drawn from its topic (a game screen, a dictionary card, a subway map), never the same template twice in a row. What stays constant is the series label, the swipe cue, readability and the sourcing rules.
 
@@ -79,30 +89,35 @@ Every format is designed for TikTok before any other platform:
 
 ## Install
 
-**Claude Code (whole pipeline as a plugin):**
+**Claude Code (as plugins):**
 ```
 /plugin marketplace add BossDragon1120/Little-Panda-Studio
-/plugin install little-panda-studio@little-panda-studio
+/plugin install little-panda-studio@little-panda-studio   # shared skills and agents
+/plugin install deal-decoded@little-panda-studio          # Deal Decoded scout, script and video
 ```
 
-**Claude Code (one piece at a time):** copy `skills/<name>/` to `~/.claude/skills/`, or copy `agents/<name>.md` to `~/.claude/agents/`.
+**Claude Code (one piece at a time):** copy a skill folder (`shared/skills/<name>/` or `deal-decoded/skills/<name>/`) to `~/.claude/skills/`, or an agent file to `~/.claude/agents/`.
 
 **Claude.ai / Claude desktop:** zip a skill folder and upload it under *Settings → Capabilities → Skills*.
 
 ## Repo layout
 
 ```
-agents/            the team (who): scout, topic-picker, video-producer, (poster), engagement-analyst
-skills/            the recipes and prompts (how): formats, hooks, engagement-playbook
-episodes/          the finished work: one .md per post (caption, sources, fact check) + a folder with its final slides or video
+books-and-podcasts/  books and podcasts (M&A podcasts go to deal-decoded/)
+  episodes/  metrics/  insights.md
+little-panda-ai/   the AI account
+  series/  episodes/  metrics/  insights.md  reports/  ideas/
+deal-decoded/      the M&A account
+  series/  episodes/  metrics/  insights.md  reports/
+  agents/  deal-decoded-scout
+  skills/  deal-decoded-script, deal-decoded-video
+shared/            used by both accounts
+  agents/  topic-picker, video-producer, engagement-analyst
+  skills/  tiktok-hook, engagement-playbook, explainer-carousel, course-explainer-video, engagement-report
+  episode-format.md, metrics-format.md, metrics-template.csv
 assets/photos/     every photo used in a post, metadata stripped
-metrics/           TikTok numbers, one snapshot file per reading (engagement log)
-insights.md        what's working now (read by topic-picker and engagement-playbook)
-reports/           weekly engagement reports
-ideas/             topic-picker shortlists, one file per run
-series/            premise, look and status for each series
 scripts/           small helpers (add_photo.py)
-.claude-plugin/    plugin and marketplace manifests
+.claude-plugin/    marketplace (two plugins: shared/ and deal-decoded/)
 ```
 
 **Templates and checks** live in [Dana-OS](https://github.com/BossDragon1120/Dana-OS): start new skills and agents from its [`templates/`](https://github.com/BossDragon1120/Dana-OS/tree/main/templates), and check them with its [`scripts/validate.py`](https://github.com/BossDragon1120/Dana-OS/blob/main/scripts/validate.py) (`python ../Dana-OS/scripts/validate.py .`). The GitHub check here downloads the same checker on every push.
@@ -114,7 +129,7 @@ scripts/           small helpers (add_photo.py)
 - **Primary sources only.** Figures come from filings and press releases. If a number wasn't disclosed, it isn't shown.
 - **No panda on slides.** The name stays; the mascot doesn't appear on screen in any series.
 - **One format per series, kept in a skill**, so each series stays consistent and is easy to change in one place.
-- **Entertaining first, then clear.** Every post gets a fun device (humor, quiz, mystery, game) and an easy ask, because clear-but-plain posts earned 0–3 likes. See [`engagement-playbook`](skills/engagement-playbook/SKILL.md).
+- **Entertaining first, then clear.** Every post gets a fun device (humor, quiz, mystery, game) and an easy ask, because clear-but-plain posts earned 0–3 likes. See [`engagement-playbook`](shared/skills/engagement-playbook/SKILL.md).
 
 ## About
 

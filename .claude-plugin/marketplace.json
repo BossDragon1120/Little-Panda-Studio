@@ -6,8 +6,13 @@
   "plugins": [
     {
       "name": "little-panda-studio",
-      "source": "./",
-      "description": "TikTok-first pipeline for Business, Tech and AI explainers: scout, pick, hook, script, produce, learn from engagement."
+      "source": "./shared",
+      "description": "Shared skills and agents for both accounts: hooks, engagement playbook, carousels, explainer videos, topic picker, producer, analyst."
+    },
+    {
+      "name": "deal-decoded",
+      "source": "./deal-decoded",
+      "description": "Deal Decoded M&A pipeline: scout, script, deal card and silent video."
     }
   ]
 }
