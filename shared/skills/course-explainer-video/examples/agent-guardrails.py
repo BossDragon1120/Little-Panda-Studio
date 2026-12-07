@@ -2,7 +2,7 @@
 The harness sits around the AI model. Messages travel USER -> AI -> TOOLS (requests) and back (responses);
 a guardrail is a checkpoint on any of those 4 arrows. Fun device: quiz ("IN or OUT?" before each example).
 All data on screen (SSN 000-12-3456, patient names, the key) is made up; 000 SSNs are never issued.
-Render: BG=/path/cliffs-and-water.jpg python3 ../course_explainer.py agent-guardrails.py render
+Render: BG=assets/photos/graffiti-building.jpg python3 ../course_explainer.py agent-guardrails.py render
 """
 import math
 from course_explainer import *
