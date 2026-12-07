@@ -50,6 +50,8 @@ Send Dana: the silent MP4, scene start times, a suggested line per scene (the ho
 - Spot-check the start, middle and end of the voiced file: audio present, in sync, nothing clipped.
 
 ## 5. Get the final approval, then file the episode
+File it in the right account folder: AI Concepts and Course Explainers in `little-panda-ai/`, Deal Decoded in `deal-decoded/`, books and podcasts in `books-and-podcasts/` (an M&A podcast can go to `deal-decoded/` if Dana says so).
+
 Send Dana the voiced MP4. Once she approves it, file the episode at `<account>/episodes/<series>/YYYY-MM-DD-NNN-<slug>.md` with the full header from `shared/episode-format.md`:
 - `series`, `format` (`video` or `carousel`), `number` (one more than the series' highest), `title`, `theme`, `date`, `source`, `hook_pattern` (from `tiktok-hook`), `length_s` (videos, from the final MP4) or `slides` (carousels), and `tiktok: ""`.
 - Body: the voiceover as recorded (with scene times), the caption and hashtags, the sources, and anything illustrative.

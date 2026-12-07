@@ -4,8 +4,9 @@
 
 | Account | Folder | What it teaches |
 |---|---|---|
-| **Little Panda** ([@littlepanda1321](https://www.tiktok.com/@littlepanda1321)) | [`little-panda-ai/`](little-panda-ai/) | AI and tech, made fun and clear: AI Concepts, Course Explainers, Books |
-| **Deal Decoded** _(new account, link to come)_ | [`deal-decoded/`](deal-decoded/) | $1B+ M&A deals explained for people who don't work in finance |
+| **Little Panda** ([@littlepanda1321](https://www.tiktok.com/@littlepanda1321)) | [`little-panda-ai/`](little-panda-ai/) | AI and tech, made fun and clear: AI Concepts, Course Explainers |
+| **Deal Decoded** _(new account, link to come)_ | [`deal-decoded/`](deal-decoded/) | $1B+ M&A deals explained for people who don't work in finance, plus M&A podcast episodes |
+| _Books and podcasts_ (account to be decided) | [`books-and-podcasts/`](books-and-podcasts/) | One idea from a book or podcast I'm reading or hearing |
 
 Both use the same studio: the skills and agents in [`shared/`](shared/). This repo holds the Claude agents and skills that produce it, and every finished episode: finding the story, writing the script, building vertical slides, assembling video with my own voiceover, and (later) posting and learning from engagement.
 
@@ -60,7 +61,7 @@ Every format is designed for TikTok before any other platform:
 | **M&A** | [**Deal Decoded**](deal-decoded/series/deal-decoded.md) (Deal Decoded account) | 📰 News | $1B+ M&A announcements explained for people who don't work in finance | Navy + lime |
 | **AI · Tech** | [**AI Concepts**](little-panda-ai/series/ai-concepts.md) (formerly AI Vocab) | 📚 Notes | One AI or tech idea per post, usually 2 slides (teaser + infographic), made fun: a whodunit, a dating app, a game screen | A fresh look every post, on my photos |
 | **AI · Tech · Business** | [**Course Explainers**](little-panda-ai/series/course-explainers.md) | 📚 Notes | The key ideas from a course module I just took | Frosted text panel over a dusk gradient, one animated diagram per idea |
-| **Any** | _Book series (name TBD)_ (AI account for now) | 📖 Books | One idea from this month's book and what it changed in my thinking | |
+| **Any** | _Books and podcasts_ ([`books-and-podcasts/`](books-and-podcasts/)) | 📖 Books | One idea from this month's book and what it changed in my thinking | |
 | **Tech** | _coming_ | 📰 / 📚 | _To be defined_ | |
 
 ## Components
@@ -102,6 +103,8 @@ Every format is designed for TikTok before any other platform:
 ## Repo layout
 
 ```
+books-and-podcasts/  books and podcasts (M&A podcasts go to deal-decoded/)
+  episodes/  metrics/  insights.md
 little-panda-ai/   the AI account
   series/  episodes/  metrics/  insights.md  reports/  ideas/
 deal-decoded/      the M&A account

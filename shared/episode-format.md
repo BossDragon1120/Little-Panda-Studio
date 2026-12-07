@@ -7,7 +7,7 @@ episodes/<series>/YYYY-MM-DD-NNN-<slug>.md     script or slide text, caption blo
 episodes/<series>/YYYY-MM-DD-NNN-<slug>/       the final files: slide PNGs or video.mp4 (and src/ if the spec isn't in a skill)
 ```
 
-Series folders: `ai-concepts`, `course-explainers`, `books`, `deal-decoded` (and `podcasts` when it starts).
+Series folders, by account folder: `little-panda-ai/episodes/` holds `ai-concepts` and `course-explainers`; `deal-decoded/episodes/` holds `deal-decoded` (and M&A podcast episodes); `books-and-podcasts/episodes/` holds `books` and `podcasts`. Books and podcasts go in `books-and-podcasts/` unless Dana says otherwise.
 
 `NNN` counts episodes within a series. The file holds the final script or voiceover as recorded, the caption, and the sources. Only the approved final goes in the folder: no test renders or alternate looks. The photo behind a post lives once in [`assets/photos/`](../assets/photos/) and is named in the header.
 
