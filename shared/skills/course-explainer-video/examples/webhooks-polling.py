@@ -7,8 +7,8 @@ apps, a race ("who finds out first?"), the answer, and a screenshot-this cheat s
 
 Look: "order-ticket" (same as the carousel): a cream order ticket over Dana's Golden Gate / Crissy Field
 footbridge photo, lifted so the bridge shows above the ticket; Golden Gate orange (push) and bay
-slate blue (pull). Paced with Dana's no-lag rules: the hook is fully on screen at frame 1, hard cuts,
-every scene's header is there at the cut, and each scene ends about 2 s after its last animation.
+slate blue (pull). Pacing: no lull at the start (the hook is fully on screen at frame 1 and moving at
+once, hard cuts, every header there at the cut), but a calm, readable pace overall (about 54 s).
 
 Sources (fact check in script-and-caption.md):
   - Zapier, "How Zap triggers work": polling = "Zapier periodically asks your app for data"; free plan
@@ -70,7 +70,8 @@ def chrome(d, gt, si, lt):
 
 META = {'series': 'AI CONCEPTS', 'course_tag': 'WEBHOOKS vs. POLLING', 'output': 'webhooks-polling.mp4',
         'base': base, 'box': BOX, 'chrome': chrome,
-        'start_in': 0.3}   # every scene opens 0.3 s into its animation: no near-empty frame at a cut
+        'start_in': 0.3,   # every scene opens 0.3 s into its animation: no near-empty frame at a cut
+        'speed': 0.7}      # Dana (2026-12-09): v1 was too fast; slow every animation to the pace of the earlier videos
 
 
 # ---------- pieces ----------
@@ -275,6 +276,6 @@ def s_cheat(d, t):
     T(d, ((L + R) / 2, 1380), 'Comment A or B', S(44, 800), GREY, prog(t, 1.2, 0.3), 'mm')
 
 
-# each scene ends about 2 s after its last animation, so there is time to read it and no static tail
-DUR = [4.7, 7.1, 6.9, 6.3, 5.7, 5.1]
+# readable pace like the agentic memory video: about 3-4 s to read after each scene's last animation
+DUR = [6.5, 10.5, 10.5, 10.0, 8.5, 8.0]
 SCENES = [s_hook, s_poll, s_hook_push, s_race, s_answer, s_cheat]

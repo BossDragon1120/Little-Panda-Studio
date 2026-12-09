@@ -26,13 +26,16 @@ The go-forward standard for Little Panda Studio explainers made from notes (Cour
 - **Fixed chrome** on the photo above the panel: `COURSE EXPLAINER` at left, course and module (e.g. `AGENTIC AI · M5`) at right, and a segmented progress bar with one segment per scene. Scenes cut hard (no fade), and every scene's header is on screen at the cut.
 - No panda, no logos, no photos of real people.
 
-## No lag: Dana's pacing rules (2026-12-08/09)
-Dana's top video note is "it gets going right at the beginning and doesn't lag anywhere". Every video must pass these before it goes to her:
-- **Frame 1 is already a full screen.** The hook's topic name, question and pictures are drawn at t = 0 (no fade-in of the title, no empty panel), and something starts moving within the first 0.3 s. The quiz question or hook line lands by about 2 s.
-- **Hard cuts, no blank frames.** The renderer cuts hard between scenes by default (set `META['fade'] = True` only if Dana asks for fades). Draw each scene's header without a fade, or set `META['start_in']` (e.g. 0.3 s) so each scene opens partway into its animation.
-- **Fast animations.** Pops and slides take 0.2–0.35 s, steps are 0.3–0.8 s apart. If an older scene file feels slow, `META['speed'] = 1.6` plays every animation 1.6x faster without rewriting it.
-- **Short tails.** A scene ends about 2 s after its last animation (enough to read the last line), never a long static hold. Total length is usually 35–65 s, not 90.
-- **Check the cuts.** After rendering, pull the first frame of every scene (`ffmpeg -ss <cut + 0.03> -i out.mp4 -frames:v 1 f.png`) and look at them side by side: none may be empty or near-empty. Also look at one frame mid-scene and one at the end.
+## Pacing: no lull at the start, then a calm, readable pace (Dana, 2026-12-08/09)
+Dana wants two things that pull in opposite directions, so get both right:
+1. **No lull at the start.** A slow or empty opening confuses people ("what's going to happen?") and they scroll away.
+   - **Frame 1 is already a full screen.** The hook's topic name, question and pictures are drawn at t = 0 (no fade-in of the title, no empty panel), and something starts moving within the first 0.3 s. The quiz question or hook line lands by about 2 s.
+   - **Hard cuts, no blank frames.** The renderer cuts hard between scenes by default (set `META['fade'] = True` only if Dana asks for fades). Draw each scene's header without a fade, or set `META['start_in']` (e.g. 0.3 s) so each scene opens with its header already on screen.
+2. **Not rushed anywhere else.** The webhooks video v1 (36 s, quick pops, 2 s tails) was "too fast moving"; Dana wants the pace of the earlier videos (agentic memory, about 63 s for 7 scenes).
+   - Give each idea scene about **9–11 s**: animations that a viewer can follow (steps about 0.6–1 s apart), then **3–4 s** to read the last line before the cut. Hook about 6 s, cheat sheet about 8 s. A 6-scene video lands around 55 s.
+   - `META['speed']` scales every animation: below 1 slows a scene file that feels rushed (the webhooks video uses 0.7), above 1 speeds up one that drags. Change `DUR` with it.
+   - No dead time either: no long static holds beyond the reading time, no fades to an empty panel.
+- **Check it.** After rendering, look at frame 1, the frame at every cut (`ffmpeg -ss <cut + 0.03> -i out.mp4 -frames:v 1 f.png`), and the last frame of each scene: none empty, and everything has appeared before its scene ends. Then watch it once at full speed: could a newcomer read every line?
 - **The point is the big text, numbered.** Topic name is the biggest text on the hook; each scene's point sits right under its title in large bold type, never in small print or a footer. When covering a list, say how many up front and number them on every scene ("1 of 3").
 - **Nothing about Dana on screen.** No name, job, pets, resume or TikTok in examples; use generic made-up details (a customer, a store, a pizza).
 - **Quiz covers name the players.** On a quiz or game, the first frame names the category and the options (lesson from the voice AI game).
@@ -40,15 +43,15 @@ Dana's top video note is "it gets going right at the beginning and doesn't lag a
 ## Video shape (default for notes-heavy course videos, about 60 s)
 | Scene | What it does |
 |---|---|
-| Hook (≈4–5 s) | Kicker with module number, a three-line question headline (last line in accent), 2–3 topic chips, one plain sentence, source line |
-| 3–5 idea scenes (6–9 s each) | Label `0N / ...`, one Anton title, then **one animated diagram** that shows the idea (steps appearing, bars filling, code typing, nodes passing packets), then a short takeaway line or a big Anton punchline |
-| Cheat sheet (≈5–6 s) | `SCREENSHOT THIS` chip, 4–6 rows of `LABEL · one line`, `FOLLOW FOR THE / NEXT MODULE.` and a source line naming the course and module |
+| Hook (≈6 s) | Kicker with module number, a three-line question headline (last line in accent), 2–3 topic chips, one plain sentence, source line |
+| 3–5 idea scenes (9–11 s each) | Label `0N / ...`, one Anton title, then **one animated diagram** that shows the idea (steps appearing, bars filling, code typing, nodes passing packets), then a short takeaway line or a big Anton punchline |
+| Cheat sheet (≈8 s) | `SCREENSHOT THIS` chip, 4–6 rows of `LABEL · one line`, `FOLLOW FOR THE / NEXT MODULE.` and a source line naming the course and module |
 
 One idea per scene. Show it, don't list it: each scene needs a moving diagram, not just bullets.
 
 ## Examples
 - [`examples/agentic-ai-m5-autonomous-agents.py`](examples/agentic-ai-m5-autonomous-agents.py): frosted panel, Course Explainer, voiced.
-- [`examples/webhooks-polling.py`](examples/webhooks-polling.py): webhooks vs. polling (push vs. pull), own order-ticket look over a photo, A-or-B quiz, 36 s, paced with the no-lag rules. Good model for an AI Concepts video.
+- [`examples/webhooks-polling.py`](examples/webhooks-polling.py): webhooks vs. polling (push vs. pull), own order-ticket look over a photo, A-or-B quiz, 54 s: full first frame, then a calm pace (`speed` 0.7). Good model for an AI Concepts video.
 
 ## Helpers you write scenes with
 `label(d, t, text)`, `title(d, t, text)`, `rise(...)` (fade-and-rise text), `para(...)` (wrapped text), `box(...)` (white card), `chip(...)`, `node(...)` (circle with a letter), `arrow(...)`, `check(...)`, `fit(font, text, maxw, size)` (shrinks to fit), `prog(t, start, dur)` (eased 0→1). Every scene is `def s_name(d, t)` where `t` is seconds into the scene and `d` draws on a transparent layer; pass the fade value `a` as the alpha to every draw call.
@@ -65,7 +68,7 @@ Before writing scenes, load [`engagement-playbook`](../engagement-playbook/SKILL
    ```
    Needs Python 3 with Pillow, and ffmpeg.
 3. **Write the video file** `examples/<course>-m<N>-<slug>.py`: copy the example, set `META` (`course_tag`, `output`), `DUR`, and rewrite the scenes. Keep the hook and cheat sheet shapes.
-4. **Preview.** `python3 course_explainer.py examples/<file>.py stills <one time near the end of each scene>`, put the frames side by side and look. Check for overlapping text, anything below y≈1430, and empty panels. Fix and check again. Then check the pacing rules above, especially the frame at every cut.
+4. **Preview.** `python3 course_explainer.py examples/<file>.py stills <one time near the end of each scene>`, put the frames side by side and look. Check for overlapping text, anything below y≈1430, and empty panels. Fix and check again. Then check the pacing rules above: a full first frame, the frame at every cut, and time to read every scene.
 5. **Render.** `python3 course_explainer.py examples/<file>.py render` (scenes render in parallel, about 40 s).
 6. **Add the voiceover** (once the creator sends takes, one clip per scene in recording order): transcribe them, set `DUR` so each scene is its clip plus about 0.6 s, move each animation cue to the moment it's spoken, then `python3 course_explainer.py examples/<file>.py render --voice s1.mp3 s2.mp3 ...`. Each clip starts 0.3 s into its scene (cut dead air at the start of a take with `META["voice_trim"]`, seconds per scene), the track is leveled to -14 LUFS, and the result is `<output>-voiced.mp4`. It warns if a clip runs past its scene.
 7. **Hand off.** Spot-check a few frames from the MP4. Give the creator the scene start times, a suggested voiceover line per scene, and a TikTok caption with hashtags. Flag anything illustrative.

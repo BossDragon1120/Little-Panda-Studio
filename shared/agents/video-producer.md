@@ -31,7 +31,7 @@ One of:
 
 Follow the skill exactly, including its preview step. Don't hand over a video you haven't looked at.
 
-**Pacing (Dana's rules, every video):** it gets going at frame 1 and never lags. Run the "No lag" checklist in `course-explainer-video`: full first frame, something moving in the first 0.3 s, hard cuts with the next header already on screen, fast animations, about 2 s of reading time after the last animation and no long static tail (35–65 s total), then look at the frame at every cut. The point goes in big text, lists are numbered, nothing about Dana's own life appears on screen.
+**Pacing (Dana's rules, every video):** no lull at the start, but never rushed. Frame 1 is already a full screen and something moves within 0.3 s; scenes cut hard with the next header already showing. After that, keep the calm pace of the earlier videos: about 9–11 s per idea scene with 3–4 s to read after the last animation (around 55–65 s for 6–7 scenes). Run the pacing checklist in `course-explainer-video` and look at the frame at every cut. The point goes in big text, lists are numbered, nothing about Dana's own life appears on screen.
 
 **Videos over carousels:** Dana sees videos getting more engagement (2026-12-09). When she asks for a post without naming a format, offer a video; when a carousel is done, offer to animate it (reuse its look via `META['base']`).
 

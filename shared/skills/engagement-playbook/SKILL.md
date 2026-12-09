@@ -70,7 +70,8 @@ If the on-screen hook differs from the title, give it in a second code block.
 
 **Video pacing** (Dana's rules, videos only)
 - [ ] Frame 1 already shows the topic name and the hook; motion starts within 0.3 s.
-- [ ] No near-empty frame at any cut; no fades to a blank panel; no long static tail.
+- [ ] No near-empty frame at any cut; no fades to a blank panel.
+- [ ] Not rushed: every scene leaves 3–4 s to read its last line (the pace of the earlier videos, about 55–65 s).
 
 **Layout** (Dana's rules)
 - [ ] The topic name is the largest text on slide 1 and slide 2.
