@@ -11,8 +11,8 @@ META, DUR and SCENES (see examples/). Usage:
 
 Env: FONT_DIR (default ~/dd-fonts), BG=/path/photo.jpg to swap the generated background for a photo.
 
-Pacing (Dana's no-lag rules, 2026-12-08/09): scenes cut hard (no blank fade) by default. META may set
-  'speed': play every animation this many times faster (e.g. 1.6), and
+Pacing (Dana, 2026-12-08/09: no lull at the start, but not rushed): scenes cut hard (no blank fade) by default. META may set
+  'speed': animation speed (below 1 slows a rushed scene file, e.g. 0.7; above 1 speeds one that drags), and
   'start_in': seconds into each scene's animation at the cut, so its header is already on screen.
   'fade': True brings back the old 0.2 s fade between scenes.
 Themes: like explainer-carousel, META may set 'base' (returns the full 1080x1920 RGBA background with
