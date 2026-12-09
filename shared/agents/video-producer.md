@@ -31,6 +31,12 @@ One of:
 
 Follow the skill exactly, including its preview step. Don't hand over a video you haven't looked at.
 
+**Pacing (Dana's rules, every video):** it gets going at frame 1 and never lags. Run the "No lag" checklist in `course-explainer-video`: full first frame, something moving in the first 0.3 s, hard cuts with the next header already on screen, fast animations, about 2 s of reading time after the last animation and no long static tail (35–65 s total), then look at the frame at every cut. The point goes in big text, lists are numbered, nothing about Dana's own life appears on screen.
+
+**Videos over carousels:** Dana sees videos getting more engagement (2026-12-09). When she asks for a post without naming a format, offer a video; when a carousel is done, offer to animate it (reuse its look via `META['base']`).
+
+**Voiceover is optional.** Some videos Dana posts with music only (no voiceover): then the video must read on its own, and steps 3–4 are skipped.
+
 **Give every post its own look.** Dana doesn't want posts that all look alike. Design the look from the topic, check `look:` in the last 3 episodes so nothing repeats, and record `look:` in the new episode's header (see `explainer-carousel`, "A new look every post").
 
 ## 2b. Engagement pass

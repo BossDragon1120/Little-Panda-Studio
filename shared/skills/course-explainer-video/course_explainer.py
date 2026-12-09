@@ -10,6 +10,14 @@ META, DUR and SCENES (see examples/). Usage:
   python3 course_explainer.py examples/<file>.py render --voice s1.mp3 s2.mp3 ...   # one take per scene -> <output>-voiced.mp4
 
 Env: FONT_DIR (default ~/dd-fonts), BG=/path/photo.jpg to swap the generated background for a photo.
+
+Pacing (Dana's no-lag rules, 2026-12-08/09): scenes cut hard (no blank fade) by default. META may set
+  'speed': play every animation this many times faster (e.g. 1.6), and
+  'start_in': seconds into each scene's animation at the cut, so its header is already on screen.
+  'fade': True brings back the old 0.2 s fade between scenes.
+Themes: like explainer-carousel, META may set 'base' (returns the full 1080x1920 RGBA background with
+its own panel drawn on it), 'box' (the design area that gets fitted into TikTok's safe band) and
+'chrome' (chrome(d, gt, si, lt) draws the top bar). Without them the frosted card look is used.
 """
 import sys, os, math, random, subprocess, importlib.util
 from functools import lru_cache
@@ -80,8 +88,13 @@ def fit_safe(box):
 
 def frost_box(): return (PX0, 200, PX1, PY1)   # design area: top bar + panel
 
+def design_box():
+    return VIDEO.META.get('box', frost_box()) if VIDEO is not None else frost_box()
+
 def build_static():
     global BASE, RECT
+    if VIDEO is not None and callable(VIDEO.META.get('base')):
+        RECT = fit_safe(design_box()); BASE = VIDEO.META['base']().convert('RGBA'); return
     if FIT:
         bg = make_bg(); RECT = fit_safe(frost_box()); x0, y0, x1, y1 = RECT; r = int(44 * (x1 - x0) / (PX1 - PX0))
         base = bg.convert('RGBA')
@@ -166,13 +179,14 @@ def frame(gt):
         if a <= gt < b or si == len(B) - 1: break
     lt = gt - B[si][0]
     lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
-    chrome(d, gt, si, lt); VIDEO.SCENES[si](d, lt)
-    if FIT:
-        layer = lay.crop(frost_box()).resize((RECT[2] - RECT[0], RECT[3] - RECT[1]), Image.BICUBIC)
+    meta = VIDEO.META; st = lt * meta.get('speed', 1.0) + meta.get('start_in', 0.0)
+    (meta['chrome'] if callable(meta.get('chrome')) else chrome)(d, gt, si, lt); VIDEO.SCENES[si](d, st)
+    if FIT or callable(meta.get('base')):
+        layer = lay.crop(design_box()).resize((RECT[2] - RECT[0], RECT[3] - RECT[1]), Image.BICUBIC)
         img = BASE.copy(); img.alpha_composite(layer, RECT[:2])
     else:
         img = Image.alpha_composite(BASE, lay)
-    if si > 0 and lt < 0.2: img = Image.blend(img, BASE, 1 - lt / 0.2)  # short fade between scenes
+    if meta.get('fade') and si > 0 and lt < 0.2: img = Image.blend(img, BASE, 1 - lt / 0.2)  # optional fade; default is a hard cut (no dead time)
     return img.convert('RGB')
 
 def load(path):
