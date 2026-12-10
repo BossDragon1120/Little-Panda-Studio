@@ -4,16 +4,13 @@
 Fun device: quiz. The hook asks "3 AI agents, 1 job: pick your next vacation city. A) split by STEP
 (searcher -> reader -> writer) or B) split by CITY (each agent owns one city)?" Scenes: split by step
 (the telephone game: the traveler's notes shrink at every handoff), split by city (3 lanes at once, one
-short report back), the 3-question boundary test, toolbox decisions (in/out example + the 3-question tool test), 3 red flags, the answer + the cost catch, and a
+short report back), the 3-question boundary test, 3 red flags, the answer + the cost catch, and a
 screenshot-this cheat sheet with a comment ask.
 
 Look: house frosted panel over a photo, good-boundary teal and bad-boundary coral. Pacing: no lull at
 the start (hook fully on screen and moving at frame 1, hard cuts, start_in), calm read otherwise.
 
 Sources (fact check in the episode / script-and-caption.md):
-  - OWASP Top 10 for LLM apps, LLM06:2025 Excessive Agency: limit agents to the minimum tools needed,
-    minimum functionality (read-only mail extension, not one that can send), human approval for
-    high-impact actions; a malicious email can trick an agent into using a send tool.
   - Anthropic (claude.com), "Building multi-agent systems: when and how to use them": start with one
     agent; multi-agent helps for context protection, parallelization, specialization; "typically use
     3-10x more tokens"; split by context, not by type of work ("telephone game"); poor boundaries =
@@ -173,46 +170,6 @@ def s_test(d, t):
     dark_card(d, t, 3.6, 1120, 'NO TO ALL 3?', 'Keep it inside one agent.', kcol=(150, 230, 240))
 
 
-def cross(d, x, y, col, a, s=1.0):
-    if a > 0:
-        r = 14 * s; w = int(7 * s)
-        d.line((x, y - r, x + 2 * r, y + r), fill=C(col, a), width=w); d.line((x, y + r, x + 2 * r, y - r), fill=C(col, a), width=w)
-
-
-def s_toolbox(d, t):
-    T(d, (L, 338), 'TOOLBOX DECISIONS', fit(D, 'TOOLBOX DECISIONS', R - L, 140), TEAL, 1)
-    T(d, (L, 506), "What goes in the Tokyo agent's toolbox?", fit(SB, "What goes in the Tokyo agent's toolbox?", R - L, 44), INKC, 1)
-    y0 = 586; cw = (R - L - 30) // 2; ax0, ax1, bx0, bx1 = L, L + cw, R - cw, R
-    a = prog(t, 0.2, 0.3)
-    d.rounded_rectangle((ax0, y0, ax1, y0 + 470), 26, fill=C(SOFT_T, a))
-    T(d, (ax0 + 26, y0 + 22), 'IN', D(56), TEAL, a)
-    T(d, (ax0 + 100, y0 + 40), 'the job needs it', S(28, 700), GREY, a)
-    for i, tool in enumerate(('Web search', 'Read reviews', 'Check weather', 'Compare hotels')):
-        a2 = prog(t, 0.5 + i * 0.35, 0.3); yy = y0 + 130 + i * 82
-        check(d, ax0 + 26, yy + 6, GOOD, a2, 1.0); T(d, (ax0 + 76, yy + 4), tool, fit(SB, tool, cw - 90, 38), INKC, a2, 'lm')
-    a = prog(t, 2.0, 0.3)
-    d.rounded_rectangle((bx0, y0, bx1, y0 + 470), 26, fill=C(SOFT_C, a))
-    T(d, (bx0 + 26, y0 + 22), 'OUT', D(56), CORAL, a)
-    T(d, (bx0 + 130, y0 + 40), 'not its job', S(28, 700), GREY, a)
-    for i, (tool, why) in enumerate((('Book the flight', 'spends money'), ('Your credit card', 'spends money'),
-                                     ('Email as you', 'speaks for you'), ('Delete files', "can't undo"))):
-        a2 = prog(t, 2.3 + i * 0.35, 0.3); yy = y0 + 130 + i * 82
-        cross(d, bx0 + 26, yy, CORAL, a2, 1.0)
-        T(d, (bx0 + 76, yy - 14), tool, fit(SB, tool, cw - 90, 36), INKC, a2, 'lm')
-        T(d, (bx0 + 76, yy + 20), why, S(24, 600), CORAL, a2, 'lm')
-    dark_card(d, t, 4.0, 1090, 'WHY SO STRICT?', 'A sneaky web page can trick an agent into using ANY tool it holds (OWASP).')
-
-
-def s_tooltest(d, t):
-    T(d, (L, 338), 'THE TOOL TEST', fit(D, 'THE TOOL TEST', R - L, 140), CORAL, 1)
-    T(d, (L, 510), 'Ask 3 questions about every tool:', fit(SB, 'Ask 3 questions about every tool:', R - L, 44), INKC, 1)
-    rows = ((1, 'Does THIS job need it?', 'No? Leave it out. Search: yes. Your wallet: no.'),
-            (2, 'Is "look only" enough?', 'A grader can read the homework, not edit it.'),
-            (3, 'Can it be undone?', 'Spend, send, delete? Own agent + a human OK.'))
-    for i, (n, big, small) in enumerate(rows): numrow(d, t, 0.4 + i * 1.0, 610 + i * 150, n, big, small, CORAL)
-    dark_card(d, t, 3.6, 1070, 'TOO MANY TOOLS?', 'One agent with 40+ tools kept grabbing the wrong one. Fix: split it into specialists (Anthropic).', kcol=(150, 230, 240))
-
-
 def s_bad(d, t):
     T(d, (L, 338), 'BAD BOUNDARIES', fit(D, 'BAD BOUNDARIES', R - L, 140), CORAL, 1)
     T(d, (L, 510), '3 red flags you split in the wrong spot:', fit(SB, '3 red flags you split in the wrong spot:', R - L, 44), INKC, 1)
@@ -246,7 +203,7 @@ def s_cheat(d, t):
         d.ellipse((L, y, L + 60, y + 60), fill=C(TEAL, a)); T(d, (L + 30, y + 32), str(i + 1), D(38), WHITE, a, 'mm')
         T(d, (L + 82, y + 30), name, M(34, 800), TEAL, a, 'lm')
         T(d, (L + 380, y + 30), line, fit(lambda z: S(z, 700), line, R - L - 380, 36), INKC, a, 'lm'); y += 76
-    tl = 'Tools: only what the job needs. Can\'t undo? Human OK.'
+    tl = 'PART 2: what goes in each agent\'s toolbox. Follow!'
     T(d, (L, 944), tl, fit(SB, tl, R - L, 38), CORAL, prog(t, 0.6, 0.3))
     a = prog(t, 1.2, 0.3)
     T(d, (MID, 1080), 'HOW MANY AGENTS WOULD', fit(D, 'HOW MANY AGENTS WOULD', R - L, 84), INKC, a, 'mm')
@@ -254,5 +211,5 @@ def s_cheat(d, t):
     T(d, (MID, 1280), 'Comment a number', SB(46), GREY, prog(t, 1.5, 0.3), 'mm')
 
 
-DUR = [7.5, 10.0, 10.5, 10.0, 10.5, 10.0, 9.5, 10.0, 9.5]
-SCENES = [s_hook, s_step, s_city, s_test, s_toolbox, s_tooltest, s_bad, s_answer, s_cheat]
+DUR = [7.5, 10.0, 10.5, 10.0, 9.5, 10.0, 9.0]
+SCENES = [s_hook, s_step, s_city, s_test, s_bad, s_answer, s_cheat]
