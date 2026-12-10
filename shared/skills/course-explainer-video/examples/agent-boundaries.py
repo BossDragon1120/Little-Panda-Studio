@@ -85,8 +85,8 @@ STEPS = ('SEARCH', 'READ', 'WRITE')
 def s_hook(d, t):
     f = fit(D, 'AGENT BOUNDARIES', R - L, 200)
     T(d, (L, 330), 'AGENT', f, TEAL, 1); T(d, (L + tw('AGENT ', f), 330), 'BOUNDARIES', f, CORAL, 1)
-    q1, q2 = '3 AI agents. 1 job: pick your next', 'vacation city. How do you split it?'
-    T(d, (L, 556), q1, fit(SB, q1, R - L, 44), INKC, 1); T(d, (L, 610), q2, fit(SB, q2, R - L, 44), INKC, 1)
+    q = 'Three AI agents, one job: pick your next vacation city. How do you split the work?'
+    for i, ln in enumerate(wrap(q, SB(42), R - L)): T(d, (L, 556 + i * 54), ln, SB(42), INKC, 1)
     y0, y1 = 690, 1170; cw = (R - L - 30) // 2; ax0, ax1, bx0, bx1 = L, L + cw, R - cw, R
     # A: by step, a relay line with a note passing along
     d.rounded_rectangle((ax0, y0, ax1, y1), 26, fill=SOFT_C)
