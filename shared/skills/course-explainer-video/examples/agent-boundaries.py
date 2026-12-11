@@ -161,22 +161,13 @@ def s_city(d, t):
 
 def s_test(d, t):
     T(d, (L, 338), 'THE BOUNDARY TEST', fit(D, 'THE BOUNDARY TEST', R - L, 140), TEAL, 1)
-    T(d, (L, 506), 'Split off an agent only if it gets a YES:', fit(SB, 'Split off an agent only if it gets a YES:', R - L, 44), INKC, 1)
-    rows = (('OWN MESS?', 'Lots of messy digging, only a short answer back',
-             'WHY: the helper reads 50 pages, so the boss only reads 1 and stays focused.'),
-            ('WORKS ALONE?', 'It can finish without checking in with the others',
-             'WHY: no notes pass mid-job, so nothing gets lost, and they can all run at once.'),
-            ('OWN TOOLBOX?', 'It needs a very different set of tools or rules',
-             'WHY: one agent juggling too many tools grabs the wrong one.'))
-    for i, (big, small, why) in enumerate(rows):
-        y = 580 + i * 236; s0 = 0.4 + i * 2.2
-        numrow(d, t, s0, y, i + 1, big, small, TEAL)
-        a = prog(t, s0 + 0.9, 0.35)
-        if a > 0:
-            ls = wrap(why, SB(34), R - L - 140)
-            d.rounded_rectangle((L + 96, y + 100, R + 10, y + 124 + len(ls) * 42), 14, fill=C(SOFT_T, a))
-            for k, ln in enumerate(ls): T(d, (L + 116, y + 112 + k * 42), ln, SB(34), TEAL, a)
-    dark_card(d, t, 7.2, 1300, 'NO TO ALL 3?', 'Keep it inside one agent.', kcol=(150, 230, 240))
+    T(d, (L, 510), 'Give a part its own agent only if it', SB(44), INKC, 1)
+    T(d, (L, 564), 'gets a YES to one of these:', SB(44), INKC, 1)
+    rows = ((1, 'OWN MESS?', 'Lots of messy digging, but only a short answer comes back'),
+            (2, 'WORKS ALONE?', 'It can finish without checking in with the others'),
+            (3, 'OWN TOOLBOX?', 'It needs a very different set of tools or rules'))
+    for i, (n, big, small) in enumerate(rows): numrow(d, t, 0.4 + i * 1.0, 660 + i * 150, n, big, small, TEAL)
+    dark_card(d, t, 3.6, 1120, 'NO TO ALL 3?', 'Keep it inside one agent.', kcol=(150, 230, 240))
 
 
 def s_bad(d, t):
@@ -220,5 +211,5 @@ def s_cheat(d, t):
     T(d, (MID, 1280), 'Comment a number', SB(46), GREY, prog(t, 1.5, 0.3), 'mm')
 
 
-DUR = [7.5, 10.0, 10.5, 13.5, 9.5, 10.0, 9.0]
+DUR = [7.5, 10.0, 10.5, 10.0, 9.5, 10.0, 9.0]
 SCENES = [s_hook, s_step, s_city, s_test, s_bad, s_answer, s_cheat]
