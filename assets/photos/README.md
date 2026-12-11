@@ -25,3 +25,4 @@ The script turns the photo the right way up, **removes all metadata** (including
 | `presidio-view.jpg` | Agentic AI Module 5 video |
 | `victorian-house.jpg` | Post-quantum cryptography, alternate look (not posted) |
 | `golden-gate-footbridge.jpg` | Webhooks vs. polling (AI Concepts carousel + video, draft) |
+| `bar-two-cocktails.jpg` | IDE vs. coding agents video (AI Concepts, draft; shifted down 260 px with a dark top fade) |

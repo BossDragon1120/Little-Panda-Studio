@@ -6,7 +6,7 @@ Fun device: "who's driving?" An IDE = YOU drive (the AI is lane assist). A codin
 answered in scene 3 after the dated convergence examples. Scene 4 is a 4-job "IDE or agent?" quiz,
 scene 5 the rule of thumb, scene 6 a screenshot-this card + comment ask.
 
-Look: house frosted panel over the Fort Mason pier photo (the road + truck = the driving joke).
+Look: house frosted panel over Dana's bar photo with two cocktails (assets/photos/bar-two-cocktails.jpg).
 Blue = you drive (IDE), orange = AI drives (agent), purple = both (merged).
 
 Sources (fact check in script-and-caption.md):
@@ -20,7 +20,7 @@ Sources (fact check in script-and-caption.md):
   - The New Stack 2026 comparison: many teams run two tools, a terminal agent for big refactors and an
     editor agent for everyday edits.
 Render:
-  BG=assets/photos/fort-mason-pier.jpg python3 shared/skills/course-explainer-video/course_explainer.py <this file> render
+  BG=<bar-two-cocktails.jpg shifted down 260 px, dark fade on top> python3 shared/skills/course-explainer-video/course_explainer.py <this file> render
 """
 import math
 import course_explainer as ce
