@@ -77,23 +77,27 @@ def tagline(d, y, text, a, col=GREY, size=34):
 def s_hook(d, t):
     T(d, (L, 330), 'IDE vs.', fit(D, 'IDE vs.', R - L, 130), YOU, 1)
     T(d, (L, 470), 'CODING AGENT', fit(D, 'CODING AGENT', R - L, 150), AI, 1)
-    T(d, (L, 676), "Who's driving your code?", fit(SB, "Who's driving your code?", R - L, 54), INKC, 1)
+    # spell out IDE right away (Dana, 2026-12-11)
+    d.rounded_rectangle((L - 14, 664, R + 14, 764), 22, fill=C(SOFT_Y, 0.96))
+    T(d, (L + 6, 672), 'IDE = Integrated Development Environment', fit(SB, 'IDE = Integrated Development Environment', R - L - 20, 38), YOU, 1)
+    T(d, (L + 6, 720), 'a fancy name for the app where you write code', fit(SR, 'a fancy name for the app where you write code', R - L - 20, 30), INKC, 1)
+    T(d, (L, 784), "Who's driving your code?", fit(SB, "Who's driving your code?", R - L, 54), INKC, 1)
     # two wheels: you vs AI, gently turning
-    wheel(d, L + 120, 830, 80, YOU, 1, 0.25 * math.sin(t * 2.2))
-    T(d, (L + 120, 940), 'YOU', M(30, 800), YOU, 1, 'mm')
-    T(d, (MID, 830), 'or', SB(46), GREY, 1, 'mm')
-    wheel(d, R - 120, 830, 80, AI, 1, 0.25 * math.sin(t * 2.2 + 1.5))
-    T(d, (R - 120, 940), 'THE AI', M(30, 800), AI, 1, 'mm')
+    wheel(d, L + 120, 920, 66, YOU, 1, 0.25 * math.sin(t * 2.2))
+    T(d, (L + 120, 1012), 'YOU', M(30, 800), YOU, 1, 'mm')
+    T(d, (MID, 920), 'or', SB(46), GREY, 1, 'mm')
+    wheel(d, R - 120, 920, 66, AI, 1, 0.25 * math.sin(t * 2.2 + 1.5))
+    T(d, (R - 120, 1012), 'THE AI', M(30, 800), AI, 1, 'mm')
     # the quiz
-    y = 1010
+    y = 1056
     T(d, (L, y), 'Quick guess: Cursor is...', fit(SB, 'Quick guess: Cursor is...', R - L, 44), INKC, 1)
     opts = (('A', 'An IDE', YOU), ('B', 'A coding agent', AI), ('C', 'Both, now', BOTH))
     for i, (k, txt, col) in enumerate(opts):
         a = 1 if i == 0 else prog(t, i * 0.35, 0.3)
-        yy = y + 70 + i * 74 + (1 - a) * 14
-        badge(d, L + 10, yy, k, col, 60, a)
-        T(d, (L + 92, yy + 30), txt, SB(42), INKC, a, 'lm')
-    tagline(d, 1350, 'Lock in your guess. Answer coming up.', prog(t, 1.6, 0.3))
+        yy = y + 66 + i * 70 + (1 - a) * 14
+        badge(d, L + 10, yy, k, col, 58, a)
+        T(d, (L + 92, yy + 29), txt, SB(40), INKC, a, 'lm')
+    tagline(d, 1394, 'Lock in your guess. Answer coming up.', prog(t, 1.6, 0.3))
 
 
 def driver_card(d, t, y, h, big, col, soft, line, does, examples, a, spin_ph):
@@ -117,8 +121,7 @@ def s_two(d, t):
                 'You give it a goal, not keystrokes.',
                 'It reads the files, edits, runs the tests, shows you.',
                 'e.g. Claude Code, OpenAI Codex, Copilot agent', prog(t, 2.0, 0.35), 2)
-    tagline(d, 1170, 'IDE = Integrated Development Environment', prog(t, 3.6, 0.3), GREY, 30)
-    tagline(d, 1220, '(a fancy word for "the coding app")', prog(t, 3.6, 0.3), GREY, 30)
+    tagline(d, 1180, 'Same goal, different driver.', prog(t, 3.6, 0.3), GREY, 36)
 
 
 def merge_road(d, t, y0, y1):
@@ -172,31 +175,33 @@ def s_merge(d, t):
     tagline(d, 1376, 'Same app, two modes: steer it, or hand it the keys.', prog(t, 6.2, 0.3), INKC, 32)
 
 
-JOBS = (('Fix a typo you can already see', 'IDE', YOU),
-        ('Add a feature that touches 20 files', 'AGENT', AI),
-        ('Learn how the code actually works', 'IDE', YOU),
-        ('Clear 30 small bug tickets overnight', 'CLOUD AGENT', AI))
+JOBS = (('Fix a typo you can already see', 'IDE', YOU, 'One line, and you know where. Faster to just fix it.'),
+        ('Add a feature that touches 20 files', 'AGENT', AI, 'Lots of files + tests to run: let the AI do the legwork.'),
+        ('Learn how the code actually works', 'IDE', YOU, 'You learn by driving, not by watching from the back seat.'),
+        ('Clear 30 small bug tickets overnight', 'CLOUD AGENT', AI, 'It works while you sleep. You review the fixes at breakfast.'))
+REV0, REVGAP = 3.4, 1.4   # first answer, then one every 1.4 s so each "why" can be read
 
 
 def s_quiz(d, t):
     chip(d, L, 336, 'QUICK QUIZ', BOTH, 1, solid=True, f=M(30, 800))
     T(d, (L, 404), 'IDE OR AGENT?', fit(D, 'IDE OR AGENT?', R - L, 140), INKC, 1)
-    T(d, (L, 572), 'Guess each job before the answer pops up:', fit(SB, 'Guess each job before the answer pops up:', R - L, 38), GREY, 1)
-    y = 640
-    for i, (job, ans, col) in enumerate(JOBS):
-        a = prog(t, 0.15 + i * 0.35, 0.3); yy = y + i * 160 + (1 - a) * 16
+    sub = 'Pause and guess each one. Answers + why:'
+    T(d, (L, 572), sub, fit(SB, sub, R - L, 38), GREY, 1)
+    y = 636
+    for i, (job, ans, col, why) in enumerate(JOBS):
+        a = prog(t, 0.15 + i * 0.35, 0.3); yy = y + i * 176 + (1 - a) * 16
         if a <= 0: continue
-        rev = prog(t, 3.4 + i * 0.9, 0.3)
+        rev = prog(t, REV0 + i * REVGAP, 0.3)
         fill = tuple(int(f + (g - f) * rev) for f, g in zip(WHITE, SOFT_Y if col == YOU else SOFT_A))
-        d.rounded_rectangle((L - 14, yy, R + 14, yy + 136), 24, fill=C(fill, a * 0.94),
+        d.rounded_rectangle((L - 14, yy, R + 14, yy + 156), 24, fill=C(fill, a * 0.94),
                             outline=C(col, rev) if rev > 0 else None, width=5)
-        badge(d, L + 6, yy + 34, str(i + 1), GREY if rev < 0.5 else col, 66, a)
-        T(d, (L + 96, yy + 24), job, fit(SB, job, R - L - 110, 38), INKC, a)
+        badge(d, L + 6, yy + 44, str(i + 1), GREY if rev < 0.5 else col, 66, a)
+        T(d, (L + 96, yy + 18), job, fit(SB, job, R - L - 110 - 210, 38), INKC, a)
         if rev > 0:
-            pill(d, L + 96, yy + 76, ans, col, rev, M(24, 800))
+            pill(d, R, yy + 16, ans, col, rev, M(24, 800), 'r')
+            T(d, (L + 96, yy + 108), why, fit(SR, why, R - L - 110, 32), INKC, rev, 'lm')
         else:
-            T(d, (L + 96, yy + 100), '?', SB(36), GREY, a * (0.5 + 0.5 * math.sin(t * 6)), 'lm')
-    tagline(d, 1330, 'Pause and guess...', prog(t, 0.9, 0.3) * (1 - prog(t, 3.4, 0.3)), GREY, 36)
+            T(d, (L + 96, yy + 108), '?', SB(40), GREY, a * (0.5 + 0.5 * math.sin(t * 6)), 'lm')
 
 
 RULES = (('SMALL + YOU KNOW WHERE', 'Drive it yourself in the IDE.', YOU),
@@ -212,7 +217,7 @@ def s_rule(d, t):
         a = prog(t, 0.3 + i * 1.0, 0.35); yy = y + i * 190 + (1 - a) * 18
         if a <= 0: continue
         d.rounded_rectangle((L - 14, yy, R + 14, yy + 166), 24, fill=C(WHITE, a * 0.92))
-        badge(d, L + 6, yy + 18, str(i + 1), col, 76, a)
+        badge(d, L + 6, yy + 44, str(i + 1), col, 76, a)
         T(d, (L + 104, yy + 10), big, fit(D, big, R - L - 116, 64), col, a)
         T(d, (L + 104, yy + 98), small, fit(SB, small, R - L - 116, 38), INKC, a)
     a = prog(t, 3.6, 0.35)
@@ -245,5 +250,5 @@ def s_cheat(d, t):
 
 
 # calm pace: ~3-4 s to read after each scene's last animation
-DUR = [7.0, 10.5, 11.0, 10.5, 9.5, 8.0]
+DUR = [7.0, 10.5, 11.0, 12.5, 9.5, 8.0]
 SCENES = [s_hook, s_two, s_merge, s_quiz, s_rule, s_cheat]
