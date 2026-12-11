@@ -32,7 +32,7 @@ L, R = X0, X1
 MID = (L + R) / 2
 
 META = {'series': 'AI CONCEPTS', 'course_tag': 'IDE vs. CODING AGENT', 'output': 'ide-vs-coding-agents.mp4',
-        'start_in': 0.3}
+        'start_in': 0.3, 'speed': 0.8}   # Dana 2026-12-11: builds slower in every scene
 
 
 def SB(s): return S(s, 800)
@@ -250,5 +250,5 @@ def s_cheat(d, t):
 
 
 # calm pace: ~3-4 s to read after each scene's last animation
-DUR = [7.0, 10.5, 12.7, 14.0, 8.5, 8.0]
+DUR = [7.5, 11.0, 14.8, 16.8, 9.5, 8.0]   # with speed 0.8: ~3 s of reading after each scene's last item
 SCENES = [s_hook, s_two, s_merge, s_quiz, s_rule, s_cheat]
