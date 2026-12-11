@@ -126,7 +126,7 @@ def s_two(d, t):
 
 def merge_road(d, t, y0, y1):
     """Two lanes (blue, orange) bending into one purple road."""
-    k = prog(t, 0.1, 1.2)
+    k = prog(t, 0.1, 2.0)
     ym = y0 + (y1 - y0) * 0.62
     pts_l, pts_r = [], []
     for i in range(41):
@@ -139,7 +139,7 @@ def merge_road(d, t, y0, y1):
     if len(pts_l) > 1:
         d.line(pts_l, fill=C(YOU, 1), width=22, joint='curve')
         d.line(pts_r, fill=C(AI, 1), width=22, joint='curve')
-    k2 = prog(t, 1.2, 0.5)
+    k2 = prog(t, 2.0, 0.7)
     if k2 > 0:
         d.rounded_rectangle((MID - 52, ym - 6, MID + 52, ym + (y1 - ym) * k2), 16, fill=C(BOTH, 1))
     T(d, (L + 110, y0 - 34), 'IDEs', M(28, 800), YOU, 1, 'mm')
@@ -158,28 +158,28 @@ def s_merge(d, t):
     y = 684
     n = 0
     for col, head, rows in FACTS:
-        a = prog(t, 0.9 + n * 1.0, 0.3)
+        a = prog(t, 1.8 + n * 1.6, 0.45)
         T(d, (L, y), head, M(30, 800), col, a)
         y += 48
         for when, what in rows:
-            a = prog(t, 1.2 + n * 1.0, 0.35); n += 1
+            a = prog(t, 2.1 + n * 1.6, 0.5); n += 1
             if a > 0:
                 d.rounded_rectangle((L - 14, y - 4 + (1 - a) * 12, R + 14, y + 78 + (1 - a) * 12), 18, fill=C(WHITE, a * 0.9))
                 pill(d, L, y + 10 + (1 - a) * 12, when, col, a, M(22, 800))
                 T(d, (L + 160, y + 38 + (1 - a) * 12), what, fit(SB, what, R - L - 170, 32), INKC, a, 'lm')
             y += 94
         y += 14
-    rev = prog(t, 5.6, 0.4)
+    rev = prog(t, 8.6, 0.5)
     sc = 1 + 0.15 * (1 - rev)
     T(d, (MID, 1300), 'ANSWER: C. CURSOR IS BOTH NOW.', fit(D, 'ANSWER: C. CURSOR IS BOTH NOW.', (R - L) * sc, int(66 * sc)), BOTH, rev, 'mm')
-    tagline(d, 1376, 'Same app, two modes: steer it, or hand it the keys.', prog(t, 6.2, 0.3), INKC, 32)
+    tagline(d, 1376, 'Same app, two modes: steer it, or hand it the keys.', prog(t, 9.3, 0.4), INKC, 32)
 
 
 JOBS = (('Fix a typo you can already see', 'IDE', YOU, 'One line, and you know where. Faster to just fix it.'),
         ('Add a feature that touches 20 files', 'AGENT', AI, 'Lots of files + tests to run: let the AI do the legwork.'),
         ('Learn how the code actually works', 'IDE', YOU, 'You learn by driving, not by watching from the back seat.'),
         ('Clear 30 small bug tickets overnight', 'CLOUD AGENT', AI, 'It works while you sleep. You review the fixes at breakfast.'))
-REV0, REVGAP = 3.4, 1.4   # first answer, then one every 1.4 s so each "why" can be read
+REV0, REVGAP = 4.6, 2.2   # first answer, then one every 1.4 s so each "why" can be read
 
 
 def s_quiz(d, t):
@@ -189,9 +189,9 @@ def s_quiz(d, t):
     T(d, (L, 572), sub, fit(SB, sub, R - L, 38), GREY, 1)
     y = 636
     for i, (job, ans, col, why) in enumerate(JOBS):
-        a = prog(t, 0.15 + i * 0.35, 0.3); yy = y + i * 176 + (1 - a) * 16
+        a = prog(t, 0.3 + i * 0.7, 0.45); yy = y + i * 176 + (1 - a) * 16
         if a <= 0: continue
-        rev = prog(t, REV0 + i * REVGAP, 0.3)
+        rev = prog(t, REV0 + i * REVGAP, 0.4)
         fill = tuple(int(f + (g - f) * rev) for f, g in zip(WHITE, SOFT_Y if col == YOU else SOFT_A))
         d.rounded_rectangle((L - 14, yy, R + 14, yy + 156), 24, fill=C(fill, a * 0.94),
                             outline=C(col, rev) if rev > 0 else None, width=5)
@@ -214,13 +214,13 @@ def s_rule(d, t):
     T(d, (L, 482), '3 rules:', SB(44), GREY, 1)
     y = 560
     for i, (big, small, col) in enumerate(RULES):
-        a = prog(t, 0.3 + i * 1.0, 0.35); yy = y + i * 190 + (1 - a) * 18
+        a = prog(t, 0.4 + i * 1.5, 0.5); yy = y + i * 190 + (1 - a) * 18
         if a <= 0: continue
         d.rounded_rectangle((L - 14, yy, R + 14, yy + 166), 24, fill=C(WHITE, a * 0.92))
         badge(d, L + 6, yy + 44, str(i + 1), col, 76, a)
         T(d, (L + 104, yy + 10), big, fit(D, big, R - L - 116, 64), col, a)
         T(d, (L + 104, yy + 98), small, fit(SB, small, R - L - 116, 38), INKC, a)
-    a = prog(t, 3.6, 0.35)
+    a = prog(t, 5.0, 0.5)
     if a > 0:
         d.rounded_rectangle((L - 14, 1150, R + 14, 1290), 24, fill=C(SOFT_B, a))
         T(d, (MID, 1192), 'PRO MOVE: USE BOTH', D(52), BOTH, a, 'mm')
@@ -250,5 +250,5 @@ def s_cheat(d, t):
 
 
 # calm pace: ~3-4 s to read after each scene's last animation
-DUR = [7.0, 10.5, 11.0, 12.5, 9.5, 8.0]
+DUR = [7.0, 10.5, 12.7, 14.0, 8.5, 8.0]
 SCENES = [s_hook, s_two, s_merge, s_quiz, s_rule, s_cheat]
