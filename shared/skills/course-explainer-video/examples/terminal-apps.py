@@ -7,8 +7,8 @@ pick-yours cheat sheet with a comment ask.
 
 Analogy: the terminal app is the TV, the commands are the show. Same shows on every TV.
 
-Look: house frosted panel over Dana's cafe photo with the laptop (assets/photos/cafe-bar-laptop.jpg),
-shifted down 300 px with a dark top fade so the mouse is cut off and the laptop + juice show under the panel.
+Look: house frosted panel over Dana's skyscrapers-looking-up photo (assets/photos/skyscrapers-looking-up.jpg; v1 used
+cafe-bar-laptop.jpg shifted down 300 px).
 Colors: Terminal = slate, iTerm2 = green, Ghostty = purple, Warp = orange.
 
 Sources (fact check in the episode file / script-and-caption.md):
@@ -19,7 +19,7 @@ Sources (fact check in the episode file / script-and-caption.md):
   - iTerm2: free GPL macOS terminal, split panes, search, deep settings; optional AI plugin (bring your key).
   - Terminal: built into macOS.
 Render:
-  BG=<bg-cafe-laptop-shifted.jpg> python3 shared/skills/course-explainer-video/course_explainer.py <this file> render
+  BG=assets/photos/skyscrapers-looking-up.jpg python3 shared/skills/course-explainer-video/course_explainer.py <this file> render
 """
 import math
 import course_explainer as ce
