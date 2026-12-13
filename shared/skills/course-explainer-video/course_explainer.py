@@ -65,7 +65,7 @@ def make_bg():
     p = os.environ.get('BG')
     if p and os.path.exists(p):
         im = Image.open(p).convert('RGB'); s = max(W / im.width, H / im.height)
-        im = im.resize((int(im.width * s) + 1, int(im.height * s) + 1)); l = (im.width - W) // 2; tp = (im.height - H) // 2
+        im = im.resize((int(im.width * s) + 1, int(im.height * s) + 1)); l = int((im.width - W) * float(os.environ.get('BG_X', 0.5))); tp = (im.height - H) // 2
         return im.crop((l, tp, l + W, tp + H))
     # placeholder "photo": warm dusk gradient + soft bokeh
     im = Image.new('RGB', (W, H)); d = ImageDraw.Draw(im)

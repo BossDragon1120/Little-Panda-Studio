@@ -23,5 +23,6 @@ The script turns the photo the right way up, **removes all metadata** (including
 | `mushrooms.jpg` | 7 Powers book explainer video |
 | `pink-dahlia.jpg` | Hobbling (AI Concepts #5) |
 | `presidio-view.jpg` | Agentic AI Module 5 video |
-| `victorian-house.jpg` | Post-quantum cryptography, alternate look (not posted) |
+| `victorian-house.jpg` | Post-quantum cryptography, alternate look (not posted); agent boundaries first post (deleted) |
+| `prague-tram-sunset.jpg` | Agent boundaries video, repost (`BG_X=0.3`) |
 | `golden-gate-footbridge.jpg` | Webhooks vs. polling (AI Concepts carousel + video, draft) |

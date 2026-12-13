@@ -85,8 +85,8 @@ STEPS = ('SEARCH', 'READ', 'WRITE')
 def s_hook(d, t):
     f = fit(D, 'AGENT BOUNDARIES', R - L, 200)
     T(d, (L, 330), 'AGENT', f, TEAL, 1); T(d, (L + tw('AGENT ', f), 330), 'BOUNDARIES', f, CORAL, 1)
-    q = 'Three AI agents, one job: pick your next vacation city. How do you split the work?'
-    for i, ln in enumerate(wrap(q, SB(42), R - L)): T(d, (L, 556 + i * 54), ln, SB(42), INKC, 1)
+    for i, ln in enumerate(('Three AI helpers ("agents") must pick', 'your vacation city. How do they split it?')):
+        T(d, (L, 556 + i * 54), ln, fit(SB, ln, R - L, 42), INKC, 1)
     y0, y1 = 690, 1170; cw = (R - L - 30) // 2; ax0, ax1, bx0, bx1 = L, L + cw, R - cw, R
     # A: by step, a relay line with a note passing along
     d.rounded_rectangle((ax0, y0, ax1, y1), 26, fill=SOFT_C)
@@ -161,13 +161,13 @@ def s_city(d, t):
 
 def s_test(d, t):
     T(d, (L, 338), 'THE BOUNDARY TEST', fit(D, 'THE BOUNDARY TEST', R - L, 140), TEAL, 1)
-    T(d, (L, 506), 'Split off an agent only if it gets a YES:', fit(SB, 'Split off an agent only if it gets a YES:', R - L, 44), INKC, 1)
-    rows = (('OWN MESS?', 'Lots of messy digging, only a short answer back',
+    T(d, (L, 506), 'Give a task its own agent only if it gets a YES:', fit(SB, 'Give a task its own agent only if it gets a YES:', R - L, 44), INKC, 1)
+    rows = (('LOTS OF READING?', 'It digs through a lot, but hands back a short answer',
              'WHY: the helper reads 50 pages, so the boss only reads 1 and stays focused.'),
             ('WORKS ALONE?', 'It can finish without checking in with the others',
              'WHY: no notes pass mid-job, so nothing gets lost, and they can all run at once.'),
-            ('OWN TOOLBOX?', 'It needs a very different set of tools or rules',
-             'WHY: one agent juggling too many tools grabs the wrong one.'))
+            ('DIFFERENT TOOLS?', 'It needs very different apps or rules',
+             'WHY: one AI juggling too many apps grabs the wrong one.'))
     for i, (big, small, why) in enumerate(rows):
         y = 580 + i * 236; s0 = 0.4 + i * 2.2
         numrow(d, t, s0, y, i + 1, big, small, TEAL)
@@ -184,7 +184,7 @@ def s_bad(d, t):
     T(d, (L, 510), '3 red flags you split in the wrong spot:', fit(SB, '3 red flags you split in the wrong spot:', R - L, 44), INKC, 1)
     rows = ((1, 'Steps of the same job', 'Plan it, do it, check it: same job, same notes'),
             (2, 'Constant back-and-forth', 'They have to ask each other questions all day'),
-            (3, 'One shared whiteboard', 'Both keep editing the same data'))
+            (3, 'One shared file', 'They both keep editing the same thing'))
     for i, (n, big, small) in enumerate(rows): numrow(d, t, 0.4 + i * 1.0, 610 + i * 150, n, big, small, CORAL)
     dark_card(d, t, 3.6, 1070, 'THE FIX', 'Work that shares the same notes stays in ONE agent.')
 
@@ -198,21 +198,21 @@ def s_answer(d, t):
     for i, txt in enumerate(('Each agent keeps the whole story.', 'They work side by side.', 'Only a short report crosses the line.')):
         a2 = prog(t, 0.9 + i * 0.5, 0.3)
         check(d, L, y + 32, GOOD, a2, 1.2); T(d, (L + 62, y + 30), txt, fit(SB, txt, R - L - 62, 46), INKC, a2, 'lm'); y += 96
-    dark_card(d, t, 2.8, y + 24, 'THE CATCH', 'More agents use 3 to 10x more AI tokens (Anthropic). Start with ONE agent. Split only when the test says yes.')
+    dark_card(d, t, 2.8, y + 24, 'THE CATCH', 'Teams of agents use 3 to 10x more computing, and that costs money (Anthropic). Start with ONE agent. Split only when the test says yes.')
 
 
 def s_cheat(d, t):
     chip(d, L, 338, 'SCREENSHOT THIS', CORAL, 1, solid=int(t * 2) % 2 == 0, f=M(32, 800))
     T(d, (L, 410), 'AGENT BOUNDARIES', fit(D, 'AGENT BOUNDARIES', R - L, 150), TEAL, 1)
-    T(d, (L, 570), 'Split by who needs which notes,', fit(SB, 'Split by who needs which notes,', R - L, 44), INKC, 1)
+    T(d, (L, 570), 'Split where helpers don\'t pass notes,', fit(SB, 'Split where helpers don\'t pass notes,', R - L, 44), INKC, 1)
     T(d, (L, 624), 'not by job title. Split only if:', fit(SB, 'not by job title. Split only if:', R - L, 44), INKC, 1)
     y = 704
-    for i, (name, line) in enumerate((('OWN MESS', 'short answer back'), ('WORKS ALONE', 'no checking in'), ('OWN TOOLBOX', 'different tools'))):
+    for i, (name, line) in enumerate((('LOTS OF READING', 'short answer back'), ('WORKS ALONE', 'no checking in'), ('DIFFERENT TOOLS', 'different apps'))):
         a = prog(t, 0.1 + i * 0.15, 0.25)
         d.ellipse((L, y, L + 60, y + 60), fill=C(TEAL, a)); T(d, (L + 30, y + 32), str(i + 1), D(38), WHITE, a, 'mm')
-        T(d, (L + 82, y + 30), name, M(34, 800), TEAL, a, 'lm')
-        T(d, (L + 380, y + 30), line, fit(lambda z: S(z, 700), line, R - L - 380, 36), INKC, a, 'lm'); y += 76
-    tl = 'PART 2: what goes in each agent\'s toolbox. Follow!'
+        T(d, (L + 82, y + 30), name, fit(lambda z: M(z, 800), name, 360, 34), TEAL, a, 'lm')
+        T(d, (L + 470, y + 30), line, fit(lambda z: S(z, 700), line, R - L - 470, 36), INKC, a, 'lm'); y += 76
+    tl = 'Follow for Part 2: which apps each agent gets.'
     T(d, (L, 944), tl, fit(SB, tl, R - L, 38), CORAL, prog(t, 0.6, 0.3))
     a = prog(t, 1.2, 0.3)
     T(d, (MID, 1080), 'HOW MANY AGENTS WOULD', fit(D, 'HOW MANY AGENTS WOULD', R - L, 84), INKC, a, 'mm')
