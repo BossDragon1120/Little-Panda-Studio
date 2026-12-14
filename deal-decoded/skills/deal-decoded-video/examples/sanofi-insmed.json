@@ -1,7 +1,7 @@
 {
   "output": "deal-decoded-sanofi-insmed.mp4",
   "palette": "navy",
-  "episode": "#003",
+  "episode": "TEST",
   "tickers": "SANOFI / INSM",
   "ticker_items": [
     "SANOFI > INSMED",

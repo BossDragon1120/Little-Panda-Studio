@@ -1,6 +1,6 @@
 # Deal Decoded: Video Renderer
 
-![Seven frames from Deal Decoded #001, CrowdStrike buys Zscaler](preview.png)
+![Seven frames from a Deal Decoded test episode, CrowdStrike buys Zscaler](preview.png)
 
 **What it does:** turns a fact-checked Deal Decoded script into an 86-second vertical TikTok video. A short JSON spec describes what goes on screen; one Python script draws every frame and encodes the MP4 in about 25 seconds. The video is silent on purpose: I record the voiceover myself, timed to the script.
 
@@ -14,6 +14,6 @@
 - **Long text shrinks to fit.** Each section stacks below the one before it, so a wordier deal doesn't break the layout.
 - **Facts only from the script.** The spec is filled from the fact-checked talk track; nothing on screen is looked up separately.
 
-**Examples:** [`crwd-zs.json`](examples/crwd-zs.json) (CrowdStrike → Zscaler, #001) and [`sanofi-insmed.json`](examples/sanofi-insmed.json) (Sanofi → Insmed).
+**Examples:** [`crwd-zs.json`](examples/crwd-zs.json) (CrowdStrike → Zscaler, test) and [`sanofi-insmed.json`](examples/sanofi-insmed.json) (Sanofi → Insmed, test).
 
 **Used by:** the [`deal-decoded-scout`](../../agents/deal-decoded-scout.md) agent, after [`deal-decoded-script`](../deal-decoded-script) writes the script.

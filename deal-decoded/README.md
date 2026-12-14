@@ -1,6 +1,6 @@
 # Deal Decoded: M&A account
 
-Everything for the Deal Decoded TikTok account: $1B+ M&A deals explained for people who don't work in finance. It has its own audience, separate from the AI account, so it keeps its own numbers and lessons.
+Everything for the Deal Decoded TikTok account: the important AI deals (who's buying whom, and why) explained for people who don't work in finance. It has its own audience, separate from the AI account, so it keeps its own numbers and lessons.
 
 | Folder | What's in it |
 |---|---|
