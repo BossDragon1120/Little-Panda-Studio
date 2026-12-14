@@ -1,7 +1,7 @@
 """AI Concepts video: PROMPT CACHING for laymen (draft, 2026-12-14).
 
 Fun device: hook quiz "To reply 'lol' to your 50th message, your AI rereads... A) just your last message
-B) the WHOLE chat" (answer B in scene 2), a "CACHE HIT OR MISS?" 3-round game, and a cheat sheet with a
+B) the WHOLE chat" (answer B in scene 2), a "REUSE OR REREAD?" 3-round game (v3: plainer than HIT/MISS), and a cheat sheet with a
 comment ask ("Did you guess right? Comment A or B").
 
 Analogy: a bookmark. You don't restart a book from page 1 every night; caching saves the part already read.
@@ -135,46 +135,88 @@ def s_reread(d, t):
     T(d, (L + 10, 1310), s3, fit(SR, s2, R - L - 20, 36), GREY, prog(t, 5.6, 0.4))
 
 
-def s_cache(d, t):
-    pill(d, L, 326, 'THE FIX', TEAL, 1, M(30, 800), h=56)
-    T(d, (L, 400), 'PROMPT CACHING', fit(D, 'PROMPT CACHING', R - L, 140), TEAL, 1)
-    pt1, pt2 = 'Save the part it already read.', 'Only read what is new.'
-    T(d, (L, 560), pt1, fit(SB, pt1, R - L, 50), INKC, 1)
-    T(d, (L, 624), pt2, fit(SB, pt1, R - L, 50), ORNG, 1)
-    # the chat: big old part (saved) + small new part
-    x, w = L + 10, 560
+def block(d, x, y, w, h, col, a, text, f=None, sub=None):
+    if a <= 0: return
+    d.rounded_rectangle((x, y, x + w, y + h), 18, fill=C(col, a))
+    T(d, (x + 22, y + h / 2 + 1), text, f or SB(30), WHITE, a, 'lm')
+
+
+def s_start(d, t):
+    pill(d, L, 326, "WHAT'S \"THE START\"?", TEAL, 1, M(28, 800), h=56)
+    T(d, (L, 400), 'THE START', fit(D, 'THE START', R - L, 140), TEAL, 1)
+    pt1, pt2 = 'The stuff the AI gets again', 'every time, before your new question.'
+    T(d, (L, 572), pt1, fit(SB, pt2, R - L, 44), INKC, 1)
+    T(d, (L, 626), pt2, fit(SB, pt2, R - L, 44), INKC, 1)
+    # two questions about the same contract, side by side
+    w = 360; xa, xb = L + 6, R - 6 - w
+    for k, (x, q) in enumerate(((xa, 'Due date?'), (xb, 'Who signed?'))):
+        a = prog(t, 0.3 + k * 0.9, 0.4)
+        if a <= 0: continue
+        T(d, (x + w / 2, 718), f'QUESTION {k + 1}', M(26, 800), GREY, a, 'mm')
+        block(d, x, 750, w, 78, TEAL, a, 'Instructions')
+        block(d, x, 838, w, 78, TEAL, a, 'A contract')
+        block(d, x, 946, w, 78, ORNG, prog(t, 0.6 + k * 0.9, 0.4), q)
+    # SAME / NEW markers between the columns
+    mx = (xa + w + xb) / 2
+    a = prog(t, 2.2, 0.35)
+    T(d, (mx, 806), '=', D(80), TEAL, a, 'mm'); T(d, (mx, 870), 'SAME', M(26, 800), TEAL, a, 'mm')
+    a = prog(t, 2.8, 0.35)
+    T(d, (mx, 978), '=', D(80), ORNG, a, 'mm'); d.line((mx + 14, 950, mx - 14, 1006), fill=C(ORNG, a), width=6) if a > 0 else None; T(d, (mx, 1044), 'NEW', M(26, 800), ORNG, a, 'mm')
+    a = prog(t, 3.6, 0.4)
+    card(d, 1090, 1400, TEAL, a)
+    s1 = 'Top part = THE START. Same every time.'
+    T(d, (L + 10, 1124), s1, fit(SB, s1, R - L - 20, 40), TEAL, a)
+    s2 = 'Bottom part = your new question.'
+    T(d, (L + 10, 1190), s2, fit(SB, s1, R - L - 20, 40), ORNG, prog(t, 4.2, 0.4))
+    s3 = 'In a chat, the start is all your old messages.'
+    T(d, (L + 10, 1270), s3, fit(SR, s3, R - L - 20, 34), GREY, prog(t, 4.8, 0.4))
+    s4 = 'In an app, its instructions + your files.'
+    T(d, (L + 10, 1322), s4, fit(SR, s3, R - L - 20, 34), GREY, prog(t, 4.8, 0.4))
+
+
+def notepad(d, x, y, a, text='NOTES'):
+    if a <= 0: return
+    d.rounded_rectangle((x, y, x + 170, y + 110), 14, fill=C(TEAL, a))
+    for k in range(3): d.line((x + 24, y + 58 + k * 16, x + 146, y + 58 + k * 16), fill=C((200, 240, 236), a), width=4)
+    T(d, (x + 85, y + 28), text, M(24, 800), WHITE, a, 'mm')
+
+
+def s_saves(d, t):
+    pill(d, L, 326, 'HOW IT SAVES', TEAL, 1, M(28, 800), h=56)
+    T(d, (L, 400), 'IT KEEPS NOTES', fit(D, 'IT KEEPS NOTES', R - L, 130), TEAL, 1)
+    pt1, pt2 = 'Reads the start ONCE.', 'Reuses its notes after that.'
+    T(d, (L, 572), pt1, fit(SB, pt2, R - L, 44), INKC, 1)
+    T(d, (L, 626), pt2, fit(SB, pt2, R - L, 44), INKC, 1)
+    # row 1: first question -> reads the whole start, saves notes
     a = prog(t, 0.2, 0.35)
-    k = prog(t, 0.9, 0.8)   # turns teal = saved
-    old = (200, 205, 216)
-    col = tuple(int(old[j] + (TEAL[j] - old[j]) * k) for j in range(3))
-    labels = ('Instructions', 'Your document', 'Messages 1-49')
-    for i, lab in enumerate(labels):
-        yy = 720 + i * 92
-        d.rounded_rectangle((x, yy, x + w, yy + 78), 20, fill=C(col, a))
-        T(d, (x + 28, yy + 40), lab, SB(34), WHITE, a, 'lm')
-    a2 = prog(t, 2.2, 0.35)
-    d.rounded_rectangle((x, 1000, x + w, 1078), 20, fill=C(ORNG, a2))
-    T(d, (x + 28, 1040), 'Message 50 (new)', SB(34), WHITE, a2, 'lm')
-    # stamps on the right
-    sx = x + w + 40
-    a3 = prog(t, 1.6, 0.3)
-    if a3 > 0:
-        d.rounded_rectangle((sx, 790, R + 4, 900), 18, outline=C(TEAL, a3), width=6)
-        T(d, ((sx + R) / 2, 828), 'SAVED', D(52), TEAL, a3, 'mm')
-        T(d, ((sx + R) / 2, 876), 'skip it', SB(28), TEAL, a3, 'mm')
-    a4 = prog(t, 2.8, 0.3)
-    if a4 > 0:
-        d.rounded_rectangle((sx, 990, R + 4, 1090), 18, outline=C(ORNG, a4), width=6)
-        T(d, ((sx + R) / 2, 1024), 'READ', D(48), ORNG, a4, 'mm')
-        T(d, ((sx + R) / 2, 1068), 'just this', SB(28), ORNG, a4, 'mm')
-    a5 = prog(t, 4.0, 0.4)
-    card(d, 1140, 1400, TEAL, a5)
-    s1 = "It's a bookmark."
-    T(d, (L + 10, 1176), s1, fit(SB, s1, R - L - 20, 48), INKC, a5)
+    T(d, (L, 706), 'QUESTION 1', M(26, 800), GREY, a)
+    sc = prog(t, 0.5, 1.2)
+    d.rounded_rectangle((L, 744, L + 420, 834), 18, fill=C((200, 205, 216), a))
+    if sc > 0: d.rounded_rectangle((L, 744, L + max(36, 420 * sc), 834), 18, fill=C(ORNG, a))
+    T(d, (L + 22, 790), 'Reads the start', SB(32), WHITE, a, 'lm')
+    a2 = prog(t, 1.8, 0.3)
+    T(d, (L + 470, 790), '->', M(40, 800), GREY, a2, 'mm')
+    notepad(d, L + 520, 734, a2, 'SAVED')
+    T(d, (R, 790), 'slow', SB(34), ORNG, a2, 'rm')
+    # row 2: next question -> grabs the notes, reads only the new question
+    a3 = prog(t, 2.8, 0.35)
+    T(d, (L, 884), 'QUESTION 2', M(26, 800), GREY, a3)
+    notepad(d, L, 932, a3, 'NOTES')
+    T(d, (L + 200, 985), '+', D(60), GREY, a3, 'mm')
+    a4 = prog(t, 3.4, 0.35)
+    d.rounded_rectangle((L + 240, 940, L + 560, 1030), 18, fill=C(ORNG, a4))
+    T(d, (L + 400, 985), 'New question', SB(32), WHITE, a4, 'mm')
+    T(d, (R, 985), 'fast', SB(34), TEAL, prog(t, 3.8, 0.3), 'rm')
+    a5 = prog(t, 4.6, 0.4)
+    card(d, 1100, 1400, TEAL, a5)
+    s1 = "Like a bookmark."
+    T(d, (L + 10, 1136), s1, fit(SB, s1, R - L - 20, 48), INKC, a5)
     s2 = "You don't restart a book from page 1"
     s3 = 'every night. You pick up where you left off.'
-    T(d, (L + 10, 1252), s2, fit(SR, s3, R - L - 20, 36), GREY, prog(t, 4.6, 0.4))
-    T(d, (L + 10, 1306), s3, fit(SR, s3, R - L - 20, 36), GREY, prog(t, 4.6, 0.4))
+    T(d, (L + 10, 1214), s2, fit(SR, s3, R - L - 20, 36), GREY, prog(t, 5.2, 0.4))
+    T(d, (L + 10, 1266), s3, fit(SR, s3, R - L - 20, 36), GREY, prog(t, 5.2, 0.4))
+    s4 = 'This trick is called prompt caching.'
+    T(d, (L + 10, 1330), s4, fit(SB, s4, R - L - 20, 36), TEAL, prog(t, 5.8, 0.4))
 
 
 def bar(d, x, y, wmax, frac, col, a, label, val, h=64):
@@ -204,36 +246,37 @@ def s_payoff(d, t):
     tagline(d, 1372, 'Source: Anthropic prompt caching test', prog(t, 5.0, 0.4), GREY, 26)
 
 
-ROUNDS = (('Same instructions, brand-new question', True, 'Start matches. Skips ahead.'),
-          ('Changed one word at the very top', False, 'Everything after it gets reread.'),
-          ('Came back after a 30-minute coffee break', False, 'Saves usually last ~5 minutes.'))
+ROUNDS = (('Same contract. New question.', True, 'The start is the same. Notes still fit.'),
+          ('One word in the instructions changed', False, "The start changed. Old notes don't fit."),
+          ('You come back 30 minutes later', False, 'Notes get tossed after ~5 min unused.'))
 
 
 def s_game(d, t):
-    T(d, (L, 322), 'HIT OR MISS?', fit(D, 'HIT OR MISS?', R - L, 140), INKC, 1)
-    pt = 'Only works if the START is exactly the same.'
-    T(d, (L, 496), pt, fit(SB, pt, R - L, 42), TEAL, 1)
+    T(d, (L, 322), 'REUSE OR REREAD?', fit(D, 'REUSE OR REREAD?', R - L, 130), INKC, 1)
+    pt = 'Notes only work if the start is EXACTLY the same.'
+    T(d, (L, 482), pt, fit(SB, pt, R - L, 40), TEAL, 1)
     for i, (txt, hit, why) in enumerate(ROUNDS):
         s = 0.3 + i * 2.6
         a = prog(t, s, 0.4)
         if a <= 0: continue
-        yy = 570 + i * 270 + (1 - a) * 16
+        yy = 556 + i * 250 + (1 - a) * 16
         r = prog(t, s + 1.5, 0.3)
         col = TEAL if hit else REDC
-        d.rounded_rectangle((L - 14, yy, R + 14, yy + 246), 24, fill=C(SOFT[col] if r > 0.5 else SOFT[INKC], a * 0.96))
-        badge(d, L + 4, yy + 22, str(i + 1), INKC, 62, a)
-        T(d, (L + 88, yy + 53), txt, fit(SB, txt, R - L - 100, 38), INKC, a, 'lm')
+        d.rounded_rectangle((L - 14, yy, R + 14, yy + 230), 24, fill=C(SOFT[col] if r > 0.5 else SOFT[INKC], a * 0.96))
+        badge(d, L + 4, yy + 20, str(i + 1), INKC, 62, a)
+        T(d, (L + 88, yy + 51), txt, fit(SB, txt, R - L - 100, 38), INKC, a, 'lm')
         if r > 0:
-            pill(d, L + 6, yy + 118 + (1 - r) * 10, 'HIT' if hit else 'MISS', col, r, D(44), h=74)
-            T(d, (L + 160, yy + 155), why, fit(SR, why, R - L - 190, 36), col, r, 'lm')
+            w = pill(d, L + 6, yy + 112 + (1 - r) * 10, 'REUSE' if hit else 'REREAD', col, r, D(40), h=70)
+            T(d, (L + 6 + w + 24, yy + 147), why, fit(SR, why, R - L - w - 40, 34), col, r, 'lm')
+    tagline(d, 1336, 'Techies call these a cache HIT or MISS.', prog(t, 8.2, 0.4), GREY, 30)
 
 
 def s_cheat(d, t):
     chip(d, L, 330, 'SCREENSHOT THIS', TEAL, 1, solid=int(t * 2) % 2 == 0, f=M(30, 800))
     T(d, (L, 396), 'PROMPT CACHING', fit(D, 'PROMPT CACHING', R - L, 120), INKC, 1)
-    rows = (('WHAT', 'Your AI saves the part it already read'),
+    rows = (('WHAT', 'AI keeps notes on the start, reuses them'),
             ('WHY', 'Up to 90% cheaper, up to 85% faster'),
-            ('RULE', 'Same start. Put new stuff at the end.'),
+            ('RULE', 'Keep the start the same. New stuff at the end.'),
             ('WHO', 'App builders turn it on. You feel the speed.'))
     y = 570
     for i, (k, v) in enumerate(rows):
@@ -249,5 +292,5 @@ def s_cheat(d, t):
     tagline(d, 1280, "(No judgment. Your AI rereads everything too.)", prog(t, 4.0, 0.3), GREY, 30)
 
 
-DUR = [8.0, 11.5, 11.0, 11.0, 13.5, 9.5]
-SCENES = [s_hook, s_reread, s_cache, s_payoff, s_game, s_cheat]
+DUR = [8.0, 11.5, 10.5, 11.0, 11.0, 14.5, 9.5]
+SCENES = [s_hook, s_reread, s_start, s_saves, s_payoff, s_game, s_cheat]
