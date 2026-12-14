@@ -5,7 +5,7 @@
 | Account | Folder | What it teaches |
 |---|---|---|
 | **Little Panda** ([@littlepanda1321](https://www.tiktok.com/@littlepanda1321)) | [`little-panda-ai/`](little-panda-ai/) | AI and tech, made fun and clear: AI Concepts, Course Explainers |
-| **Deal Decoded** _(new account, link to come)_ | [`deal-decoded/`](deal-decoded/) | $1B+ M&A deals explained for people who don't work in finance, plus M&A podcast episodes |
+| **Deal Decoded** _(new account, link to come)_ | [`deal-decoded/`](deal-decoded/) | Important AI deals (who's buying whom, and why) explained for people who don't work in finance, plus M&A podcast episodes |
 | _Books and podcasts_ (account to be decided) | [`books-and-podcasts/`](books-and-podcasts/) | One idea from a book or podcast I'm reading or hearing |
 
 Both use the same studio: the skills and agents in [`shared/`](shared/). This repo holds the Claude agents and skills that produce it, and every finished episode: finding the story, writing the script, building vertical slides, assembling video with my own voiceover, and (later) posting and learning from engagement.
@@ -14,7 +14,7 @@ Both use the same studio: the skills and agents in [`shared/`](shared/). This re
 
 | Input | Where it comes from | What it becomes |
 |---|---|---|
-| 📰 **What's happening** | News and filings, watched by scout agents (e.g. new $1B+ M&A deals) | Timely explainers such as Deal Decoded |
+| 📰 **What's happening** | News and filings, watched by scout agents (e.g. new AI deals) | Timely explainers such as Deal Decoded |
 | 📚 **What I'm learning and reading** | My notes repo, [Learn and Reflect](https://github.com/BossDragon1120/Learn-and-Reflect): courses, meetups, research, monthly books and daily M&A Science episodes | Evergreen explainers: if I learned it, I teach it |
 
 The learning inputs are the flywheel: every course I take and every book I read produces notes, and those notes become videos.
@@ -58,7 +58,7 @@ Every format is designed for TikTok before any other platform:
 
 | Subject | Series (account) | Input | What it is | Look |
 |---|---|---|---|---|
-| **M&A** | [**Deal Decoded**](deal-decoded/series/deal-decoded.md) (Deal Decoded account) | 📰 News | $1B+ M&A announcements explained for people who don't work in finance | Navy + lime |
+| **M&A** | [**Deal Decoded**](deal-decoded/series/deal-decoded.md) (Deal Decoded account) | 📰 News | Important AI deals, explained for people who don't work in finance | Navy + lime |
 | **AI · Tech** | [**AI Concepts**](little-panda-ai/series/ai-concepts.md) (formerly AI Vocab) | 📚 Notes | One AI or tech idea per post, usually 2 slides (teaser + infographic), made fun: a whodunit, a dating app, a game screen | A fresh look every post, on my photos |
 | **AI · Tech · Business** | [**Course Explainers**](little-panda-ai/series/course-explainers.md) | 📚 Notes | The key ideas from a course module I just took | Frosted text panel over a dusk gradient, one animated diagram per idea |
 | **Any** | _Books and podcasts_ ([`books-and-podcasts/`](books-and-podcasts/)) | 📖 Books | One idea from this month's book and what it changed in my thinking | |

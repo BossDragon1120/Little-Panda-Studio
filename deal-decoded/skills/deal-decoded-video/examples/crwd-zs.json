@@ -1,7 +1,7 @@
 {
   "output": "deal-decoded-crwd-zs.mp4",
   "palette": "navy",
-  "episode": "#001",
+  "episode": "TEST",
   "tickers": "CRWD / ZS",
   "ticker_items": [
     "CRWD > ZS",

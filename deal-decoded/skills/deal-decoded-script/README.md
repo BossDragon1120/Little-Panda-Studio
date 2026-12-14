@@ -1,6 +1,6 @@
 # Deal Decoded: Script Writer
 
-**What it does:** turns a $1B+ M&A press release into a 90-second TikTok that a non-finance viewer can follow. It explains what each company does through everyday analogies, gives a synergy hypothesis, shows why the deal touches the viewer's life, names the risk to watch, and ends with a deal card worth screenshotting.
+**What it does:** turns an AI deal's press release into a 90-second TikTok that a non-finance viewer can follow. It explains what each company does through everyday analogies, gives a synergy hypothesis, shows why the deal touches the viewer's life, names the risk to watch, and ends with a deal card worth screenshotting.
 
 **Why I built it:** I spend my working days on M&A integration. Most deal coverage is written for bankers. I wanted a repeatable format that makes deals understandable for everyone else, without dumbing down the numbers.
 

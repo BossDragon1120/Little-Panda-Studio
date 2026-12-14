@@ -1,7 +1,7 @@
 {
   "output": "deal-decoded-linamar-genie.mp4",
   "palette": "navy",
-  "episode": "#002",
+  "episode": "TEST",
   "tickers": "LINAMAR / GENIE",
   "ticker_items": [
     "LINAMAR > GENIE",

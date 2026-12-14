@@ -37,7 +37,7 @@ Change lengths with `durations` (seven values) and keep the script's timestamps 
    ```
    Set `FONT_DIR` to use another folder. Requires Python 3 with Pillow, and ffmpeg.
 3. **Write the spec** `<buyer>-<target>.json`, starting from [`examples/crwd-zs.json`](examples/crwd-zs.json):
-   - `episode`: next number in the series. `tickers`: stock tickers only if the sources confirm them, otherwise short names.
+   - `episode`: next number in the series, counting from #001 (F5 → Zenity, Dec 2026). Videos made before it were tests and don't count. `tickers`: stock tickers only if the sources confirm them, otherwise short names.
    - `ticker_items`: 4–6 facts from the deal card.
    - `hook.value` and `decimals`: the headline value. `tags`: 2–3 short structure facts.
    - `buyer` / `target`: `verb` + `what` form the second headline (`what` is lime); `sub` is an optional lime line. `visual` is `tiles` (3 or 6 items with `label`, `icon`, optional `alert: true` to flash red during the callout) or `flow` (people → `hub` → up to 4 `right` boxes, optional `blocked_label`). Add either a `callout` or a `stat`, not both.

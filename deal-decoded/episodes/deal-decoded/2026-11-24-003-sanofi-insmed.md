@@ -1,6 +1,6 @@
 ---
 series: deal-decoded
-number: 3
+number: test               # made before the series restarted at #001 (F5 → Zenity)
 title: "Sanofi buys Insmed"
 theme: m&a                  # business | leadership | tech | ai | m&a
 date: 2026-11-24
@@ -16,7 +16,7 @@ posted: ""
 tiktok: ""                  # paste the TikTok link once posted
 ---
 
-# Deal Decoded #003: Sanofi buys Insmed — talk track
+# Deal Decoded (test): Sanofi buys Insmed — talk track
 
 Silent video (for voiceover): [`video-silent.mp4`](2026-11-24-003-sanofi-insmed/video-silent.mp4)
 
