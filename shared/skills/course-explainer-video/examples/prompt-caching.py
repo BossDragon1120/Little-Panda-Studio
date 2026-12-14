@@ -6,7 +6,7 @@ comment ask ("Did you guess right? Comment A or B").
 
 Analogy: a bookmark. You don't restart a book from page 1 every night; caching saves the part already read.
 
-Look: house frosted panel over Dana's cliffs-and-water photo (assets/photos/cliffs-and-water.jpg, first use).
+Look: house frosted panel over Dana's string lights at night photo (assets/photos/string-lights-night.jpg; v1 used cliffs-and-water.jpg).
 Colors: teal = saved (cache), orange = new / reread, red = miss.
 
 Sources (fact check in script-and-caption.md):
@@ -16,7 +16,7 @@ Sources (fact check in script-and-caption.md):
   - Anthropic docs: cache lasts 5 minutes by default (refreshed each time it is used), 1-hour option;
     the start of the prompt must match exactly. OpenAI caches automatically for prompts of 1,024+ tokens.
 Render:
-  BG=assets/photos/cliffs-and-water.jpg python3 shared/skills/course-explainer-video/course_explainer.py <this file> render
+  BG=assets/photos/string-lights-night.jpg python3 shared/skills/course-explainer-video/course_explainer.py <this file> render
 """
 import course_explainer as ce
 from course_explainer import *
