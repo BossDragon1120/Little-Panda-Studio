@@ -271,6 +271,32 @@ def s_game(d, t):
     tagline(d, 1336, 'Techies call these a cache HIT or MISS.', prog(t, 8.2, 0.4), GREY, 30)
 
 
+HABITS = (('Keep going in the same chat', "Don't paste it all into a new one."),
+          ("Don't edit an old message near the top", 'That changes the start. Full reread.'),
+          ('Took a long break? No problem.', 'The next reply is just a bit slower.'))
+
+
+def s_you(d, t):
+    q = 'WHAT DO YOU HAVE TO DO?'
+    T(d, (L, 322), q, fit(D, q, R - L, 96), INKC, 1)
+    a = prog(t, 0.3, 0.35)
+    sc = 1 + 0.25 * (1 - a)
+    f = D(int(150 * sc))
+    T(d, (MID, 520), 'NOTHING!', f, TEAL, a, 'mm')
+    pt1, pt2 = 'The AI apps you use do it for you,', 'behind the scenes. You just get faster replies.'
+    T(d, (L, 628), pt1, fit(SB, pt2, R - L, 40), INKC, prog(t, 1.0, 0.4))
+    T(d, (L, 680), pt2, fit(SB, pt2, R - L, 40), INKC, prog(t, 1.0, 0.4))
+    T(d, (L, 770), '3 HABITS THAT HELP', M(30, 800), GREY, prog(t, 2.0, 0.3))
+    for i, (h, why) in enumerate(HABITS):
+        a = prog(t, 2.4 + i * 1.3, 0.4)
+        if a <= 0: continue
+        yy = 820 + i * 196 + (1 - a) * 14
+        d.rounded_rectangle((L - 14, yy, R + 14, yy + 176), 24, fill=C(SOFT[TEAL], a * 0.96))
+        badge(d, L + 4, yy + 20, str(i + 1), TEAL, 62, a)
+        T(d, (L + 88, yy + 51), h, fit(SB, h, R - L - 100, 38), INKC, a, 'lm')
+        T(d, (L + 88, yy + 118), why, fit(SR, why, R - L - 100, 34), GREY, a, 'lm')
+
+
 def s_cheat(d, t):
     chip(d, L, 330, 'SCREENSHOT THIS', TEAL, 1, solid=int(t * 2) % 2 == 0, f=M(30, 800))
     T(d, (L, 396), 'PROMPT CACHING', fit(D, 'PROMPT CACHING', R - L, 120), INKC, 1)
@@ -292,5 +318,10 @@ def s_cheat(d, t):
     tagline(d, 1280, "(No judgment. Your AI rereads everything too.)", prog(t, 4.0, 0.3), GREY, 30)
 
 
-DUR = [8.0, 11.5, 10.5, 11.0, 11.0, 14.5, 9.5]
-SCENES = [s_hook, s_reread, s_start, s_saves, s_payoff, s_game, s_cheat]
+def slow(fn, k=0.85):
+    """Play a scene's animations a bit slower than META['speed'] (Dana, 2026-12-14: slower after the hook)."""
+    return lambda d, t: fn(d, 0.3 + (t - 0.3) * k)
+
+
+DUR = [8.0, 13.0, 12.5, 13.0, 12.5, 16.5, 14.0, 10.5]
+SCENES = [s_hook] + [slow(f) for f in (s_reread, s_start, s_saves, s_payoff, s_game, s_you, s_cheat)]
