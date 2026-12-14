@@ -244,6 +244,62 @@ def s_away(d, t):
     T(d, (L + 10, 1328), s3, fit(SR, s3, R - L - 20, 30), GREY, prog(t, 5.6, 0.4))
 
 
+def s_real(d, t):
+    T(d, (L, 322), 'IN REAL LIFE', fit(D, 'IN REAL LIFE', R - L, 130), INKC, 1)
+    pt1, pt2 = 'Notion added prompt caching to Notion AI', 'to make it faster and cheaper.'
+    T(d, (L, 492), pt1, fit(SB, pt1, R - L, 40), TEAL, 1)
+    T(d, (L, 544), pt2, fit(SB, pt1, R - L, 40), TEAL, 1)
+    cx, base = R - 170, 1040
+    labs = (('AI instructions', TOY[0]), ('your page', TOY[1]), ('your page', TOY[1]), ('your page', TOY[1]))
+    for i, (lab, col) in enumerate(labs):
+        toy(d, cx, slot(base, i), col, prog(t, 0.3 + i * 0.25, 0.3), lab)
+    k = prog(t, 2.0, 0.4)
+    toy(d, cx, slot(base, 4) - (1 - k) * 140, ORNG, k, 'your question')
+    g = prog(t, 1.4, 0.3)
+    if g > 0:
+        d.rounded_rectangle((cx - BW / 2 - 14, slot(base, 3) - 24, cx + BW / 2 + 14, base + 4), 20, outline=C(TEAL, g), width=5)
+    T(d, (L, 650), 'Bottom blocks:', SB(34), GREY, prog(t, 1.2, 0.3))
+    T(d, (L, 696), 'the same every time', SB(40), TEAL, prog(t, 1.4, 0.3))
+    T(d, (L, 760), 'KEPT', D(70), TEAL, prog(t, 1.6, 0.3))
+    T(d, (L, 880), 'Top block:', SB(34), GREY, prog(t, 2.2, 0.3))
+    T(d, (L, 926), 'new every time', SB(40), ORNG, prog(t, 2.2, 0.3))
+    T(d, (L, 990), 'ADDED', D(70), ORNG, prog(t, 2.4, 0.3))
+    a = prog(t, 3.6, 0.4)
+    card(d, 1110, 1400, TEAL, a)
+    q1 = '"We\'re excited to use prompt caching to make'
+    q2 = 'Notion AI faster and cheaper..."'
+    T(d, (L + 10, 1146), q1, fit(SR, q1, R - L - 20, 34), INKC, a)
+    T(d, (L + 10, 1196), q2, fit(SR, q1, R - L - 20, 34), INKC, a)
+    T(d, (L + 10, 1262), 'Simon Last, Notion co-founder', SB(30), TEAL, a)
+    T(d, (L + 10, 1320), 'via Anthropic', SR(26), GREY, a)
+
+
+AIS = (('CLAUDE', TOY[4], 'App builders switch it on.', 'Keeps the tower 5 min (or 1 hour).'),
+       ('OPENAI', TEAL, 'On automatically.', 'Keeps it about 5 to 10 min.'),
+       ('GEMINI', TOY[3], 'On automatically (newer models).', 'Plus a manual option.'))
+
+
+def s_vary(d, t):
+    T(d, (L, 322), 'EVERY AI DOES IT', fit(D, 'EVERY AI DOES IT', R - L, 116), INKC, 1)
+    T(d, (L, 440), 'A BIT DIFFERENTLY', fit(D, 'EVERY AI DOES IT', R - L, 116), TEAL, 1)
+    pt = 'Same idea. Different settings.'
+    T(d, (L, 596), pt, fit(SB, pt, R - L, 40), INKC, 1)
+    for i, (name, col, l1, l2) in enumerate(AIS):
+        a = prog(t, 0.4 + i * 1.2, 0.4)
+        if a <= 0: continue
+        yy = 660 + i * 194 + (1 - a) * 14
+        d.rounded_rectangle((L - 14, yy, R + 14, yy + 178), 24, fill=C((255, 255, 255), a * 0.9))
+        pill(d, L + 4, yy + 20, name, col, a, D(34), h=56)
+        T(d, (L + 6, yy + 96), l1, fit(SB, l1, R - L - 20, 36), INKC, a)
+        T(d, (L + 6, yy + 140), l2, fit(SR, l2, R - L - 20, 32), GREY, a)
+    a = prog(t, 4.4, 0.4)
+    card(d, 1250, 1400, ORNG, a)
+    s1 = 'Tiny towers never get kept.'
+    T(d, (L + 10, 1276), s1, fit(SB, s1, R - L - 20, 38), INKC, a)
+    s2 = 'How big is "big enough"? Depends on the model.'
+    T(d, (L + 10, 1336), s2, fit(SR, s2, R - L - 20, 32), ORNG, a)
+
+
 def s_cheat(d, t):
     chip(d, L, 330, 'SCREENSHOT THIS', TEAL, 1, solid=int(t * 2) % 2 == 0, f=M(30, 800))
     T(d, (L, 396), 'PROMPT CACHING', fit(D, 'PROMPT CACHING', R - L, 116), INKC, 1)
@@ -269,5 +325,5 @@ def slow(fn, k=0.85):
     return lambda d, t: fn(d, 0.3 + (t - 0.3) * k)
 
 
-DUR = [8.0, 13.5, 11.0, 13.5, 12.0, 10.0]
-SCENES = [s_hook] + [slow(f) for f in (s_without, s_with, s_bottom, s_away, s_cheat)]
+DUR = [8.0, 13.5, 11.0, 13.5, 12.0, 12.5, 12.5, 10.0]
+SCENES = [s_hook] + [slow(f) for f in (s_without, s_with, s_bottom, s_away, s_real, s_vary, s_cheat)]
