@@ -86,7 +86,7 @@ def s_hook(d, t):
     # the quiz
     y = 790
     q1 = "To reply 'lol' to your 50th message,"
-    q2 = 'your AI rereads...'
+    q2 = 'an AI with NO shortcut rereads...'
     T(d, (L, y), q1, fit(SB, q1, R - L, 44), INKC, 1)
     T(d, (L, y + 58), q2, fit(SB, q1, R - L, 44), INKC, 1)
     opts = (('A', 'Just your last message', ORNG), ('B', 'The WHOLE chat. All 50.', TEAL))
@@ -97,7 +97,7 @@ def s_hook(d, t):
         badge(d, L + 6, yy, k, col, 68, a)
         T(d, (L + 100, yy + 34), txt, fit(SB, txt, R - L - 120, 44), INKC, a, 'lm')
     tagline(d, 1250, 'Lock in your guess.', prog(t, 1.2, 0.3), INKC, 44, SB)
-    tagline(d, 1320, "Then I'll show you the trick that fixes it.", prog(t, 1.6, 0.3), GREY, 34)
+    tagline(d, 1320, "Then I'll show you the shortcut that fixes it.", prog(t, 1.6, 0.3), GREY, 34)
 
 
 def column(d, x, y, w, n, a, scan, col=ORNG, h=34, gap=10):
@@ -114,7 +114,7 @@ def s_reread(d, t):
     pill(d, L, 326, 'ANSWER: B', TEAL, 1, M(30, 800), h=56)
     T(d, (L, 400), 'IT REREADS', fit(D, 'IT REREADS', R - L, 140), INKC, 1)
     T(d, (L, 548), 'EVERYTHING', fit(D, 'IT REREADS', R - L, 140), ORNG, 1)
-    pt = 'Every reply. From the very top.'
+    pt = 'With no shortcut: every reply, from the top.'
     T(d, (L, 722), pt, fit(SB, pt, R - L, 44), INKC, 1)
     # three replies: each one rereads a longer chat
     for k in range(3):
@@ -215,7 +215,7 @@ def s_saves(d, t):
     s3 = 'every night. You pick up where you left off.'
     T(d, (L + 10, 1214), s2, fit(SR, s3, R - L - 20, 36), GREY, prog(t, 5.2, 0.4))
     T(d, (L + 10, 1266), s3, fit(SR, s3, R - L - 20, 36), GREY, prog(t, 5.2, 0.4))
-    s4 = 'This trick is called prompt caching.'
+    s4 = 'This shortcut is called prompt caching.'
     T(d, (L + 10, 1330), s4, fit(SB, s4, R - L - 20, 36), TEAL, prog(t, 5.8, 0.4))
 
 
@@ -273,7 +273,7 @@ def s_game(d, t):
 
 HABITS = (('Keep going in the same chat', "Don't paste it all into a new one."),
           ("Don't edit an old message near the top", 'That changes the start. Full reread.'),
-          ('Took a long break? No problem.', 'The next reply is just a bit slower.'))
+          ('Took a long break? No problem.', 'The notes expire, so it rereads once.'))
 
 
 def s_you(d, t):
@@ -283,7 +283,7 @@ def s_you(d, t):
     sc = 1 + 0.25 * (1 - a)
     f = D(int(150 * sc))
     T(d, (MID, 520), 'NOTHING!', f, TEAL, a, 'mm')
-    pt1, pt2 = 'The AI apps you use do it for you,', 'behind the scenes. You just get faster replies.'
+    pt1, pt2 = 'Your AI apps already use this shortcut,', 'so they skip the rereading for you.'
     T(d, (L, 628), pt1, fit(SB, pt2, R - L, 40), INKC, prog(t, 1.0, 0.4))
     T(d, (L, 680), pt2, fit(SB, pt2, R - L, 40), INKC, prog(t, 1.0, 0.4))
     T(d, (L, 770), '3 HABITS THAT HELP', M(30, 800), GREY, prog(t, 2.0, 0.3))
@@ -315,7 +315,7 @@ def s_cheat(d, t):
     pill(d, MID - 20, 1090, 'A', ORNG, prog(t, 3.0, 0.25), D(40), 'r', 70)
     pill(d, MID + 20, 1090, 'B', TEAL, prog(t, 3.2, 0.25), D(40), 'l', 70)
     tagline(d, 1214, 'Comment A or B', prog(t, 3.6, 0.3), INKC, 44, SB)
-    tagline(d, 1280, "(No judgment. Your AI rereads everything too.)", prog(t, 4.0, 0.3), GREY, 30)
+    tagline(d, 1280, "(Now you know the shortcut behind fast AI replies.)", prog(t, 4.0, 0.3), GREY, 30)
 
 
 def slow(fn, k=0.85):
