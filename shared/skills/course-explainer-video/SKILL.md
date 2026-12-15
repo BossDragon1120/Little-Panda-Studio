@@ -33,17 +33,17 @@ The go-forward standard for Little Panda Studio explainers made from notes (Cour
 
 One idea per scene. Show it, don't list it: each scene needs a moving diagram, not just bullets.
 
-**The opening screen moves from the first frame.** Follow "Videos: moving from the first frame" in [`engagement-playbook`](../engagement-playbook/SKILL.md). In practice for `s_hook`:
-- Start the first headline line's `rise` at a negative time (e.g. `-0.15`) so it is already visible and still moving at t = 0; the first scene has no fade-in, so whatever `s_hook` draws at t = 0 is the first frame people see.
-- Give the hook its own small animation that acts out the hook and keeps running until about 3 s: words punching in, a count-up, A/B options sliding in, a pulsing chip or pointer. Chips and the plain sentence can still arrive later.
-- Let the headline settle by about 1.5 s so it can be read.
-- Check it in the preview step by adding `0 0.5 1 2` to the stills: frame 0 must already show the hook, and those four frames must all look different.
-
 ## Helpers you write scenes with
 `label(d, t, text)`, `title(d, t, text)`, `rise(...)` (fade-and-rise text), `para(...)` (wrapped text), `box(...)` (white card), `chip(...)`, `node(...)` (circle with a letter), `arrow(...)`, `check(...)`, `fit(font, text, maxw, size)` (shrinks to fit), `prog(t, start, dur)` (eased 0→1). Every scene is `def s_name(d, t)` where `t` is seconds into the scene and `d` draws on a transparent layer; pass the fade value `a` as the alpha to every draw call.
 
 ## Make it land
 Before writing scenes, load [`engagement-playbook`](../engagement-playbook/SKILL.md) and choose one fun device for the video. For a video that usually means a **quiz** beat ("Pause: which pattern would you use here?", answered in the next scene), a running **funny scenario** (one character the patterns happen to), or a **game** framing (levels, a scoreboard). End on the cheat sheet with one easy comment ask, and hand Dana the title, caption and hashtags in one code block.
+
+**The opening screen moves from the first frame.** Follow "Videos: moving from the first frame" in [`engagement-playbook`](../engagement-playbook/SKILL.md). In practice for `s_hook`:
+- Start the first headline line's `rise` at a negative time (e.g. `-0.15`) so it is already visible and still moving at t = 0; the first scene has no fade-in, so whatever `s_hook` draws at t = 0 is the first frame people see.
+- Give the hook its own small animation that acts out the hook and keeps running until about 3 s: words punching in, a count-up, A/B options sliding in, a pulsing chip or pointer. Chips and the plain sentence can still arrive later.
+- Let the headline settle by about 1.5 s so it can be read.
+- Check it in the preview step by adding `0 0.5 1 2` to the stills: frame 0 must already show the hook, and those four frames must all look different.
 
 ## Steps
 1. **Get the ideas.** If no hook was chosen yet, write one with the `tiktok-hook` skill first. Read the module note (in Learn-and-Reflect, or notes the creator pastes). Pick the 3–5 ideas that teach best. Put only claims from the notes on screen; mark any example you invent (sample code, sample steps, role names) as illustrative when you hand off.
