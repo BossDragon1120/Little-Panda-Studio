@@ -31,6 +31,14 @@ How to find it: ask "what everyday drama, game or guessing moment could this ide
 - Open a question the viewer wants closed: a whodunit, a guess, two answers that disagree, a surprising claim. Slide 2 pays it off in the first thing they read.
 - Write it with `tiktok-hook`; the `quiz`, `mystery` and `funny-scenario` patterns there pair with the devices above.
 
+### Videos: moving from the first frame
+On TikTok people decide to stay or scroll in about a second, and a still or empty opening reads as a slow or frozen video. So every video's opening screen is animated from frame one (Dana, 2026-12-15):
+- **Frame 0 is never blank.** At t = 0 the hook headline (or the topic name) is already on screen, at least partly drawn. Don't fade the first scene in from an empty panel; start entrances mid-motion instead (a word already halfway through its rise, a line already drawing).
+- **Something moves in the first 0.3 s, and motion keeps going through the whole hook** (about the first 3 s). Good moves: headline words punching in one after another, a number counting up, quiz options A and B sliding in and a pointer wobbling between them, a red string drawing between pins, a character icon popping in, a progress or loading bar filling, an arrow sweeping.
+- **The motion acts out the hook**, not just decoration: a quiz flips its options in, a mystery draws its clue, a big number counts up, a versus screen slams the two sides together.
+- **Still readable.** The main headline settles by about 1.5 s and holds still long enough to read; the movement continues around it. No strobe or fast flashing.
+- **Check it:** preview stills of the hook at t = 0, 0.5, 1.0 and 2.0 s. Frame 0 must show the hook, and no two of those frames may look the same.
+
 ## 3. Ask for one easy action
 Almost nobody comments yet, so every caption ends with **one** ask that takes two seconds. Record it as `engagement_ask:`.
 
@@ -62,6 +70,7 @@ If the on-screen hook differs from the title, give it in a second code block.
 - [ ] One fun device, and a friend would smile, guess or want to tag someone.
 - [ ] Slide 1 is a teaser that opens a question; slide 2 answers it at once.
 - [ ] The caption ends with one easy ask.
+- [ ] **Video:** the opening screen moves from frame one (hook visible at t = 0, motion within 0.3 s and through the first ~3 s; see "Videos: moving from the first frame").
 
 **Clear to a layman** (Dana's rule)
 - [ ] One clear takeaway up front, tied to something people already use.

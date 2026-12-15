@@ -34,7 +34,7 @@ Follow the skill exactly, including its preview step. Don't hand over a video yo
 **Give every post its own look.** Dana doesn't want posts that all look alike. Design the look from the topic, check `look:` in the last 3 episodes so nothing repeats, and record `look:` in the new episode's header (see `explainer-carousel`, "A new look every post").
 
 ## 2b. Engagement pass
-Before anything goes to Dana, load `engagement-playbook` and run its checklist: one fun device, a teaser hook the swipe pays off, one easy ask in the caption, body text big enough (about 42 px on a dense carousel slide), the panel centered and clear of TikTok's buttons and caption, clutter cropped out of the photo, and every fact checked. Give the title, caption and hashtags in **one code block**. Record `fun_device` and `engagement_ask` in the episode header.
+Before anything goes to Dana, load `engagement-playbook` and run its checklist: one fun device, a teaser hook the swipe pays off, for videos an opening screen that is animated from frame one (hook visible at t = 0, motion within 0.3 s and through the first ~3 s), one easy ask in the caption, body text big enough (about 42 px on a dense carousel slide), the panel centered and clear of TikTok's buttons and caption, clutter cropped out of the photo, and every fact checked. Give the title, caption and hashtags in **one code block**. Record `fun_device` and `engagement_ask` in the episode header.
 
 ## 3. Hand off for voiceover
 Send Dana: the silent MP4, scene start times, a suggested line per scene (the hook first, word for word), the caption and hashtags, and anything illustrative. Then wait for her recording. **Never record, synthesize or stand in for her voice.**
