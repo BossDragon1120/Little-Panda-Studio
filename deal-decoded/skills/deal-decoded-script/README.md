@@ -10,4 +10,4 @@
 - **The synergy section is labeled a hypothesis.** Company synergy targets are projections, and the deal card says so.
 - **Every figure comes from the primary source** (8-K or press release). Fields that weren't disclosed are dropped, not guessed.
 
-**Used by:** the [`deal-decoded-scout`](../../agents/deal-decoded-scout.md) agent, which finds deals and hands each one to this skill.
+**Used by:** the [`deal-decoded`](../../agents/deal-decoded.md) agent, which finds deals and hands each one to this skill.

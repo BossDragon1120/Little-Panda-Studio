@@ -16,4 +16,4 @@
 
 **Examples:** [`crwd-zs.json`](examples/crwd-zs.json) (CrowdStrike → Zscaler, #001) and [`sanofi-insmed.json`](examples/sanofi-insmed.json) (Sanofi → Insmed).
 
-**Used by:** the [`deal-decoded-scout`](../../agents/deal-decoded-scout.md) agent, after [`deal-decoded-script`](../deal-decoded-script) writes the script.
+**Used by:** the [`deal-decoded`](../../agents/deal-decoded.md) agent, after [`deal-decoded-script`](../deal-decoded-script) writes the script.

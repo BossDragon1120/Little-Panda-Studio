@@ -5,7 +5,7 @@ Everything for the Deal Decoded TikTok account: $1B+ M&A deals explained for peo
 | Folder | What's in it |
 |---|---|
 | [`series/deal-decoded.md`](series/deal-decoded.md) | Premise, format, look and status |
-| [`agents/`](agents/) | [`deal-decoded-scout`](agents/deal-decoded-scout.md): finds new deals each weekday and drafts scripts and silent videos |
+| [`agents/`](agents/) | [`deal-decoded`](agents/deal-decoded.md): finds new deals each weekday and drafts scripts and silent videos |
 | [`skills/`](skills/) | [`deal-decoded-script`](skills/deal-decoded-script) (talk track, deal card, caption) and [`deal-decoded-video`](skills/deal-decoded-video) (navy and lime silent video) |
 | [`episodes/`](episodes/) | Finished episodes, one `.md` plus a folder with the final video. Format: [`shared/episode-format.md`](../shared/episode-format.md) |
 | [`metrics/`](metrics/) | This account's TikTok numbers. Format: [`shared/metrics-format.md`](../shared/metrics-format.md) |

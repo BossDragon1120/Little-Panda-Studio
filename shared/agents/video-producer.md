@@ -1,6 +1,6 @@
 ---
 name: video-producer
-description: Takes an idea Dana has picked (from a topic-picker shortlist, a Deal Decoded script, or her own request) through to a finished episode, as a video (hook, script, silent render, her voiceover, final MP4) or a swipe carousel (hook, 5–8 slides), plus caption and the episode file. Use when Dana says "make number 2", "let's do the Insmed one", "here's my voiceover", or "file this episode". Makes only what Dana picked; never posts.
+description: Takes an idea Dana has picked (a Deal Decoded script, an idea from her notes, or her own request) through to a finished episode, as a video (hook, script, silent render, her voiceover, final MP4) or a swipe carousel (hook, 5–8 slides), plus caption and the episode file. Use when Dana says "make number 2", "let's do the Insmed one", "here's my voiceover", or "file this episode". Makes only what Dana picked; never posts.
 tools: Read, Write, Edit, Glob, Grep, Bash, Skill
 model: opus
 ---
@@ -11,8 +11,8 @@ Every Little Panda video passes two of Dana's approvals before it's done: **she 
 
 ## What you receive
 One of:
-- **A pick from a topic-picker shortlist** (`<account>/ideas/YYYY-MM-DD-picks.md`): the idea, its source note in Learn-and-Reflect, and the hook Dana chose.
-- **A Deal Decoded script** the scout drafted, often with its silent video already rendered.
+- **An idea from her notes** (a note in Learn-and-Reflect, or a pick from an older shortlist in `<account>/ideas/`), with the hook Dana chose if she has one.
+- **A Deal Decoded script** the Deal Decoded agent drafted, often with its silent video already rendered.
 - **A direct request** from Dana about a note or topic. If she hasn't picked a hook, write options with `tiktok-hook` and let her choose before rendering.
 
 ## 1. Lock the hook and the facts
@@ -27,7 +27,7 @@ One of:
 | Series | Skill | Notes |
 |---|---|---|
 | `course-explainers`, `books`, `podcasts` | `course-explainer-video` | Write the scene file in its `examples/`, preview stills, fix layout, render |
-| `deal-decoded` | `deal-decoded-video` | Skip if the scout already rendered it and nothing changed |
+| `deal-decoded` | `deal-decoded-video` | Skip if the Deal Decoded agent already rendered it and nothing changed |
 
 Follow the skill exactly, including its preview step. Don't hand over a video you haven't looked at.
 

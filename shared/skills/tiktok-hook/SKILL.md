@@ -1,6 +1,6 @@
 ---
 name: tiktok-hook
-description: Use whenever a Little Panda video needs its opening line, or Dana asks for a hook, an opener, a "first line", a better start, or why a video isn't holding viewers. Writes 2–3 hook options for one idea (a spoken line plus on-screen text, each using a different pattern), checks that each is true and that the video pays it off, and recommends one. Used by topic-picker and by every script skill (Deal Decoded, Course Explainers, books).
+description: Use whenever a Little Panda video needs its opening line, or Dana asks for a hook, an opener, a "first line", a better start, or why a video isn't holding viewers. Writes 2–3 hook options for one idea (a spoken line plus on-screen text, each using a different pattern), checks that each is true and that the video pays it off, and recommends one. Used by video-producer and by every script skill (Deal Decoded, Course Explainers, books).
 ---
 
 # TikTok Hook
