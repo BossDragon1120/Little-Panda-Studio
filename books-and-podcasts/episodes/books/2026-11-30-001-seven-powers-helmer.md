@@ -21,7 +21,7 @@ tiktok: ""                  # paste the TikTok link once posted
 # 7 Powers (Hamilton Helmer): script and caption (FINAL, 2026-11-30)
 
 **Video with your voiceover:** [`video.mp4`](2026-11-30-001-seven-powers-helmer/video.mp4) (1:25, 1080x1920, mushroom photo background). Silent version: `seven-powers-silent.mp4`. Your take: `voiceover-take-2026-11-30.mp3` (one continuous recording, leveled to -14 LUFS).
-Scene file: `shared/skills/course-explainer-video/examples/seven-powers-helmer.py`. Ideas only, no company examples. Render: `BG=bg-mushrooms.jpg python3 course_explainer.py examples/seven-powers-helmer.py render`, then mux the take from 0:00.
+Scene file: `skills/course-explainer-video/examples/seven-powers-helmer.py`. Ideas only, no company examples. Render: `BG=bg-mushrooms.jpg python3 course_explainer.py examples/seven-powers-helmer.py render`, then mux the take from 0:00.
 
 ## Voiceover as recorded
 | Start | Scene | Your take |

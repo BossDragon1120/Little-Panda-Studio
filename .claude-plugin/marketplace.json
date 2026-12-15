@@ -6,13 +6,8 @@
   "plugins": [
     {
       "name": "little-panda-studio",
-      "source": "./shared",
-      "description": "Shared skills and agents for both accounts: hooks, engagement playbook, carousels, explainer videos, producer, analyst."
-    },
-    {
-      "name": "deal-decoded",
-      "source": "./deal-decoded",
-      "description": "Deal Decoded M&A pipeline: deal-finding agent, script, deal card and silent video."
+      "source": "./",
+      "description": "Studio skills and agents for all of Dana's TikTok accounts: hooks, engagement playbook, carousels, explainer videos, producer, analyst."
     }
   ]
 }

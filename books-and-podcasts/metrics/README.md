@@ -1,3 +1,3 @@
 # Metrics: books and podcasts
 
-One CSV per reading, `YYYY-MM-DD.csv`, in the format in [`shared/metrics-format.md`](../../shared/metrics-format.md). No numbers yet.
+One CSV per reading, `YYYY-MM-DD.csv`, in the format in [`templates/metrics-format.md`](../../templates/metrics-format.md). No numbers yet.
