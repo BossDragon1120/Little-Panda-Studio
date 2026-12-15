@@ -1,6 +1,6 @@
 # What's working
 
-Current findings from the [`engagement-analyst`](../shared/agents/engagement-analyst.md), kept short. The [`topic-picker`](../shared/agents/topic-picker.md) and the [`engagement-playbook`](../shared/skills/engagement-playbook/SKILL.md) read this file. Each finding is labeled **strong**, **moderate** or **early signal**, with the number of posts behind it.
+Current findings from the [`engagement-analyst`](../shared/agents/engagement-analyst.md), kept short. The [`video-producer`](../shared/agents/video-producer.md) and the [`engagement-playbook`](../shared/skills/engagement-playbook/SKILL.md) read this file. Each finding is labeled **strong**, **moderate** or **early signal**, with the number of posts behind it.
 
 _Updated 2026-12-07 from [`metrics/2026-12-07.csv`](metrics/2026-12-07.csv): 15 AI-account posts (the 2 M&A posts moved to [`deal-decoded/insights.md`](../deal-decoded/insights.md)), likes, comments and saves only (Dana read them off TikTok; no views yet, so no rates)._
 

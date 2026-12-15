@@ -28,23 +28,23 @@ The learning inputs are the flywheel: every course I take and every book I read 
  │   (agents)           │  │   ┌──────────┐   ┌────────────┐   ┌──────────────┐   ┌────────────────┐
  └──────────────────────┘  ├─▶ │ talk     │ ▶ │ 9:16 TikTok│ ▶ │ slides + my  │ ▶ │ post, then     │
  ┌──────────────────────┐  │   │ track    │   │ slides     │   │ audio → MP4  │   │ track what     │
- │ 📚📖 topic-picker    │──┘   │ (skills) │   │ (skills)   │   │ (agent)      │   │ works (agents) │
- │ (agent) + hooks      │      └────┬─────┘   └────────────┘   └──────▲───────┘   └───────┬────────┘
+ │ 📚📖 my picks from   │──┘   │ (skills) │   │ (skills)   │   │ (agent)      │   │ works (agents) │
+ │ notes + hooks        │      └────┬─────┘   └────────────┘   └──────▲───────┘   └───────┬────────┘
  └──────────────────────┘           └──── 🎙️ I review & record ───────┘                   │
             ▲                                                                              │
             └────────────────── engagement data shapes what gets made next ◀──────────────┘
 ```
 
-**Why split it up this way:** **agents** are the team (who does the work): they run on their own, make decisions and call other pieces (scouting, picking topics, producing, analysing). **Skills** are the prompts and recipes (how the work is done): how a Deal Decoded script is shaped, how a carousel looks, how a post earns likes. Formats and lessons change often and agents change rarely, so a new lesson goes into one skill and every agent that loads it picks it up.
+**Why split it up this way:** **agents** are the team (who does the work): they run on their own, make decisions and call other pieces (finding deals, producing, analysing). **Skills** are the prompts and recipes (how the work is done): how a Deal Decoded script is shaped, how a carousel looks, how a post earns likes. Formats and lessons change often and agents change rarely, so a new lesson goes into one skill and every agent that loads it picks it up.
 
 | Put it in… | When it's… | Examples |
 |---|---|---|
-| `agents/` | a role with a job and judgment, that decides what to do next | `topic-picker`, `video-producer`, `engagement-analyst` |
+| `agents/` | a role with a job and judgment, that decides what to do next | `deal-decoded`, `video-producer`, `engagement-analyst` |
 | `skills/` | a reusable recipe or prompt: a format, a checklist, a house rule | `explainer-carousel`, `tiktok-hook`, `engagement-playbook` |
 | `<account>/insights.md` | what that account's numbers currently say (rewritten by the analyst) | "playful posts beat plain definitions" |
 | `<account>/episodes/` | that account's finished work and its final files | slides, videos, captions, fact checks |
 
-Agents and skills both accounts use live in `shared/`. Ones only one account uses live in that account's folder (Deal Decoded's scout, script and video).
+Agents and skills both accounts use live in `shared/`. Ones only one account uses live in that account's folder (the Deal Decoded agent, script and video).
 
 ## Built for TikTok first
 Every format is designed for TikTok before any other platform:
@@ -68,8 +68,7 @@ Every format is designed for TikTok before any other platform:
 
 | Stage | Component | Type | Feeds | Status |
 |---|---|---|---|---|
-| ① Input | [`deal-decoded-scout`](deal-decoded/agents/deal-decoded-scout.md) | Agent | Deal Decoded | ✅ Running daily |
-| ① Input | [`topic-picker`](shared/agents/topic-picker.md) | Agent | Course Explainers, Books, Podcasts | ✅ Built (suggests; I pick) |
+| ① Input | [`deal-decoded`](deal-decoded/agents/deal-decoded.md) | Agent | Deal Decoded | ✅ Running daily |
 | ② Script | [`tiktok-hook`](shared/skills/tiktok-hook) | Skill (shared) | Every series | ✅ Built (now with quiz, mystery and funny-scenario hooks) |
 | ②–③ Engage | [`engagement-playbook`](shared/skills/engagement-playbook) | Skill (shared) | Every series | ✅ Built: fun device, easy ask, caption block, layout and honesty checks |
 | ③ Slides | [`explainer-carousel`](shared/skills/explainer-carousel) | Skill | AI Concepts, Course Explainers, Books, Podcasts (swipe format) | ✅ Built |
@@ -80,12 +79,12 @@ Every format is designed for TikTok before any other platform:
 | ③ Slides + ④ Video | [`course-explainer-video`](shared/skills/course-explainer-video) | Skill | Course Explainers, Books | ✅ Built (silent video; voiceover added by me) |
 | ③–④ Produce | [`video-producer`](shared/agents/video-producer.md) | Agent | All | ✅ Built (from my pick to a filed episode) |
 | ⑤ Publish | `tiktok-poster` | Agent | All | 💡 Idea |
-| ⑤ Learn | [`engagement-analyst`](shared/agents/engagement-analyst.md) | Agent | All, plus topic-picker | ✅ Built (needs metrics) |
+| ⑤ Learn | [`engagement-analyst`](shared/agents/engagement-analyst.md) | Agent | All | ✅ Built (needs metrics) |
 | ⑤ Learn | [`engagement-report`](shared/skills/engagement-report) | Skill | engagement-analyst | ✅ Built |
 
 **House style: a fresh look every post.** Each post gets its own design drawn from its topic (a game screen, a dictionary card, a subway map), never the same template twice in a row. What stays constant is the series label, the swipe cue, readability and the sourcing rules.
 
-**How the notes become videos:** in [Learn and Reflect](https://github.com/BossDragon1120/Learn-and-Reflect), each polish skill ends a note with `## Teachable moments`. For notes marked `status: done`, `topic-picker` shortlists the 3–5 best ideas, writes hook options with `tiktok-hook`, and sends them to me. Only the ones I pick get made, with `course-explainer-video`, and each note's `video` field is updated so nothing gets made twice.
+**How the notes become videos:** in [Learn and Reflect](https://github.com/BossDragon1120/Learn-and-Reflect), each polish skill ends a note with `## Teachable moments`. I pick the ideas from notes marked `status: done`, and `video-producer` makes them (hook options with `tiktok-hook`, then `course-explainer-video` or `explainer-carousel`), and each note's `video` field is updated so nothing gets made twice.
 
 ## Install
 
@@ -93,7 +92,7 @@ Every format is designed for TikTok before any other platform:
 ```
 /plugin marketplace add BossDragon1120/Little-Panda-Studio
 /plugin install little-panda-studio@little-panda-studio   # shared skills and agents
-/plugin install deal-decoded@little-panda-studio          # Deal Decoded scout, script and video
+/plugin install deal-decoded@little-panda-studio          # Deal Decoded agent, script and video
 ```
 
 **Claude Code (one piece at a time):** copy a skill folder (`shared/skills/<name>/` or `deal-decoded/skills/<name>/`) to `~/.claude/skills/`, or an agent file to `~/.claude/agents/`.
@@ -109,10 +108,10 @@ little-panda-ai/   the AI account
   series/  episodes/  metrics/  insights.md  reports/  ideas/
 deal-decoded/      the M&A account
   series/  episodes/  metrics/  insights.md  reports/
-  agents/  deal-decoded-scout
+  agents/  deal-decoded
   skills/  deal-decoded-script, deal-decoded-video
 shared/            used by both accounts
-  agents/  topic-picker, video-producer, engagement-analyst
+  agents/  video-producer, engagement-analyst
   skills/  tiktok-hook, engagement-playbook, explainer-carousel, course-explainer-video, engagement-report
   episode-format.md, metrics-format.md, metrics-template.csv
 assets/photos/     every photo used in a post, metadata stripped

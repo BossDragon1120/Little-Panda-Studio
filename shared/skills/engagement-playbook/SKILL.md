@@ -1,6 +1,6 @@
 ---
 name: engagement-playbook
-description: Use on every Little Panda post (carousel, still or video) before it goes to Dana, and whenever she asks how to get more likes, comments, saves or shares. Adds one fun device (humor, quiz, mystery, game, myth vs fact), a hook that pays off on the swipe, an easy comment or tag ask, and the copy-ready caption block, then runs the layout and honesty checks Dana has set. Shared by explainer-carousel, course-explainer-video, deal-decoded-script, tiktok-hook, topic-picker and video-producer.
+description: Use on every Little Panda post (carousel, still or video) before it goes to Dana, and whenever she asks how to get more likes, comments, saves or shares. Adds one fun device (humor, quiz, mystery, game, myth vs fact), a hook that pays off on the swipe, an easy comment or tag ask, and the copy-ready caption block, then runs the layout and honesty checks Dana has set. Shared by explainer-carousel, course-explainer-video, deal-decoded-script, tiktok-hook and video-producer.
 ---
 
 # Engagement playbook
