@@ -28,6 +28,8 @@ The renderer is [`deal_decoded_video.py`](deal_decoded_video.py) in this folder.
 
 Change lengths with `durations` (seven values) and keep the script's timestamps in sync.
 
+**The opening screen moves from the first frame** (rule in [`engagement-playbook`](../../../shared/skills/engagement-playbook/SKILL.md), "Videos: moving from the first frame"). The hook already animates (the buyer rises, the arrow draws, the price counts up); make sure the buyer name is on screen at t = 0 rather than rising out of an empty frame, and that something is still moving until about 3 s. If a spec change slows the hook down, fix it rather than letting the opening sit still.
+
 ## Steps
 1. **Get the facts.** Start from the deal's fact-checked talk track. Only put numbers on screen that appear in it. If there's no script yet, run `deal-decoded-script` first.
 2. **Install fonts** (once per machine):
@@ -47,7 +49,7 @@ Change lengths with `durations` (seven values) and keep the script's timestamps 
    - `watching.rows`: two rows (`pill` such as PENDING, `risk: true` for a red title), `big`: two punchy lines, `foot`: a small footnote.
    - `card.rows`: the deal card as `[LABEL, [line, line]]`, at most 2 lines each and 8 rows. `caveat` says which figures are projections and names the sources.
    - Keep `line` text under about 90 characters. Long text shrinks to fit, but short reads better.
-4. **Preview.** `python3 deal_decoded_video.py spec.json stills 6 15 27 45 55 66 80`, put the frames side by side and look at them. Check for overlaps, text below y≈1430, and empty middles. Fix the spec and check again.
+4. **Preview.** `python3 deal_decoded_video.py spec.json stills 0 0.5 1 2 6 15 27 45 55 66 80`, put the frames side by side and look at them. Check for overlaps, text below y≈1430, and empty middles. The first four frames check the opening: frame 0 must already show the hook, and each must look different. Fix the spec and check again.
 5. **Render.** `python3 deal_decoded_video.py spec.json render`. Scenes render in parallel and are joined without re-encoding (about 25 seconds).
 6. **Check and hand off.** Look at a few frames from the finished MP4. Give the creator the scene start times, and flag anything on screen that's illustrative rather than factual.
 

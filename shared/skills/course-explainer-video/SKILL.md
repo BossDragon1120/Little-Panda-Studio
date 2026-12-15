@@ -27,11 +27,16 @@ The go-forward standard for Little Panda Studio explainers made from notes (Cour
 ## Video shape (default, 7 scenes, about 88 s)
 | Scene | What it does |
 |---|---|
-| Hook (≈7 s) | Kicker with module number, a three-line question headline (last line in accent), 2–3 topic chips, one plain sentence, source line |
+| Hook (≈7 s) | Kicker with module number, a three-line question headline (last line in accent), 2–3 topic chips, one plain sentence, source line. **Animated from frame one:** the headline is on screen at t = 0 and something keeps moving through the first ~3 s |
 | 3–5 idea scenes (12–16 s each) | Label `0N / ...`, one Anton title, then **one animated diagram** that shows the idea (steps appearing, bars filling, code typing, nodes passing packets), then a short takeaway line or a big Anton punchline |
 | Cheat sheet (≈13 s) | `SCREENSHOT THIS` chip, 4–6 rows of `LABEL · one line`, `FOLLOW FOR THE / NEXT MODULE.` and a source line naming the course and module |
 
 One idea per scene. Show it, don't list it: each scene needs a moving diagram, not just bullets.
+
+**The opening screen moves from the first frame.** Follow "Videos: moving from the first frame" in [`engagement-playbook`](../engagement-playbook/SKILL.md). In practice for `s_hook`:
+- Start the first headline line's `rise` at a negative time (e.g. `-0.15`) so it is already visible and still moving at t = 0; the first scene has no fade-in, so whatever `s_hook` draws at t = 0 is the first frame people see.
+- Give the hook its own small animation that acts out the hook and keeps running until about 3 s: words punching in, a count-up, A/B options sliding in, a pulsing chip or pointer. Chips and the plain sentence can still arrive later.
+- Let the headline settle by about 1.5 s so it can be read.
 
 ## Helpers you write scenes with
 `label(d, t, text)`, `title(d, t, text)`, `rise(...)` (fade-and-rise text), `para(...)` (wrapped text), `box(...)` (white card), `chip(...)`, `node(...)` (circle with a letter), `arrow(...)`, `check(...)`, `fit(font, text, maxw, size)` (shrinks to fit), `prog(t, start, dur)` (eased 0→1). Every scene is `def s_name(d, t)` where `t` is seconds into the scene and `d` draws on a transparent layer; pass the fade value `a` as the alpha to every draw call.
@@ -48,7 +53,7 @@ Before writing scenes, load [`engagement-playbook`](../engagement-playbook/SKILL
    ```
    Needs Python 3 with Pillow, and ffmpeg.
 3. **Write the video file** `examples/<course>-m<N>-<slug>.py`: copy the example, set `META` (`course_tag`, `output`), `DUR`, and rewrite the scenes. Keep the hook and cheat sheet shapes.
-4. **Preview.** `python3 course_explainer.py examples/<file>.py stills <one time near the end of each scene>`, put the frames side by side and look. Check for overlapping text, anything below y≈1430, and empty panels. Fix and check again.
+4. **Preview.** `python3 course_explainer.py examples/<file>.py stills 0 0.5 1 2 <one time near the end of each scene>`, put the frames side by side and look. Check for overlapping text, anything below y≈1430, and empty panels. The first four frames check the opening: frame 0 must already show the hook, and each of 0 / 0.5 / 1 / 2 s must look different. Fix and check again.
 5. **Render.** `python3 course_explainer.py examples/<file>.py render` (scenes render in parallel, about 40 s).
 6. **Add the voiceover** (once the creator sends takes, one clip per scene in recording order): transcribe them, set `DUR` so each scene is its clip plus about 0.6 s, move each animation cue to the moment it's spoken, then `python3 course_explainer.py examples/<file>.py render --voice s1.mp3 s2.mp3 ...`. Each clip starts 0.3 s into its scene (cut dead air at the start of a take with `META["voice_trim"]`, seconds per scene), the track is leveled to -14 LUFS, and the result is `<output>-voiced.mp4`. It warns if a clip runs past its scene.
 7. **Hand off.** Spot-check a few frames from the MP4. Give the creator the scene start times, a suggested voiceover line per scene, and a TikTok caption with hashtags. Flag anything illustrative.
