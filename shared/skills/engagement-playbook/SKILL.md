@@ -68,6 +68,11 @@ If the on-screen hook differs from the title, give it in a second code block.
 - [ ] One everyday analogy and one real, named example told in full (see `explainer-carousel`).
 - [ ] No unexplained jargon; full sentences, not clipped fragments.
 
+**Video pacing** (Dana's rules, videos only)
+- [ ] Frame 1 already shows the topic name and the hook; motion starts within 0.3 s.
+- [ ] No near-empty frame at any cut; no fades to a blank panel.
+- [ ] Not rushed: every scene leaves 3–4 s to read its last line (the pace of the earlier videos, about 55–65 s).
+
 **Layout** (Dana's rules)
 - [ ] The topic name is the largest text on slide 1 and slide 2.
 - [ ] Body text on a dense info slide is about **42 px or larger** on the 1080×1920 canvas; if it doesn't fit, cut words or add a slide.

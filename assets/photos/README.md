@@ -24,3 +24,4 @@ The script turns the photo the right way up, **removes all metadata** (including
 | `pink-dahlia.jpg` | Hobbling (AI Concepts #5) |
 | `presidio-view.jpg` | Agentic AI Module 5 video |
 | `victorian-house.jpg` | Post-quantum cryptography, alternate look (not posted) |
+| `golden-gate-footbridge.jpg` | Webhooks vs. polling (AI Concepts carousel + video, draft) |
