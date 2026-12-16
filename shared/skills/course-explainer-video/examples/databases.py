@@ -33,6 +33,9 @@ SOFT = {INDI: (230, 230, 252), ORNG: (253, 236, 220), TEAL: (220, 242, 240), PUR
         REDC: (252, 226, 226), INKC: (234, 236, 242), GRN: (222, 244, 234)}
 L, R = X0, X1
 MID = (L + R) / 2
+# v5 (Dana: text too small, make the whole box bigger): the panel fills more of the screen (about 20% bigger).
+# It reaches x ~1000, near TikTok's right-side buttons, and y 1540, just above the caption.
+ce.SAFE = (40, 320, 1040, 1540)
 META = {'series': 'AI CONCEPTS', 'course_tag': 'DATABASES 101', 'output': 'databases-silent.mp4',
         'start_in': 0.3, 'speed': 0.72}
 
@@ -83,13 +86,13 @@ def grid_table(d, x, y, name, cols, rows, widths, col, a=1, hl=None, rh=46):
     """A small table: name tag, header row, data rows (row index hl highlighted)."""
     if a <= 0: return
     w = sum(widths)
-    T(d, (x, y), name, M(22, 800), col, a)
+    T(d, (x, y), name, M(24, 800), col, a)
     y += 34
     d.rounded_rectangle((x, y, x + w, y + rh * (len(rows) + 1)), 10, fill=C(WHITE, a), outline=C(col, a), width=3)
     d.rounded_rectangle((x, y, x + w, y + rh), 10, fill=C(col, a))
     cx = x
     for c, cw in zip(cols, widths):
-        T(d, (cx + 12, y + rh / 2), c, fit(lambda s: M(s, 800), c, cw - 16, 20), WHITE, a, 'lm'); cx += cw
+        T(d, (cx + 12, y + rh / 2), c, fit(lambda s: M(s, 800), c, cw - 16, 22), WHITE, a, 'lm'); cx += cw
     for i, r in enumerate(rows):
         ra = a * (r[-1] if isinstance(r[-1], float) else 1)
         vals = r[:-1] if isinstance(r[-1], float) else r
@@ -98,7 +101,7 @@ def grid_table(d, x, y, name, cols, rows, widths, col, a=1, hl=None, rh=46):
             d.rectangle((x + 3, yy + 2, x + w - 3, yy + rh - 2), fill=C(SOFT[col], hl[1]))
         cx = x
         for v, cw in zip(vals, widths):
-            T(d, (cx + 12, yy + rh / 2), v, fit(SR, v, cw - 16, 24), INKC, ra, 'lm'); cx += cw
+            T(d, (cx + 12, yy + rh / 2), v, fit(SR, v, cw - 16, 27), INKC, ra, 'lm'); cx += cw
         if i < len(rows) - 1: d.line((x + 6, yy + rh, x + w - 6, yy + rh), fill=C((214, 218, 228), a), width=2)
 
 
@@ -137,14 +140,14 @@ APPS = (('Your bank', ico_bank, INDI), ('A shopping cart', ico_cart, ORNG), ('An
 
 def mini_doc(d, x, y, a):
     lines = ('{ "item": "Birthday cake",', '  "sizes": ["6in", "9in"] }')
-    for k, s in enumerate(lines): T(d, (x, y + k * 26), s, M(19, 700), ORNG, a)
+    for k, s in enumerate(lines): T(d, (x, y + k * 26), s, M(21, 700), ORNG, a)
 
 
 def mini_kv(d, x, y, a):
-    pill(d, x, y + 8, 'cart:812', ORNG, a, M(19, 800), h=38)
+    pill(d, x, y + 8, 'cart:812', ORNG, a, M(21, 800), h=40)
     arrow(d, x + 136, y + 27, x + 176, y + 27, ORNG, a, 4, 12)
-    if a > 0: d.rounded_rectangle((x + 182, y + 4, x + 262, y + 52), 8, outline=C(ORNG, a), width=3)
-    T(d, (x + 222, y + 28), '2 items', SR(17), INKC, a, 'mm')
+    if a > 0: d.rounded_rectangle((x + 182, y + 4, x + 282, y + 54), 8, outline=C(ORNG, a), width=3)
+    T(d, (x + 232, y + 29), '2 items', SB(21), INKC, a, 'mm')
 
 
 def mini_graph(d, x, y, a, t):
@@ -181,7 +184,7 @@ def sheet(d, x, y, w, rows_shown, t, a=1, rh=40, crowd=0.0):
     d.rounded_rectangle((x, y, x + w, y + h), 12, fill=C(WHITE, a), outline=C(GRN, a), width=3)
     d.rounded_rectangle((x, y, x + w, y + rh), 12, fill=C(GRN, a))
     for k, c in enumerate(('#', 'customer', 'item', 'paid')):
-        T(d, (x + 14 + k * w / 4, y + rh / 2), c, M(18, 800), WHITE, a, 'lm')
+        T(d, (x + 14 + k * w / 4, y + rh / 2), c, M(20, 800), WHITE, a, 'lm')
     items = ('Croissant', 'Sourdough', 'Cake', 'Muffin', 'Baguette', 'Cookies', 'Bagel')
     names = ('Ana', 'Ben', 'Cy', 'Dee', 'Eli', 'Fay', 'Gus', 'Hal')
     n = int(t * 6)                              # rows keep arriving
@@ -193,7 +196,7 @@ def sheet(d, x, y, w, rows_shown, t, a=1, rh=40, crowd=0.0):
         if yy < y + rh - 1 or yy > y + h - rh + 1: continue
         vals = (str(idx + 1), names[idx % 8], items[idx % 7], f'${4 + idx % 9}')
         for k, v in enumerate(vals):
-            T(d, (x + 14 + k * w / 4, yy + rh / 2), v, SR(20), INKC, a, 'lm')
+            T(d, (x + 14 + k * w / 4, yy + rh / 2), v, SR(23), INKC, a, 'lm')
         d.line((x + 4, yy + rh, x + w - 4, yy + rh), fill=C((214, 218, 228), a), width=1)
 
 
@@ -229,7 +232,7 @@ def s_break(d, t):
         d.rounded_rectangle((L - 14, yy, R + 14, yy + 106), 22, fill=C(SOFT[REDC], a * 0.96))
         badge(d, L + 2, yy + 22, str(i + 1), REDC, 56, a)
         T(d, (L + 76, yy + 34), h, fit(SB, h, R - L - 90, 32), INKC, a, 'lm')
-        T(d, (L + 76, yy + 76), why, fit(SR, why, R - L - 90, 26), GREY, a, 'lm')
+        T(d, (L + 76, yy + 76), why, fit(SR, why, R - L - 90, 29), GREY, a, 'lm')
     a = prog(t, 3.8, 0.4)
     card(d, 1028, 1400, INDI, a)
     T(d, (L + 10, 1058), 'SO SHE GETS A DATABASE', M(26, 800), INDI, a)
@@ -261,15 +264,15 @@ def s_sql(d, t):
         T(d, (MID, 852), s, fit(SB, s, R - L, 28), INDI, hl, 'mm')
     a = prog(t, 3.8, 0.3)
     if a > 0:
-        T(d, (L, 892), 'She asks with SQL (Structured Query Language):', fit(SR, 'She asks with SQL (Structured Query Language):', R - L, 26), GREY, a)
+        T(d, (L, 892), 'She asks with SQL (Structured Query Language):', fit(SB, 'She asks with SQL (Structured Query Language):', R - L, 28), GREY, a)
         d.rounded_rectangle((L - 14, 934, R + 14, 1064), 18, fill=C((22, 26, 36), a))
         q = "SELECT name FROM customers WHERE city = 'Austin';"
         T(d, (L + 6, 972), typed(q, t, 4.0, 24), fit(lambda s: M(s, 700), q, R - L - 20, 28), (180, 230, 255), a, 'lm')
         T(d, (L + 6, 1026), '-> Ana, Cy', M(28, 700), (150, 240, 190), prog(t, 6.2, 0.3), 'lm')
     x = L
     for k, nm in enumerate(('PostgreSQL', 'MySQL', 'SQLite', 'SQL Server', 'Oracle')):
-        f = M(20, 800); w = tw(nm, f) + 30
-        pill(d, x, 1090, nm, INDI, prog(t, 6.6 + k * 0.15, 0.25), f, h=42); x += w + 10
+        f = M(23, 800); w = tw(nm, f) + 26
+        pill(d, x, 1086, nm, INDI, prog(t, 6.6 + k * 0.15, 0.25), f, h=48); x += w + 8
     a = prog(t, 7.6, 0.4)
     card(d, 1166, 1400, INDI, a)
     T(d, (L + 10, 1194), 'WHY THIS FITS', M(24, 800), INDI, a)
@@ -300,9 +303,9 @@ def s_nosql(d, t):
         d.rounded_rectangle((L - 14, yy, R + 14, yy + 232), 24, fill=C(SOFT[ORNG], a * 0.96))
         badge(d, L + 2, yy + 18, str(i + 1), ORNG, 58, a)
         T(d, (L + 76, yy + 48), nm, D(46), ORNG, a, 'lm')
-        T(d, (R, yy + 48), ex, fit(M, ex, 300, 21), GREY, a, 'rm')
+        T(d, (R, yy + 48), ex, fit(lambda s: M(s, 800), ex, 340, 28), ORNG, a, 'rm')
         T(d, (L + 6, yy + 104), l1, fit(SB, l1, R - L - 12, 30), INKC, a, 'lm')
-        T(d, (L + 6, yy + 146), l2, fit(SR, l2, 440 if i else R - L - 12, 26), GREY, a, 'lm')
+        T(d, (L + 6, yy + 146), l2, fit(SR, l2, 440 if i else R - L - 12, 28), GREY, a, 'lm')
         ia = prog(t, 1.4 + i * 2.0, 0.4)
         if i == 0: mini_doc(d, L + 520, yy + 178, ia)
         elif i == 1: mini_kv(d, L + 490, yy + 140, ia)
@@ -329,7 +332,7 @@ def s_compare(d, t):
     for i, (k, l1, r1) in enumerate(CMP):
         a = prog(t, 1.0 + i * 0.8, 0.35)
         yy = 712 + i * 108
-        T(d, (MID, yy + 16), k, M(20, 800), GREY, a, 'mm')
+        T(d, (MID, yy + 16), k, M(24, 800), GREY, a, 'mm')
         T(d, (L + cw / 2 - 7, yy + 58), l1, fit(SB, l1, cw - 20, 28), INKC, a, 'mm')
         T(d, (L + cw * 1.5 + 27, yy + 58), r1, fit(SB, r1, cw - 20, 28), INKC, a, 'mm')
         if a > 0: d.line((L, yy + 98, R, yy + 98), fill=C((205, 210, 222), a), width=2)
@@ -362,7 +365,7 @@ def s_ai(d, t):
         d.rounded_rectangle((L - 14, yy, R + 14, yy + h), 24, fill=C(SOFT[TEAL], a * 0.96))
         badge(d, L + 2, yy + 16, str(i + 1), TEAL, 56, a)
         T(d, (L + 74, yy + 44), nm, D(44), TEAL, a, 'lm')
-        T(d, (R, yy + 44), ex, fit(M, ex, 300, 20), GREY, a, 'rm')
+        T(d, (R, yy + 44), ex, fit(lambda s: M(s, 800), ex, 360, 28), TEAL, a, 'rm')
         if i == 0:
             T(d, (L + 6, yy + 100), what, fit(SB, what, R - L - 12, 30), INKC, a, 'lm')
             for k, ln in enumerate(('It searches by MEANING,', 'not exact words. It finds', 'the "made without wheat', 'flour" recipe.')):
@@ -371,7 +374,7 @@ def s_ai(d, t):
         else:
             T(d, (L + 6, yy + 104), what, fit(SB, what, R - L - 12, 30), INKC, a, 'lm')
             sub = ('Every sale ever, in one place built for analysis.', 'Readings stamped with a time, for spotting trouble.')[i - 1]
-            T(d, (L + 6, yy + 146), sub, fit(SR, sub, R - L - 12, 26), GREY, a, 'lm')
+            T(d, (L + 6, yy + 146), sub, fit(SR, sub, R - L - 12, 29), GREY, a, 'lm')
 
 
 def s_agent(d, t):
@@ -384,7 +387,7 @@ def s_agent(d, t):
         T(d, (L + 140, 598), q, fit(SB, q, R - L - 150, 30), WHITE, a, 'lm')
     a = prog(t, 1.2, 0.3)
     if a > 0:
-        T(d, (L, 676), 'AI AGENT WRITES THE SQL', M(22, 800), TEAL, a)
+        T(d, (L, 676), 'AI AGENT WRITES THE SQL', M(26, 800), TEAL, a)
         d.rounded_rectangle((L - 14, 710, R + 14, 870), 18, fill=C((22, 26, 36), a))
         q1 = "SELECT COUNT(*) FROM orders"
         q2 = "WHERE item = 'Croissant' AND day = 'Sat';"
@@ -404,7 +407,7 @@ def s_agent(d, t):
     for i, (k, v) in enumerate(rows):
         a = prog(t, 6.2 + i * 0.5, 0.35)
         yy = 1086 + i * 80
-        pill(d, L, yy, k, TEAL, a, M(21, 800), h=46)
+        pill(d, L, yy, k, TEAL, a, M(23, 800), h=48)
         T(d, (L + 190, yy + 23), v, fit(SR, v, R - L - 190, 28), INKC, a, 'lm')
 
 
@@ -425,7 +428,7 @@ def s_cheat(d, t):
         a = prog(t, 0.2 + i * 0.3, 0.3)
         T(d, (L, y + 23), job, fit(SB, job, 360, 30), INKC, a, 'lm')
         arrow(d, L + 370, y + 23, L + 420, y + 23, col, a, 4, 12)
-        pill(d, L + 436, y, kind, col, a, M(22, 800), h=46)
+        pill(d, L + 436, y, kind, col, a, M(25, 800), h=50)
         y += 66
     a = prog(t, 2.6, 0.35)
     card(d, 1016, 1130, GRN, a)
