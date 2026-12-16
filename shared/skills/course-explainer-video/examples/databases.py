@@ -16,6 +16,9 @@ Story: Maya's bakery (made up), one database at a time.
 
 Look: house frosted panel over Dana's braided bread photo (rotated so the loaves run top to bottom).
 v3 (Dana): a little slower (speed 0.72) and the bread photo.
+v4 (Dana): bread bigger. The photo is zoomed 1.3x around (0.48, 0.52) before rendering:
+  python3 -c "from PIL import Image; im=Image.open('assets/photos/braided-bread.jpg'); s=1920/im.height*1.3; r=im.resize((int(im.width*s),int(im.height*s))); l=int(r.width*.48-540); t=int(r.height*.52-960); r.crop((l,t,l+1080,t+1920)).save('/tmp/bg.jpg')"
+  then render with BG=/tmp/bg.jpg
 Render:
   BG=assets/photos/braided-bread.jpg python3 shared/skills/course-explainer-video/course_explainer.py <this file> render
 """
