@@ -14,9 +14,10 @@ Story: Maya's bakery (made up), one database at a time.
   7 payoff: she asks in English, an agent writes the SQL; why databases matter for AI (4 ways)
   8 Maya's data map (cheat sheet) + "learn SQL first" + comment ask
 
-Look: house frosted panel over Dana's bar photo (rows of bottles on shelves under the panel).
+Look: house frosted panel over Dana's braided bread photo (rotated so the loaves run top to bottom).
+v3 (Dana): a little slower (speed 0.72) and the bread photo.
 Render:
-  BG=assets/photos/bar-interior.jpg python3 shared/skills/course-explainer-video/course_explainer.py <this file> render
+  BG=assets/photos/braided-bread.jpg python3 shared/skills/course-explainer-video/course_explainer.py <this file> render
 """
 import math
 import course_explainer as ce
@@ -30,7 +31,7 @@ SOFT = {INDI: (230, 230, 252), ORNG: (253, 236, 220), TEAL: (220, 242, 240), PUR
 L, R = X0, X1
 MID = (L + R) / 2
 META = {'series': 'AI CONCEPTS', 'course_tag': 'DATABASES 101', 'output': 'databases-silent.mp4',
-        'start_in': 0.3, 'speed': 0.8}
+        'start_in': 0.3, 'speed': 0.72}
 
 
 def SB(s): return S(s, 800)
@@ -432,5 +433,5 @@ def s_cheat(d, t):
     T(d, (MID, 1270), 'Tell me in the comments 👇'.replace(' 👇', ''), SR(32), GREY, prog(t, 3.8, 0.3), 'mm')
 
 
-DUR = [7.5, 10.5, 13.5, 11.0, 10.0, 11.5, 13.0, 9.5]
+DUR = [8.0, 11.5, 15.0, 12.0, 11.0, 12.5, 14.5, 10.5]
 SCENES = [s_hook, s_break, s_sql, s_nosql, s_compare, s_ai, s_agent, s_cheat]
