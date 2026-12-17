@@ -14,9 +14,9 @@ Story: Leo (made up) puts an AI chatbot on his bike shop's website.
   7 ch.6 3 ways RAG goes wrong (wrong pages found, old pages, answer cut in half) + agentic RAG
   8 cheat sheet: build once / every question + comment ask
 
-Look: house frosted panel over Dana's cafe-bar laptop photo (assets/photos/cafe-bar-laptop.jpg), zoomed so the
-mouse at the bottom is out of frame:
-  python3 -c "from PIL import Image; im=Image.open('assets/photos/cafe-bar-laptop.jpg'); s=1920/im.height*1.35; r=im.resize((int(im.width*s),int(im.height*s))); l=int(r.width*.5-540); t=int(r.height*.4-960); r.crop((l,t,l+1080,t+1920)).save('/tmp/bg.jpg')"
+Look: house frosted panel over Dana's fairy-light tree photo (assets/photos/fairy-light-tree.jpg, v2 2026-12-17), zoomed 1.15x:
+  python3 -c "from PIL import Image; im=Image.open('assets/photos/fairy-light-tree.jpg'); s=1920/im.height*1.15; r=im.resize((int(im.width*s),int(im.height*s))); l=int(r.width*.5-540); t=min(int(r.height*.56-960), r.height-1920); r.crop((l,t,l+1080,t+1920)).save('/tmp/bg.jpg')"
+v1 used assets/photos/cafe-bar-laptop.jpg zoomed 1.35x at (0.5, 0.40) to hide the mouse.
 Render:
   BG=/tmp/bg.jpg python3 shared/skills/course-explainer-video/course_explainer.py <this file> render
 """
