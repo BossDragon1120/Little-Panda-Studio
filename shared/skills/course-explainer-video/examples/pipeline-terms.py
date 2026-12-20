@@ -13,7 +13,10 @@ Story: we follow ONE document, Leo's bike shop manual (Leo is the made-up shop o
   8 the 3 mix-ups (parsing vs extracting, embedding vs indexing, retrieval vs generation)
   9 cheat sheet + comment ask
 
-Look: house frosted panel over Dana's mushrooms photo (assets/photos/mushrooms.jpg), zoomed 1.12x so the mushrooms read big:
+Look: house frosted panel over Dana's ginkgo leaves + white sneakers photo (assets/photos/ginkgo-leaves-sneakers.jpg, v2 2026-12-20), full height,
+  anchored at the bottom so the sneakers show under the panel:
+  python3 -c "from PIL import Image; im=Image.open('assets/photos/ginkgo-leaves-sneakers.jpg'); s=1920/im.height; r=im.resize((round(im.width*s),round(im.height*s))); l=int(r.width*.535-540); t=r.height-1920; r.crop((l,t,l+1080,t+1920)).save('/tmp/bg.jpg')"
+v1 used mushrooms.jpg zoomed 1.12x:
   python3 -c "from PIL import Image; im=Image.open('assets/photos/mushrooms.jpg'); s=1920/im.height*1.12; r=im.resize((int(im.width*s),int(im.height*s))); l=int(r.width*.45-540); t=min(int(r.height*.5-960), r.height-1920); r.crop((l,t,l+1080,t+1920)).save('/tmp/bg.jpg')"
 Render:
   BG=/tmp/bg.jpg python3 shared/skills/course-explainer-video/course_explainer.py <this file> render
