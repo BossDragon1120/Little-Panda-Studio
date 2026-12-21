@@ -12,7 +12,7 @@ Story: Mia (made up) is a new hire. Her boss asks for "a ReAct agent by Friday",
   5 why both: think only makes things up, act only gets lost, think + act checks
   6 side by side table
   7 the twist: they work together (React = the screen, ReAct = the thinking behind it)
-  8 cheat sheet + memory trick + comment ask
+  8 cheat sheet + memory trick (no call to action, Dana 2026-12-21)
 
 Look: house frosted panel over Dana's Golden Gate photo (v2, 2026-12-21), zoomed 1.37x and shifted so the bridge tower shows big
 above the panel:
@@ -390,7 +390,7 @@ def s_together(d, t):
 
 
 def s_cheat(d, t):
-    chip(d, L, 330, 'SCREENSHOT THIS', INDI, 1, solid=int(t * 2) % 2 == 0, f=MB(30))
+    chip(d, L, 330, 'CHEAT SHEET', INDI, 1, solid=True, f=MB(30))
     word(d, L, 396, 120, False, 1)
     T(d, (L + 345, 452), 'vs.', SB(40), GREY, 1, 'lm')
     word(d, L + 440, 396, 120, True, 1, 10 * abs(math.sin(t * 3)))
@@ -406,8 +406,9 @@ def s_cheat(d, t):
         txt(d, (L + 4, y + 162), l2, SR, 28, GREY, a, R - L - 10)
         d.rounded_rectangle((L - 2, y + 206, R + 2, y + 262), 20, fill=C(col, a))
         T(d, (L + 16, y + 235), 'REMEMBER: ' + trick, fit(MB, 'REMEMBER: ' + trick, R - L - 36, 26), WHITE, a, 'lm')
-    T(d, (MID, 1240), 'Which one did you think this video was about?', fit(SB, 'Which one did you think this video was about?', R - L, 38), INKC, prog(t, 2.4, 0.3), 'mm')
-    T(d, (MID, 1300), 'Tell me in the comments', SR(32), GREY, prog(t, 2.8, 0.3), 'mm')
+    # no call to action (Dana, 2026-12-21): end on the takeaway instead
+    T(d, (MID, 1240), 'Same sound. Different jobs.', fit(SB, 'Same sound. Different jobs.', R - L, 44), INKC, prog(t, 2.4, 0.3), 'mm')
+    T(d, (MID, 1304), 'Look for the capital A.', SB(36), AI, prog(t, 2.8, 0.3), 'mm')
 
 
 DUR = [9.0, 12.0, 11.5, 12.5, 11.0, 11.0, 11.5, 10.0]
