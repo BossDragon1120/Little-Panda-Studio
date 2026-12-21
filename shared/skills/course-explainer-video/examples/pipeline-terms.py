@@ -6,7 +6,7 @@ House rules (2026-12-16): no opening quiz, teach through one running story, expl
 under ~22 design px), bigger panel (ce.SAFE below), topic name big, number list items on every scene.
 
 Story: we follow ONE document, Leo's bike shop manual (Leo is the made-up shop owner from the RAG video), through the pipeline.
-  1 hook: "Your chatbot didn't read your PDF." The manual hops through 6 stations.
+  1 hook: "6 AI words everyone mixes up." (v4; v1-v3 said "Your chatbot didn't read your PDF.") The manual hops through 6 stations.
   2-7 one step per scene (STEP n OF 6), each with its plain meaning + the related words people hear next to it:
      parse (+OCR), extract, chunk (+metadata, overlap), embed (+embedding model, vector), index (+vector vs keyword index,
      vector database), retrieve (+reranking, generation)
@@ -160,11 +160,11 @@ def hl(d, x0, y0, x1, y1, col, a):
 
 # ---------- scenes ----------
 def s_hook(d, t):
-    T(d, (L, 300), 'YOUR CHATBOT', D(128), INKC, 1)
-    T(d, (L, 440), "DIDN'T READ", D(128), INKC, 1)
-    T(d, (L, 580), 'YOUR PDF.', D(128), INDI, 1)
+    T(d, (L, 300), '6 AI WORDS', D(128), INKC, 1)
+    T(d, (L, 440), 'EVERYONE', D(128), INKC, 1)
+    T(d, (L, 580), 'MIXES UP.', D(128), INDI, 1)
     txt(d, (L, 744), "Leo uploads his bike shop's manual to his chatbot.", SB, 32, INKC)
-    txt(d, (L, 790), 'Here is what really happens to it, in 6 steps:', SB, 32, INDI)
+    txt(d, (L, 790), 'Each word is one job that happens to it:', SB, 32, INDI)
     # 6 stations in 3 rows x 2; the manual hops through them, starting at frame 1
     cw, ch, gx, gy = (R - L + 28 - 20) / 2, 124, 20, 16
     hop = 0.75
