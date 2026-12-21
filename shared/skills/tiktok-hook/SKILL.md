@@ -55,6 +55,7 @@ The first seven examples come from Dana's own Little Panda scripts (Sanofi → I
 - **Plain words.** No unexplained jargon. "Reflection pattern" needs a plain gloss; "agentic" usually does too.
 - **Starts strong.** The first three words carry meaning. Cut warm-ups: "Hey guys", "So", "In this video", "Today we're going to talk about".
 - **Works muted.** The on-screen text alone makes sense and creates curiosity.
+- **Moves (videos).** The Show text is on screen from frame one, with a motion that acts it out in the first ~3 s (options flipping in, a count-up, a string drawing). Say which motion in **Pays off by** or a short **Moves:** line. See `engagement-playbook`, "Videos: moving from the first frame".
 - **Fun, when it fits.** At least one option makes people smile, guess or want to know whodunit.
 - **Fair to people.** No mocking, fear-mongering or invented urgency. M&A synergies are hypotheses; a hook doesn't present them as fact.
 
