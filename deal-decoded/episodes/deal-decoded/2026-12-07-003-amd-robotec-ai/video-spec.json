@@ -1,0 +1,242 @@
+{
+  "output": "/home/claude/v2/silent.mp4",
+  "palette": "navy",
+  "episode": "#003",
+  "tickers": "AMD / ROBOTEC.AI",
+  "ticker_items": [
+    "AMD > ROBOTEC.AI",
+    "PRICE NOT DISCLOSED",
+    "DEAL COMPLETED",
+    "PARTNERS SINCE OCT 2025",
+    "PHYSICAL AI"
+  ],
+  "durations": [
+    9.524,
+    13.594,
+    14.631,
+    34.904,
+    19.397,
+    20.985,
+    10.202
+  ],
+  "scenes": {
+    "hook": {
+      "kicker": "JUST DONE · ANNOUNCED DEC 7, 2026",
+      "buyer": "AMD",
+      "verb": "BOUGHT",
+      "target": "ROBOTEC.AI",
+      "value": 0,
+      "value_text": "UNDISCLOSED",
+      "tags": [
+        "PRICE NOT DISCLOSED",
+        "PHYSICAL AI"
+      ],
+      "line": "Before a robot touches your package, it might learn its job in a world like this.",
+      "timing": {
+        "buyer": 0.2,
+        "verb": 0.7,
+        "target": 1.2,
+        "tags": 2.5,
+        "value": 3.2,
+        "line": 4.0
+      }
+    },
+    "buyer": {
+      "label": "01 / THE BUYER",
+      "name": "AMD",
+      "verb": "BUILDS",
+      "what": "THE ENGINES",
+      "sub": "PROCESSORS · AI CHIPS",
+      "visual": {
+        "type": "tiles",
+        "items": [
+          {
+            "label": "LAPTOPS",
+            "icon": "laptop"
+          },
+          {
+            "label": "DATA CENTERS",
+            "icon": "server"
+          },
+          {
+            "label": "AI CHIPS",
+            "icon": "chip"
+          }
+        ]
+      },
+      "line": "Fast, powerful engines, for everything from your PC to the machines that train AI.",
+      "timing": {
+        "visual": 1.5,
+        "line": 8.8
+      }
+    },
+    "target": {
+      "label": "02 / THE TARGET",
+      "name": "ROBOTEC.AI",
+      "verb": "BUILDS",
+      "what": "THE FLIGHT SIMULATOR",
+      "sub": "WARSAW, POLAND · ROBOT PRACTICE WORLDS",
+      "visual": {
+        "type": "tiles",
+        "items": [
+          {
+            "label": "VIRTUAL WAREHOUSE",
+            "icon": "store"
+          },
+          {
+            "label": "VIRTUAL ROAD",
+            "icon": "road"
+          },
+          {
+            "label": "FAKE LIDAR + RADAR",
+            "icon": "globe"
+          }
+        ]
+      },
+      "line": "Where a robot practices before it's built for real.",
+      "stat": {
+        "at": 12.5,
+        "big": "ROSI",
+        "l1": "MAIN PLATFORM",
+        "l2": "robotics simulation"
+      },
+      "timing": {
+        "visual": 4.5,
+        "line": 8.8
+      }
+    },
+    "hypothesis": {
+      "label": "03 / THE HYPOTHESIS",
+      "title": "WHY 1 + 1 > 2",
+      "cards": [
+        {
+          "at": 2.2,
+          "head": "TRY BEFORE YOU BUY",
+          "body": "Customers can test robot software on different AMD chips before they commit to a design. That sells engines."
+        },
+        {
+          "at": 12.5,
+          "head": "NOT A BLIND DATE",
+          "body": "AMD's Silo AI team has worked with Robotec since October 2025, tuning its simulator for AMD's AI chips."
+        },
+        {
+          "at": 23.4,
+          "head": "A BIGGER PHYSICAL-AI BET",
+          "body": "In September AMD agreed to buy World Labs, Fei-Fei Li's 3D world-model startup, for ~$8.2B in stock."
+        }
+      ]
+    },
+    "you": {
+      "title": [
+        "THE ROBOT THAT",
+        "GRABS YOUR ORDER"
+      ],
+      "token": "BOT",
+      "nodes": [
+        {
+          "title": "VIRTUAL SHIFTS",
+          "tag": "SIMULATOR"
+        },
+        {
+          "title": "VIRTUAL FORKLIFT",
+          "tag": "DODGED"
+        },
+        {
+          "title": "REAL SHELF, REAL BOX",
+          "tag": "READY",
+          "final": true
+        }
+      ],
+      "threat": "FORKLIFT",
+      "line": "Crashes in a simulator cost nothing.",
+      "timing": {
+        "tok_start": 9.7,
+        "tok_end": 16.6,
+        "tok_at": [
+          9.7,
+          12.8,
+          16.6
+        ],
+        "tok_hold": 14.9,
+        "checks": [
+          9.7,
+          13.4,
+          16.6
+        ],
+        "threat_in": 12.4,
+        "threat_x": 13.3,
+        "threat_out": 14.8,
+        "line": 14.9
+      }
+    },
+    "watching": {
+      "rows": [
+        {
+          "title": "STAYING OPEN",
+          "risk": true,
+          "at": 1.0,
+          "body": "Robotec's tools connect to open-source and other companies' software."
+        },
+        {
+          "title": "THE WARSAW TEAM",
+          "at": 17.9,
+          "body": "Does the team stay?"
+        }
+      ],
+      "big": [
+        "NO QUIET TILT",
+        "TOWARD AMD?"
+      ],
+      "foot": "AMD: REMAINS COMMITTED TO AN OPEN ECOSYSTEM",
+      "t_big": 9.4,
+      "t_foot": 12.6
+    },
+    "card": {
+      "header": "AMD  >  ROBOTEC.AI",
+      "rows": [
+        [
+          "VALUE",
+          [
+            "Price not disclosed",
+            "Acquisition completed"
+          ]
+        ],
+        [
+          "OWNERSHIP",
+          [
+            "Robotec.ai is part of AMD",
+            "Private target: no premium"
+          ]
+        ],
+        [
+          "OVERLAP",
+          [
+            "AMD Silo AI + Robotec.ai partners since Oct 2025",
+            "Simulation tuned for AMD Instinct GPUs + ROCm"
+          ]
+        ],
+        [
+          "SCALE",
+          [
+            "Team, customers and revenue not disclosed"
+          ]
+        ],
+        [
+          "LEADERSHIP",
+          [
+            "Robotec.ai CEO & co-founder: M. Niezgoda",
+            "Deal led by Salil Raje, SVP & GM, AMD"
+          ]
+        ],
+        [
+          "CLOSE",
+          [
+            "Completed (announced Dec 7, 2026)"
+          ]
+        ]
+      ],
+      "caveat": "No synergy targets disclosed. Source: AMD newsroom, Dec 7 2026.",
+      "t_cta": 1.9
+    }
+  }
+}

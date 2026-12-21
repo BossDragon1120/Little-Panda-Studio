@@ -1,0 +1,211 @@
+{
+  "output": "/home/claude/dd/panw/deal-decoded-palo-alto-networks-clutch-security.mp4",
+  "palette": "navy",
+  "episode": "#013",
+  "tickers": "PANW / CLUTCH",
+  "ticker_items": [
+    "PANW > CLUTCH",
+    "PRICE NOT DISCLOSED",
+    "DEFINITIVE AGREEMENT DEC 17",
+    "FOLDS INTO PRISMA AIRS + IDIRA",
+    "EXPECTED CLOSE PANW FISCAL Q3 2027"
+  ],
+  "durations": [
+    7,
+    13,
+    10,
+    20,
+    10,
+    10,
+    16
+  ],
+  "scenes": {
+    "hook": {
+      "kicker": "BREAKING · DEC 17, 2026",
+      "buyer": "PALO ALTO NETWORKS",
+      "verb": "IS BUYING",
+      "target": "CLUTCH SECURITY",
+      "value": 88,
+      "value_prefix": "",
+      "value_suffix": " KEYS",
+      "decimals": 0,
+      "tags": [
+        "PRICE NOT DISCLOSED",
+        "4 AI AGENTS · 1 LAPTOP"
+      ],
+      "line": "Clutch tracks the keys AI agents use at work."
+    },
+    "buyer": {
+      "label": "01 / THE BUYER",
+      "name": "PALO ALTO NETWORKS",
+      "verb": "GUARDS",
+      "what": "THE BUILDING",
+      "sub": "NETWORK  ·  CLOUD  ·  IDENTITY  ·  AI",
+      "visual": {
+        "type": "tiles",
+        "items": [
+          {
+            "label": "NETWORK",
+            "icon": "globe"
+          },
+          {
+            "label": "CLOUD",
+            "icon": "cloud"
+          },
+          {
+            "label": "IDENTITY",
+            "icon": "identity"
+          }
+        ]
+      },
+      "line": "The security company running the whole office tower.",
+      "stat": {
+        "at": 5.0,
+        "big": "75,000+",
+        "l1": "customers",
+        "l2": "per Palo Alto Networks"
+      }
+    },
+    "target": {
+      "label": "02 / THE TARGET",
+      "name": "CLUTCH SECURITY",
+      "verb": "TRACKS",
+      "what": "AGENT KEYS",
+      "visual": {
+        "type": "flow",
+        "left": [
+          "AI",
+          "AI",
+          "AI",
+          "AI"
+        ],
+        "right": [
+          "EMAIL",
+          "CODE",
+          "CLOUD",
+          "DATABASE"
+        ],
+        "hub": "C",
+        "hub_label": "KEY MASTER",
+        "blocked_label": "LEAKED KEY"
+      },
+      "line": "The key master: who handed each robot a key, and which doors it opens.",
+      "stat": {
+        "at": 5.0,
+        "big": "100+",
+        "l1": "integrations",
+        "l2": "cloud, SaaS, code, vaults"
+      }
+    },
+    "hypothesis": {
+      "title": "WHY 1 + 1 > 2",
+      "cards": [
+        {
+          "at": 0.6,
+          "head": "DISTRIBUTION",
+          "body": "Clutch plugs into Prisma AIRS (AI security) and Idira (identity)."
+        },
+        {
+          "at": 6.5,
+          "head": "THE KEY MAP",
+          "body": "Its Identity Lineage Graph traces each agent to its keys and what they unlock."
+        },
+        {
+          "at": 12.0,
+          "head": "THE AI BET",
+          "body": "Agents will be everywhere at work. My read: secure the agents by securing their keys."
+        }
+      ]
+    },
+    "you": {
+      "title": [
+        "YOUR AI ASSISTANT",
+        "NEEDS A KEY"
+      ],
+      "token": "AI",
+      "nodes": [
+        {
+          "title": "READS YOUR INBOX",
+          "tag": "ACCESS"
+        },
+        {
+          "title": "USES A KEY",
+          "tag": "CREDENTIAL"
+        },
+        {
+          "title": "KEY TRACED",
+          "tag": "PROTECTED",
+          "final": true
+        }
+      ],
+      "threat": "LEAKED KEY",
+      "line": "If that key leaks, a stranger gets the same access as your assistant."
+    },
+    "watching": {
+      "rows": [
+        {
+          "title": "TIMING",
+          "pill": "PENDING",
+          "body": "Not closed until Palo Alto's fiscal Q3 2027."
+        },
+        {
+          "title": "INTEGRATION",
+          "risk": true,
+          "body": "Two platforms to plug into, while Clutch customers stay supported."
+        }
+      ],
+      "big": [
+        "SHADOW",
+        "AI."
+      ],
+      "foot": "AGENTS NOBODY KNOWS ARE RUNNING"
+    },
+    "card": {
+      "header": "PALO ALTO  >  CLUTCH",
+      "rows": [
+        [
+          "VALUE",
+          [
+            "Price not disclosed",
+            "~$500M cash reported in Nov talks (TechCrunch)"
+          ]
+        ],
+        [
+          "STRUCTURE",
+          [
+            "Definitive agreement, Dec 17, 2026",
+            "No premium disclosed"
+          ]
+        ],
+        [
+          "OWNERSHIP",
+          [
+            "Folds into Prisma AIRS + Idira",
+            "Clutch customers still supported"
+          ]
+        ],
+        [
+          "SCALE",
+          [
+            "Palo Alto: 75,000+ customers",
+            "Clutch: 100+ integrations"
+          ]
+        ],
+        [
+          "LEADERSHIP",
+          [
+            "Clutch co-founder & CEO Ofir Har-Chen"
+          ]
+        ],
+        [
+          "CLOSE",
+          [
+            "Expected PANW fiscal Q3 2027",
+            "Customary closing conditions"
+          ]
+        ]
+      ],
+      "caveat": "No synergy targets disclosed. Sources: Palo Alto Networks release + blog, Dec 17, 2026."
+    }
+  }
+}

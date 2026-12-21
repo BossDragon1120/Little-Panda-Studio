@@ -1,0 +1,203 @@
+{
+  "output": "/home/claude/dd/deal-decoded-truecaller-taskgenie.mp4",
+  "palette": "navy",
+  "episode": "#015",
+  "tickers": "TRUECALLER / TASKGENIE",
+  "ticker_items": [
+    "TRUECALLER > TASKGENIE",
+    "PRICE NOT DISCLOSED",
+    "100% OF TASKGENIE SHARES",
+    "1M+ HIROBIN DOWNLOADS",
+    "~500M TRUECALLER USERS",
+    "CLOSE EXPECTED EARLY 2027"
+  ],
+  "durations": [
+    7,
+    13,
+    10,
+    20,
+    10,
+    10,
+    16
+  ],
+  "scenes": {
+    "hook": {
+      "kicker": "AGREED · DEC 18, 2026",
+      "buyer": "TRUECALLER",
+      "verb": "IS BUYING",
+      "target": "TASKGENIE",
+      "value": 1,
+      "value_prefix": "",
+      "value_suffix": "M+ DOWNLOADS",
+      "decimals": 0,
+      "tags": [
+        "PRICE NOT DISCLOSED",
+        "100% STAKE"
+      ],
+      "line": "The maker of hiRobin, an AI that makes phone calls for you."
+    },
+    "buyer": {
+      "label": "01 / THE BUYER",
+      "name": "TRUECALLER",
+      "verb": "SCREENS",
+      "what": "YOUR CALLS",
+      "sub": "WHO'S CALLING  ·  SPAM  ·  FRAUD",
+      "visual": {
+        "type": "tiles",
+        "items": [
+          {
+            "label": "INCOMING CALL",
+            "icon": "phone"
+          },
+          {
+            "label": "CALLER ID",
+            "icon": "identity"
+          },
+          {
+            "label": "SPAM BLOCKED",
+            "icon": "S"
+          }
+        ]
+      },
+      "line": "The doorman of your phone: who's calling, and is it spam?",
+      "stat": {
+        "at": 5.0,
+        "big": "68B",
+        "l1": "spam & fraud calls flagged",
+        "l2": "in 2025 · ~500M active users"
+      }
+    },
+    "target": {
+      "label": "02 / THE TARGET",
+      "name": "TASKGENIE",
+      "verb": "TAKES",
+      "what": "THE CALL",
+      "visual": {
+        "type": "flow",
+        "right": [
+          "DELIVERY",
+          "BOOKING",
+          "SUPPORT",
+          "VENDOR"
+        ],
+        "hub": "R",
+        "hub_label": "HIROBIN AGENT"
+      },
+      "line": "The assistant who picks up, handles the task and hands you a summary.",
+      "stat": {
+        "at": 5.0,
+        "big": "1M+",
+        "l1": "hiRobin downloads",
+        "l2": "multilingual AI calls"
+      }
+    },
+    "hypothesis": {
+      "title": "WHY 1 + 1 > 2",
+      "cards": [
+        {
+          "at": 0.6,
+          "head": "1M MEETS 500M",
+          "body": "An app with a million downloads plugs into one with about 500 million users."
+        },
+        {
+          "at": 6.5,
+          "head": "WHO + WHAT",
+          "body": "Truecaller knows who's calling. hiRobin knows what to say."
+        },
+        {
+          "at": 12.0,
+          "head": "THE AI BET",
+          "body": "From screening calls to finishing tasks. My read: the next call is an agent's job."
+        }
+      ]
+    },
+    "you": {
+      "title": [
+        "YOUR PACKAGE",
+        "GOT LOST"
+      ],
+      "token": "AI",
+      "nodes": [
+        {
+          "title": "AGENT DIALS",
+          "tag": "HIROBIN"
+        },
+        {
+          "title": "WAITS ON HOLD",
+          "tag": "NOT YOU"
+        },
+        {
+          "title": "YOU GET A SUMMARY",
+          "tag": "SORTED",
+          "final": true
+        }
+      ],
+      "line": "Illustrative: the AI places the call, waits, and texts you what happened."
+    },
+    "watching": {
+      "rows": [
+        {
+          "title": "CLOSING",
+          "pill": "EARLY 2027",
+          "body": "Signed, not closed. Expected to close in early 2027."
+        },
+        {
+          "title": "BOT VS BOT",
+          "risk": true,
+          "body": "Helpful AI caller or scam AI caller? The filter has to tell."
+        }
+      ],
+      "big": [
+        "WHO'S",
+        "CALLING?"
+      ],
+      "foot": "68B SPAM & FRAUD CALLS FLAGGED IN 2025"
+    },
+    "card": {
+      "header": "TRUECALLER  >  TASKGENIE",
+      "rows": [
+        [
+          "VALUE",
+          [
+            "Price not disclosed",
+            "Paid from existing cash reserves"
+          ]
+        ],
+        [
+          "STRUCTURE",
+          [
+            "Agreement to buy 100% of shares",
+            "Truecaller's 2nd deal of 2026"
+          ]
+        ],
+        [
+          "OWNERSHIP",
+          [
+            "TaskGenie wholly owned by Truecaller"
+          ]
+        ],
+        [
+          "SCALE",
+          [
+            "Truecaller ~500M users · 1B+ downloads",
+            "hiRobin 1M+ downloads"
+          ]
+        ],
+        [
+          "SPAM",
+          [
+            "68B spam & fraud calls flagged in 2025"
+          ]
+        ],
+        [
+          "CLOSE",
+          [
+            "Expected early 2027",
+            "No material effect on 2026 results"
+          ]
+        ]
+      ],
+      "caveat": "No synergy targets disclosed. Source: Truecaller release, Dec 18, 2026."
+    }
+  }
+}

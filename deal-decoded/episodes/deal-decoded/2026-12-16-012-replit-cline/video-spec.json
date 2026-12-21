@@ -1,0 +1,211 @@
+{
+  "output": "/home/claude/dd/deal-decoded-replit-cline.mp4",
+  "palette": "navy",
+  "episode": "#012",
+  "tickers": "REPLIT / CLINE",
+  "ticker_items": [
+    "REPLIT > CLINE",
+    "PRICE NOT DISCLOSED",
+    "15M+ CLINE DOWNLOADS",
+    "100K+ DAILY ACTIVE USERS",
+    "STAYS OPEN SOURCE (APACHE 2.0)",
+    "REPLIT'S 4TH AND LARGEST DEAL"
+  ],
+  "durations": [
+    7,
+    13,
+    10,
+    20,
+    10,
+    10,
+    16
+  ],
+  "scenes": {
+    "hook": {
+      "kicker": "JUST CLOSED · DEC 16, 2026",
+      "buyer": "REPLIT",
+      "verb": "BOUGHT",
+      "target": "CLINE",
+      "value": 15,
+      "value_prefix": "",
+      "value_suffix": "M+ DOWNLOADS",
+      "decimals": 0,
+      "tags": [
+        "PRICE NOT DISCLOSED",
+        "OPEN SOURCE"
+      ],
+      "line": "The AI coding agent that runs on your own computer."
+    },
+    "buyer": {
+      "label": "01 / THE BUYER",
+      "name": "REPLIT",
+      "verb": "BUILDS",
+      "what": "YOUR APP",
+      "sub": "DESCRIBE IT  ·  AI AGENT BUILDS  ·  CLOUD HOSTS",
+      "visual": {
+        "type": "tiles",
+        "items": [
+          {
+            "label": "YOU DESCRIBE",
+            "icon": "person"
+          },
+          {
+            "label": "AGENT CODES",
+            "icon": "laptop"
+          },
+          {
+            "label": "CLOUD HOSTS",
+            "icon": "cloud"
+          }
+        ]
+      },
+      "line": "A restaurant: describe the dish, the kitchen cooks it.",
+      "stat": {
+        "at": 5.0,
+        "big": "60M+",
+        "l1": "Replit users",
+        "l2": "worldwide"
+      }
+    },
+    "target": {
+      "label": "02 / THE TARGET",
+      "name": "CLINE",
+      "verb": "CODES ON",
+      "what": "YOUR MACHINE",
+      "visual": {
+        "type": "flow",
+        "right": [
+          "MODEL A",
+          "MODEL B",
+          "LOCAL",
+          "YOUR PICK"
+        ],
+        "hub": "C",
+        "hub_label": "CLINE AGENT"
+      },
+      "line": "The private chef who cooks in your own kitchen, with any AI model.",
+      "stat": {
+        "at": 5.0,
+        "big": "100K+",
+        "l1": "daily active users",
+        "l2": "15M+ downloads"
+      }
+    },
+    "hypothesis": {
+      "title": "WHY 1 + 1 > 2",
+      "cards": [
+        {
+          "at": 0.6,
+          "head": "YOUR CHOICE",
+          "body": "Companies pick where agents run and which models power them."
+        },
+        {
+          "at": 6.5,
+          "head": "77.5% > 88.8%",
+          "body": "In Cline's own test, better tooling alone lifted an open model's score."
+        },
+        {
+          "at": 12.0,
+          "head": "THE AI BET",
+          "body": "The whole team joins. My read: the bet isn't the model. It's the harness."
+        }
+      ]
+    },
+    "you": {
+      "title": [
+        "USE CLINE?",
+        "HERE'S WHAT CHANGES"
+      ],
+      "token": "YOU",
+      "nodes": [
+        {
+          "title": "NEW SIGN-UPS",
+          "tag": "CLOSED DEC 16"
+        },
+        {
+          "title": "CLINE CREDITS",
+          "tag": "END JAN 15"
+        },
+        {
+          "title": "THE EXTENSION",
+          "tag": "KEEPS WORKING",
+          "final": true
+        }
+      ],
+      "line": "Bring your own model provider. Your task history stays on your machine."
+    },
+    "watching": {
+      "rows": [
+        {
+          "title": "OPEN-SOURCE TRUST",
+          "pill": "WATCH",
+          "body": "Code stays Apache 2.0, but paid services shut down. Stay or fork?"
+        },
+        {
+          "title": "TALENT RETENTION",
+          "risk": true,
+          "body": "Replit's 4th and largest deal. Keeping a founder-led team energized."
+        }
+      ],
+      "big": [
+        "STAY",
+        "OR FORK?"
+      ],
+      "foot": "CLINE CREDITS + CLINEPASS END  //  JAN 15, 2027"
+    },
+    "card": {
+      "header": "REPLIT  >  CLINE",
+      "rows": [
+        [
+          "VALUE",
+          [
+            "Price not disclosed",
+            "All-stock, reported by The Information"
+          ]
+        ],
+        [
+          "STRUCTURE",
+          [
+            "Completed Dec 16, 2026",
+            "Replit's 4th and largest acquisition"
+          ]
+        ],
+        [
+          "OWNERSHIP",
+          [
+            "Whole Cline team joins Replit",
+            "Cline stays open source (Apache 2.0)"
+          ]
+        ],
+        [
+          "CUSTOMERS",
+          [
+            "Cline: teams at Samsung, SAP, Oracle",
+            "Replit: Atlassian, Databricks, EY, PwC, Visa"
+          ]
+        ],
+        [
+          "SCALE",
+          [
+            "Replit 60M+ users · 86% of Fortune 500",
+            "Cline 15M+ downloads · 100K+ daily users"
+          ]
+        ],
+        [
+          "LEADERSHIP",
+          [
+            "Founder Saoud Rizwan continues at Replit"
+          ]
+        ],
+        [
+          "CLOSE",
+          [
+            "Completed · sign-ups closed Dec 16",
+            "Credits + ClinePass end Jan 15, 2027"
+          ]
+        ]
+      ],
+      "caveat": "No synergy targets disclosed. Sources: Replit release, Cline docs (Dec 16)."
+    }
+  }
+}

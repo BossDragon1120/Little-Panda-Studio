@@ -1,0 +1,248 @@
+{
+  "output": "deal-decoded-f5-zenity-voiced-silent.mp4",
+  "palette": "navy",
+  "episode": "#011",
+  "tickers": "FFIV / ZENITY",
+  "ticker_items": [
+    "F5 > ZENITY",
+    "~$700M PURCHASE CONSIDERATION",
+    "CASH + RETENTION EQUITY",
+    "UP TO $500M NEW TERM LOAN",
+    "EXPECTED CLOSE F5 FISCAL Q2 2027"
+  ],
+  "durations": [
+    14.6,
+    16.2,
+    13.0,
+    30.4,
+    20.2,
+    15.0,
+    16.719
+  ],
+  "scenes": {
+    "hook": {
+      "kicker": "BREAKING · DEC 3, 2026",
+      "buyer": "F5",
+      "verb": "IS BUYING",
+      "target": "ZENITY",
+      "value": 700,
+      "value_prefix": "~$",
+      "value_suffix": "M",
+      "decimals": 0,
+      "tags": [
+        "MOSTLY CASH",
+        "AI AGENT SECURITY"
+      ],
+      "line": "An AI with your permission can still do the wrong thing.",
+      "timing": {
+        "buyer": 3.3,
+        "verb": 4.5,
+        "value": 5.4,
+        "count": 1.3,
+        "target": 7.3,
+        "tags": 8.2,
+        "line": 10.6
+      }
+    },
+    "buyer": {
+      "label": "01 / THE BUYER",
+      "name": "F5",
+      "verb": "GUARDS",
+      "what": "THE FRONT DOOR",
+      "visual": {
+        "type": "flow",
+        "right": [
+          "APP",
+          "API",
+          "AI MODEL"
+        ],
+        "hub": "F5",
+        "hub_label": "DOORMAN",
+        "blocked_label": "ATTACKER"
+      },
+      "line": "Every visitor walks past it first, and so does every request to the AI models.",
+      "timing": {
+        "visual": 8.0,
+        "line": 9.8
+      }
+    },
+    "target": {
+      "label": "02 / THE TARGET",
+      "name": "ZENITY",
+      "verb": "WATCHES",
+      "what": "AI AGENTS",
+      "visual": {
+        "type": "tiles",
+        "items": [
+          {
+            "label": "AGENT 1",
+            "icon": "chip"
+          },
+          {
+            "label": "AGENT 2",
+            "icon": "chip",
+            "alert": true
+          },
+          {
+            "label": "AGENT 3",
+            "icon": "chip"
+          }
+        ]
+      },
+      "line": "It learns what each agent should do and steps in when one goes off-script.",
+      "callout": {
+        "at": 9.8,
+        "kicker": "BEFORE THE ACTION RUNS",
+        "text": [
+          "Agent goes off-script.",
+          "Zenity steps in."
+        ]
+      },
+      "timing": {
+        "visual": 1.2,
+        "line": 6.2
+      }
+    },
+    "hypothesis": {
+      "title": "WHY 1 + 1 > 2",
+      "cards": [
+        {
+          "at": 2.3,
+          "head": "DOORMAN + CHAPERONE",
+          "body": "F5 protects the apps and models. Zenity knows what every agent is meant to do."
+        },
+        {
+          "at": 14.9,
+          "head": "THE PROBLEM IS HERE",
+          "body": "47% of organizations reported an AI agent security incident in the past year (CSA survey)."
+        },
+        {
+          "at": 24.2,
+          "head": "THE AI BET",
+          "body": "~$20M expected from Zenity next year. Most of the price is for where agents are going."
+        }
+      ]
+    },
+    "you": {
+      "title": [
+        "YOUR AI ASSISTANT",
+        "PULLS A REPORT"
+      ],
+      "token": "AI",
+      "nodes": [
+        {
+          "title": "YOUR REQUEST",
+          "tag": "ALLOWED"
+        },
+        {
+          "title": "HIDDEN EMAIL LINE",
+          "tag": "ZENITY"
+        },
+        {
+          "title": "REPORT STAYS PUT",
+          "tag": "SAFE",
+          "final": true
+        }
+      ],
+      "threat": "SEND IT ELSEWHERE",
+      "line": "Permission isn't the same as the right intent. That's what Zenity catches.",
+      "timing": {
+        "tok_start": 7.2,
+        "tok_end": 16.2,
+        "checks": [
+          7.4,
+          16.2,
+          16.8
+        ],
+        "threat_in": 9.0,
+        "threat_x": 11.4,
+        "threat_out": 13.4,
+        "line": 13.6,
+        "tok_at": [
+          7.2,
+          9.0,
+          16.2
+        ],
+        "tok_hold": 13.6
+      }
+    },
+    "watching": {
+      "rows": [
+        {
+          "title": "KEEPING THE PEOPLE",
+          "risk": true,
+          "at": 2.4,
+          "body": "F5 pays extra stock to keep Zenity's team and lists retention as a risk."
+        },
+        {
+          "title": "REGULATORS",
+          "pill": "PENDING",
+          "at": 12.6,
+          "body": "Regulatory approvals still needed before close."
+        }
+      ],
+      "big": [
+        "STARTUPS ARE",
+        "KNOW-HOW."
+      ],
+      "foot": "CLOSE EXPECTED  //  F5 FISCAL Q2 2027",
+      "t_big": 9.8,
+      "t_foot": 13.4
+    },
+    "card": {
+      "header": "F5  >  ZENITY",
+      "rows": [
+        [
+          "VALUE",
+          [
+            "~$700M purchase consideration",
+            "Cash-free, debt-free"
+          ]
+        ],
+        [
+          "STRUCTURE",
+          [
+            "Cash + equity to retain Zenity team",
+            "Private target: no premium"
+          ]
+        ],
+        [
+          "FINANCING",
+          [
+            "Cash on hand + up to $500M term loan"
+          ]
+        ],
+        [
+          "PLAN",
+          [
+            "One F5 AI Security Platform",
+            "F5 Labs + Zenity Labs combined"
+          ]
+        ],
+        [
+          "SCALE",
+          [
+            "~$20M Zenity revenue in F5 FY2027 outlook",
+            "+1 pt revenue growth FY28 and FY29"
+          ]
+        ],
+        [
+          "FINANCIALS",
+          [
+            "FY27 revenue growth outlook 9-10%",
+            "~100 bps FY27 margin dilution"
+          ]
+        ],
+        [
+          "CLOSE",
+          [
+            "F5 fiscal Q2 2027",
+            "Regulatory approvals + customary"
+          ]
+        ]
+      ],
+      "caveat": "Revenue and margin figures are company projections. Source: F5 release, Dec 3 2026.",
+      "t_cta": 13.7
+    }
+  }
+}

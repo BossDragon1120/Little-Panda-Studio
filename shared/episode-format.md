@@ -36,4 +36,4 @@ tiktok: ""        # paste the link once it's posted
 
 `format`, `fun_device`, `engagement_ask`, `hook_pattern`, `length_s`, `slides` and `posted` let the engagement analyst compare posts by format (does swiping beat watching?), kind of hook, length and timing. `theme` and `tiktok` are what the Dana-OS system map uses to show the video library by theme, so a TikTok link only needs adding here.
 
-Drafts from agents (the Deal Decoded agent's scripts, idea shortlists in `<account>/ideas/`) aren't episodes yet. A draft becomes an episode once I pick it, record it and file it here.
+Drafts from agents (idea shortlists in `<account>/ideas/`) aren't episodes yet. A draft becomes an episode once I pick it, record it and file it here. Deal Decoded is the exception: the daily scan files every AI deal it scripts as an episode with `status: draft` and a `video-silent.mp4`, and the episode moves to `final` once I record the voiceover (`video.mp4`).

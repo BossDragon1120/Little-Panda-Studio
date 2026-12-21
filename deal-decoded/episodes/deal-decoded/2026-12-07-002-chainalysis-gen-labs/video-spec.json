@@ -1,0 +1,244 @@
+{
+  "output": "/home/claude/dd/silent.mp4",
+  "palette": "navy",
+  "episode": "#002",
+  "tickers": "CHAINALYSIS / GEN LABS",
+  "ticker_items": [
+    "CHAINALYSIS > GEN LABS",
+    "PRICE NOT DISCLOSED",
+    "ALL-STOCK (REPORTED BY CTECH)",
+    "DEAL COMPLETED",
+    "CHAINALYSIS: 1,600+ CUSTOMERS IN 70+ COUNTRIES"
+  ],
+  "durations": [
+    10.9,
+    12.8,
+    15.4,
+    36.3,
+    19.3,
+    13.7,
+    15.734
+  ],
+  "scenes": {
+    "hook": {
+      "kicker": "JUST DONE · REPORTED DEC 7, 2026",
+      "buyer": "CHAINALYSIS",
+      "verb": "BOUGHT",
+      "target": "GEN LABS",
+      "value": 0,
+      "value_text": "UNDISCLOSED",
+      "tags": [
+        "PRICE NOT DISCLOSED",
+        "AI AGENT PAYMENTS"
+      ],
+      "line": "Soon, the one paying might not be you. It'll be your AI.",
+      "timing": {
+        "buyer": 0.9,
+        "verb": 1.9,
+        "target": 2.5,
+        "tags": 3.3,
+        "value": 5.2,
+        "line": 6.9
+      }
+    },
+    "buyer": {
+      "label": "01 / THE BUYER",
+      "name": "CHAINALYSIS",
+      "verb": "TRACES",
+      "what": "CRYPTO MONEY",
+      "visual": {
+        "type": "flow",
+        "right": [
+          "BANKS",
+          "EXCHANGES",
+          "GOVERNMENTS"
+        ],
+        "hub": "CH",
+        "hub_label": "DETECTIVE",
+        "blocked_label": "SCAM"
+      },
+      "line": "Banks, exchanges and governments use it to spot scams and stolen funds.",
+      "stat": {
+        "at": 10.2,
+        "big": "1,600+",
+        "l1": "CUSTOMERS",
+        "l2": "in 70+ countries"
+      },
+      "timing": {
+        "visual": 3.2,
+        "line": 5.4
+      }
+    },
+    "target": {
+      "label": "02 / THE TARGET",
+      "name": "GEN LABS",
+      "verb": "BUILDS",
+      "what": "AI AGENT WALLETS",
+      "sub": "ISRAELI STARTUP · WAS IN STEALTH",
+      "visual": {
+        "type": "tiles",
+        "items": [
+          {
+            "label": "AI AGENT",
+            "icon": "chip"
+          },
+          {
+            "label": "WALLET",
+            "icon": "money"
+          },
+          {
+            "label": "PAYS ON ITS OWN",
+            "icon": "store"
+          }
+        ]
+      },
+      "line": "If Chainalysis is the detective, Gen Labs builds the wallet the new customer carries.",
+      "callout": {
+        "at": 10.8,
+        "kicker": "THE NEW CUSTOMER",
+        "text": [
+          "An AI agent,",
+          "paying for things on its own."
+        ]
+      },
+      "timing": {
+        "visual": 8.1,
+        "line": 5.5
+      }
+    },
+    "hypothesis": {
+      "title": "WHY 1 + 1 > 2",
+      "cards": [
+        {
+          "at": 2.5,
+          "head": "TALENT",
+          "body": "Gen Labs' co-founders now run tech and product at Chainalysis. 30+ engineers and product people joined (CTech)."
+        },
+        {
+          "at": 16.3,
+          "head": "A NEW KIND OF SUSPECT",
+          "body": "AI agents are starting to move money on their own. Catch crime whether a human or a machine pays."
+        },
+        {
+          "at": 28.7,
+          "head": "BEFORE, NOT AFTER",
+          "body": "From tracing money after a crime to stopping it before it happens."
+        }
+      ],
+      "label": "03 / THE HYPOTHESIS"
+    },
+    "you": {
+      "title": [
+        "YOUR AI ASSISTANT",
+        "BUYS YOUR TICKETS"
+      ],
+      "token": "AI",
+      "nodes": [
+        {
+          "title": "BUY MY TICKETS",
+          "tag": "YOUR ASK"
+        },
+        {
+          "title": "FINDS A SITE + PAYS",
+          "tag": "CHECK"
+        },
+        {
+          "title": "SCAM CAUGHT",
+          "tag": "SAFE",
+          "final": true
+        }
+      ],
+      "threat": "SCAM SITE",
+      "line": "That split-second check is the business Chainalysis is buying into.",
+      "timing": {
+        "tok_start": 6.4,
+        "tok_end": 15.8,
+        "tok_at": [
+          6.4,
+          7.7,
+          15.8
+        ],
+        "tok_hold": 13.7,
+        "checks": [
+          4.6,
+          12.1,
+          15.8
+        ],
+        "threat_in": 10.2,
+        "threat_x": 12.1,
+        "threat_out": 14.0,
+        "line": 13.7
+      }
+    },
+    "watching": {
+      "rows": [
+        {
+          "title": "KEEPING THE BUILDERS",
+          "risk": true,
+          "at": 1.8,
+          "body": "A startup in stealth is mostly its people."
+        },
+        {
+          "title": "STILL SMALL",
+          "at": 7.3,
+          "body": "CoinDesk reports most AI-agent payments today are under a dime."
+        }
+      ],
+      "big": [
+        "UNDER",
+        "A DIME."
+      ],
+      "foot": "SOURCES  //  COINDESK + CTECH, DEC 7 2026",
+      "t_big": 12.4,
+      "t_foot": 12.8
+    },
+    "card": {
+      "header": "CHAINALYSIS  >  GEN LABS",
+      "rows": [
+        [
+          "VALUE",
+          [
+            "Price not disclosed",
+            "~$100M estimate (reported by CTech)"
+          ]
+        ],
+        [
+          "STRUCTURE",
+          [
+            "All-stock (reported by CTech)",
+            "Private target: no premium"
+          ]
+        ],
+        [
+          "OWNERSHIP",
+          [
+            "Gen Labs is part of Chainalysis"
+          ]
+        ],
+        [
+          "SCALE",
+          [
+            "Chainalysis: 1,600+ customers, 70+ countries",
+            "Gen Labs team: 30+ (reported by CTech)"
+          ]
+        ],
+        [
+          "LEADERSHIP",
+          [
+            "Dan Yadlin: CTO",
+            "Shemer Schwarz: CPO",
+            "Itay Malinger: CSO (reported by CTech)"
+          ]
+        ],
+        [
+          "CLOSE",
+          [
+            "Completed"
+          ]
+        ]
+      ],
+      "caveat": "No synergy targets disclosed. Price, structure, team size, Malinger's role: press reports.",
+      "t_cta": 12.6
+    }
+  }
+}

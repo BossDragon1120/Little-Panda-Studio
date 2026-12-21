@@ -1,0 +1,225 @@
+{
+  "output": "/home/claude/dd/deal-decoded-oura-counsel-health.mp4",
+  "palette": "navy",
+  "episode": "#020",
+  "tickers": "OURA / COUNSEL",
+  "ticker_items": [
+    "OURA > COUNSEL HEALTH",
+    "$625M IN CASH",
+    "DEAL CLOSED DEC 11, 2026",
+    "6M+ OURA MEMBERS",
+    "AI CHAT + DOCTORS WITHIN MINUTES",
+    "COUNSEL KEEPS SERVING HEALTH PLANS"
+  ],
+  "durations": [
+    7,
+    13,
+    10,
+    20,
+    10,
+    10,
+    16
+  ],
+  "scenes": {
+    "hook": {
+      "kicker": "DEAL CLOSED · DEC 11, 2026",
+      "buyer": "OURA",
+      "verb": "BOUGHT",
+      "target": "COUNSEL HEALTH",
+      "value": 625,
+      "value_prefix": "$",
+      "value_suffix": "M",
+      "decimals": 0,
+      "tags": [
+        "ALL CASH",
+        "COMPLETED",
+        "AI PRIMARY CARE"
+      ],
+      "line": "Your smart ring now comes with a doctor."
+    },
+    "buyer": {
+      "label": "01 / THE BUYER",
+      "name": "OURA",
+      "verb": "TRACKS",
+      "what": "YOUR BODY",
+      "sub": "SLEEP  ·  HEART  ·  STRESS",
+      "visual": {
+        "type": "tiles",
+        "items": [
+          {
+            "label": "SLEEP",
+            "icon": "S"
+          },
+          {
+            "label": "HEART",
+            "icon": "chart",
+            "alert": true
+          },
+          {
+            "label": "STRESS",
+            "icon": "gear"
+          }
+        ]
+      },
+      "line": "A smart ring that works like your body's check-engine light.",
+      "stat": {
+        "at": 5.0,
+        "big": "6M+",
+        "l1": "Oura members",
+        "l2": "per Oura, Nov 2026"
+      }
+    },
+    "target": {
+      "label": "02 / THE TARGET",
+      "name": "COUNSEL HEALTH",
+      "verb": "AI-NATIVE",
+      "what": "PRIMARY CARE",
+      "visual": {
+        "type": "flow",
+        "left": [
+          "",
+          "",
+          ""
+        ],
+        "right": [
+          "DIAGNOSE",
+          "PRESCRIBE",
+          "REFER"
+        ],
+        "hub": "AI",
+        "hub_label": "MEDICAL AI"
+      },
+      "line": "Chat with a medical AI. Need a human? A doctor steps in.",
+      "stat": {
+        "at": 5.0,
+        "big": "MINUTES",
+        "l1": "to a board-certified",
+        "l2": "Counsel physician"
+      }
+    },
+    "hypothesis": {
+      "title": "WHY 1 + 1 > 2",
+      "cards": [
+        {
+          "at": 0.6,
+          "head": "DATA",
+          "body": "Counsel's AI can see your continuous ring data, not one yearly checkup snapshot."
+        },
+        {
+          "at": 6.5,
+          "head": "DISTRIBUTION",
+          "body": "Counsel is already inside the Oura app, in front of 6M+ members."
+        },
+        {
+          "at": 12.0,
+          "head": "THE BUSINESS",
+          "body": "Oura expects deeper engagement, better retention and more membership revenue."
+        }
+      ]
+    },
+    "you": {
+      "title": [
+        "3 BAD NIGHTS.",
+        "HEART RATE UP."
+      ],
+      "token": "YOU",
+      "nodes": [
+        {
+          "title": "YOUR RING",
+          "tag": "SPOTS IT"
+        },
+        {
+          "title": "COUNSEL AI",
+          "tag": "TRIAGES"
+        },
+        {
+          "title": "A DOCTOR",
+          "tag": "STEPS IN",
+          "final": true
+        }
+      ],
+      "threat": "2 A.M. GOOGLING",
+      "line": "The AI already sees your trends, and a doctor can step in."
+    },
+    "watching": {
+      "rows": [
+        {
+          "title": "TRUST",
+          "risk": true,
+          "body": "Medical AI mistakes cost more than a wrong sleep score."
+        },
+        {
+          "title": "TALENT + FOCUS",
+          "pill": "WATCH",
+          "body": "Keep Counsel's doctors and AI team. Counsel still serves health plans too."
+        }
+      ],
+      "big": [
+        "NOT A",
+        "MEDICAL DEVICE."
+      ],
+      "foot": "OURA SAYS THE RING ITSELF ISN'T A MEDICAL DEVICE"
+    },
+    "card": {
+      "header": "OURA  >  COUNSEL HEALTH",
+      "rows": [
+        [
+          "VALUE",
+          [
+            "$625M in cash",
+            "subject to purchase price adjustments"
+          ]
+        ],
+        [
+          "TERMS",
+          [
+            "Counsel is private: no public premium"
+          ]
+        ],
+        [
+          "OWNERSHIP",
+          [
+            "Counsel is now part of Oura",
+            "keeps serving health plans + employers"
+          ]
+        ],
+        [
+          "OVERLAP",
+          [
+            "Counsel AI + doctors already in Oura app",
+            "via an existing partnership"
+          ]
+        ],
+        [
+          "SYNERGIES",
+          [
+            "None quantified · Oura expects more",
+            "engagement, retention, member revenue"
+          ]
+        ],
+        [
+          "SCALE",
+          [
+            "Oura 6M+ members",
+            "FY26 revenue ~$1.75B, +92% (prelim.)"
+          ]
+        ],
+        [
+          "LEADERSHIP",
+          [
+            "Tom Hale, Oura CEO",
+            "Dr. Muthu Alagappan (Counsel) joins Oura"
+          ]
+        ],
+        [
+          "CLOSE",
+          [
+            "Completed Dec 11, 2026",
+            "Agreement announced Nov 10, 2026"
+          ]
+        ]
+      ],
+      "caveat": "Expected benefits are company projections. Sources: Oura releases, Nov 10 + Dec 11, 2026."
+    }
+  }
+}

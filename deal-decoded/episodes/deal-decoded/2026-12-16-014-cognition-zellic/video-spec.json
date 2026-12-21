@@ -1,0 +1,212 @@
+{
+  "output": "/home/claude/dd/cog/deal-decoded-cognition-zellic.mp4",
+  "palette": "navy",
+  "episode": "#014",
+  "tickers": "COGNITION / ZELLIC",
+  "ticker_items": [
+    "COGNITION > ZELLIC + V12",
+    "PRICE NOT DISCLOSED",
+    "100+ ORGS ALERTED IN 6 MONTHS",
+    "$2.5M BUG BOUNTY TO AN AI AGENT",
+    "V12 TO POWER DEVIN SECURITY"
+  ],
+  "durations": [
+    7,
+    13,
+    10,
+    20,
+    10,
+    10,
+    16
+  ],
+  "scenes": {
+    "hook": {
+      "kicker": "ANNOUNCED · DEC 16, 2026",
+      "buyer": "COGNITION",
+      "verb": "IS BUYING",
+      "target": "ZELLIC + V12",
+      "value": 100,
+      "value_prefix": "",
+      "value_suffix": "+ ORGS ALERTED",
+      "decimals": 0,
+      "tags": [
+        "PRICE NOT DISCLOSED",
+        "IN 6 MONTHS"
+      ],
+      "line": "The Devin maker is hiring elite hackers and their AI agent."
+    },
+    "buyer": {
+      "label": "01 / THE BUYER",
+      "name": "COGNITION",
+      "verb": "BUILDS",
+      "what": "SOFTWARE",
+      "sub": "DEVIN  ·  AI SOFTWARE ENGINEER",
+      "visual": {
+        "type": "tiles",
+        "items": [
+          {
+            "label": "WRITES CODE",
+            "icon": "laptop"
+          },
+          {
+            "label": "FIXES BUGS",
+            "icon": "gear"
+          },
+          {
+            "label": "SECURES",
+            "icon": "server"
+          }
+        ]
+      },
+      "line": "An AI builder that writes and fixes software for you.",
+      "stat": {
+        "at": 5.0,
+        "big": "$78B",
+        "l1": "valuation",
+        "l2": "per Cognition, Dec 3"
+      }
+    },
+    "target": {
+      "label": "02 / THE TARGET",
+      "name": "ZELLIC + V12",
+      "verb": "BREAKS",
+      "what": "IN FIRST",
+      "visual": {
+        "type": "tiles",
+        "items": [
+          {
+            "label": "#1 CTF 2020",
+            "icon": "chart"
+          },
+          {
+            "label": "#1 CTF 2021",
+            "icon": "chart"
+          },
+          {
+            "label": "#1 CTF 2023",
+            "icon": "chart"
+          }
+        ]
+      },
+      "line": "The burglar you hire before real burglars show up. V12 is their robot lock-picker.",
+      "callout": {
+        "at": 6.0,
+        "kicker": "TRACK RECORD",
+        "text": [
+          "2026 DEF CON CTF champions.",
+          "$2.5M bounty: largest ever paid to an AI agent."
+        ]
+      }
+    },
+    "hypothesis": {
+      "title": "WHY 1 + 1 > 2",
+      "cards": [
+        {
+          "at": 0.6,
+          "head": "TALENT",
+          "body": "Some of the best competitive hackers alive join Cognition."
+        },
+        {
+          "at": 6.5,
+          "head": "THE MODEL",
+          "body": "V12 grew out of DARPA's AI Cyber Challenge. It will power Devin Security."
+        },
+        {
+          "at": 12.0,
+          "head": "THE AI BET",
+          "body": "AI cuts the cost of offense even more than defense. My read: best attackers train the best defender."
+        }
+      ]
+    },
+    "you": {
+      "title": [
+        "THE MESSAGING APP",
+        "ON YOUR PHONE"
+      ],
+      "token": "AI",
+      "nodes": [
+        {
+          "title": "NEW FEATURE SHIPS",
+          "tag": "UPDATE"
+        },
+        {
+          "title": "AI HACKER PROBES",
+          "tag": "RED TEAM"
+        },
+        {
+          "title": "HOLE FOUND FIRST",
+          "tag": "FIX READY",
+          "final": true
+        }
+      ],
+      "threat": "REAL ATTACKER",
+      "line": "Zellic found a Telegram bug less than a day after a new feature launched."
+    },
+    "watching": {
+      "rows": [
+        {
+          "title": "TALENT RETENTION",
+          "pill": "WATCH",
+          "body": "Elite hackers are free agents. Will they stay?"
+        },
+        {
+          "title": "DUAL USE",
+          "risk": true,
+          "body": "Tools that find holes for defenders work for attackers too."
+        }
+      ],
+      "big": [
+        "DEFENSE",
+        "OR OFFENSE?"
+      ],
+      "foot": "2ND SECURITY DEAL SINCE OCT  //  CORRIDOR, OCT 28"
+    },
+    "card": {
+      "header": "COGNITION  >  ZELLIC + V12",
+      "rows": [
+        [
+          "VALUE",
+          [
+            "Price not disclosed",
+            "Cognition declined to give terms"
+          ]
+        ],
+        [
+          "STRUCTURE",
+          [
+            "Acquisition announced Dec 16, 2026",
+            "Includes V12 autonomous security agent"
+          ]
+        ],
+        [
+          "OWNERSHIP",
+          [
+            "Zellic + V12 join Cognition",
+            "V12 to power Devin Security"
+          ]
+        ],
+        [
+          "SCALE",
+          [
+            "Cognition valued at $78B (company blog)",
+            "Zellic: 100+ orgs alerted in 6 months"
+          ]
+        ],
+        [
+          "RECORD",
+          [
+            "$2.5M bug bounty, largest ever",
+            "paid to an AI agent"
+          ]
+        ],
+        [
+          "CONTEXT",
+          [
+            "2nd security deal after Corridor (Oct 28)"
+          ]
+        ]
+      ],
+      "caveat": "No synergy targets or close date disclosed. Sources: Cognition blog, TechCrunch, Dec 16."
+    }
+  }
+}

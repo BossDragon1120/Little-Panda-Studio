@@ -1,0 +1,202 @@
+{
+  "output": "deal-decoded-zoominfo-lavender.mp4",
+  "palette": "navy",
+  "episode": "#019",
+  "tickers": "GTM / LAVENDER",
+  "ticker_items": [
+    "ZOOMINFO > LAVENDER",
+    "PRICE NOT DISCLOSED",
+    "MODELS BUILT ON 2B+ EMAILS",
+    "100,000+ SELLERS HAVE USED IT",
+    "ACQUISITION COMPLETED DEC 10, 2026"
+  ],
+  "durations": [
+    7,
+    13,
+    10,
+    20,
+    10,
+    10,
+    16
+  ],
+  "scenes": {
+    "hook": {
+      "kicker": "BREAKING · DEC 10, 2026",
+      "buyer": "ZOOMINFO",
+      "verb": "BOUGHT",
+      "target": "LAVENDER",
+      "value": 2,
+      "value_prefix": "",
+      "value_suffix": "B+ EMAILS",
+      "decimals": 0,
+      "tags": [
+        "PRICE NOT DISCLOSED",
+        "COMPLETED"
+      ],
+      "line": "The AI that grades a sales email before you hit send."
+    },
+    "buyer": {
+      "label": "01 / THE BUYER",
+      "name": "ZOOMINFO",
+      "verb": "KNOWS",
+      "what": "WHO TO EMAIL",
+      "sub": "100M+ COMPANIES  ·  500M CONTACTS",
+      "visual": {
+        "type": "tiles",
+        "items": [
+          {
+            "label": "COMPANIES",
+            "icon": "store"
+          },
+          {
+            "label": "CONTACTS",
+            "icon": "identity"
+          },
+          {
+            "label": "AI AGENTS",
+            "icon": "chip"
+          }
+        ]
+      },
+      "line": "The giant address book for sales teams, now building AI agents that write."
+    },
+    "target": {
+      "label": "02 / THE TARGET",
+      "name": "LAVENDER",
+      "verb": "PREDICTS",
+      "what": "WHO REPLIES",
+      "visual": {
+        "type": "flow",
+        "left": [
+          "",
+          "",
+          "",
+          ""
+        ],
+        "right": [
+          "GMAIL",
+          "OUTLOOK",
+          "OUTREACH",
+          "SALESLOFT"
+        ],
+        "hub": "L",
+        "hub_label": "EMAIL COACH"
+      },
+      "line": "An AI email coach that scores your draft before you send it.",
+      "stat": {
+        "at": 5.0,
+        "big": "100K+",
+        "l1": "sellers have used",
+        "l2": "Lavender's email coach"
+      }
+    },
+    "hypothesis": {
+      "title": "WHY 1 + 1 > 2",
+      "cards": [
+        {
+          "at": 0.6,
+          "head": "DATA",
+          "body": "Models built on 2B+ emails learn what actually earns a reply."
+        },
+        {
+          "at": 6.5,
+          "head": "DISTRIBUTION",
+          "body": "Lavender now powers email in GTM One and the agents on GTM.ai."
+        },
+        {
+          "at": 12.0,
+          "head": "THE AI BET",
+          "body": "\"Every agent can write an email. What matters is whether anyone reads it.\""
+        }
+      ]
+    },
+    "you": {
+      "title": [
+        "THAT COLD EMAIL",
+        "IN YOUR INBOX"
+      ],
+      "token": "AI",
+      "nodes": [
+        {
+          "title": "WHO YOU ARE",
+          "tag": "ZOOMINFO"
+        },
+        {
+          "title": "WHAT YOU'LL READ",
+          "tag": "LAVENDER"
+        },
+        {
+          "title": "YOUR INBOX",
+          "tag": "SENT",
+          "final": true
+        }
+      ],
+      "line": "More and more, an AI agent drafted it. This deal teaches it what you'll open."
+    },
+    "watching": {
+      "rows": [
+        {
+          "title": "LAVENDER USERS",
+          "pill": "MOVING",
+          "body": "No longer a separate product. Users move into ZoomInfo."
+        },
+        {
+          "title": "INBOX OVERLOAD",
+          "risk": true,
+          "body": "If every agent writes reply-worthy email, what still stands out?"
+        }
+      ],
+      "big": [
+        "WRITING IS",
+        "FREE."
+      ],
+      "foot": "ATTENTION ISN'T  //  FOUNDERS NOW ZOOMINFO DIRECTORS"
+    },
+    "card": {
+      "header": "ZOOMINFO  >  LAVENDER",
+      "rows": [
+        [
+          "VALUE",
+          [
+            "Price not disclosed"
+          ]
+        ],
+        [
+          "STRUCTURE",
+          [
+            "Acquisition, completed",
+            "Lavender is private: no premium"
+          ]
+        ],
+        [
+          "AFTER",
+          [
+            "Team joins Agentic AI Platform team",
+            "No longer a separate product"
+          ]
+        ],
+        [
+          "SCALE",
+          [
+            "Models built on 2B+ emails",
+            "100,000+ sellers have used it"
+          ]
+        ],
+        [
+          "LEADERSHIP",
+          [
+            "Co-founders become directors:",
+            "Ballance, Corvino, Allred"
+          ]
+        ],
+        [
+          "CLOSE",
+          [
+            "Completed · announced Dec 10, 2026"
+          ]
+        ]
+      ],
+      "caveat": "No synergy targets disclosed. Company figures. Source: ZoomInfo release, Dec 10 2026."
+    }
+  }
+}

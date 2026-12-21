@@ -1,0 +1,212 @@
+{
+  "output": "deal-decoded-appdirect-harbr.mp4",
+  "palette": "navy",
+  "episode": "#011",
+  "tickers": "APPDIRECT / HARBR",
+  "ticker_items": [
+    "APPDIRECT > HARBR DATA",
+    "PRICE NOT DISCLOSED",
+    "ANNOUNCED DEC 15, 2026",
+    "MCP INTERFACE FOR AI AGENTS",
+    "HARBR KEEPS ITS BRAND",
+    "16M APPDIRECT SUBSCRIBERS"
+  ],
+  "durations": [
+    7,
+    13,
+    10,
+    20,
+    10,
+    10,
+    16
+  ],
+  "scenes": {
+    "hook": {
+      "kicker": "ANNOUNCED · DEC 15, 2026",
+      "buyer": "APPDIRECT",
+      "verb": "IS BUYING",
+      "target": "HARBR DATA",
+      "value": 16,
+      "value_prefix": "",
+      "value_suffix": "M SUBSCRIBERS",
+      "decimals": 0,
+      "tags": [
+        "PRICE NOT DISCLOSED",
+        "AI AGENTS + DATA"
+      ],
+      "line": "A marketplace where AI agents can find and use data."
+    },
+    "buyer": {
+      "label": "01 / THE BUYER",
+      "name": "APPDIRECT",
+      "verb": "RUNS A",
+      "what": "SOFTWARE MALL",
+      "sub": "AGENTIC COMMERCE PLATFORM",
+      "visual": {
+        "type": "tiles",
+        "items": [
+          {
+            "label": "1,000+ PROVIDERS",
+            "icon": "store"
+          },
+          {
+            "label": "14,000 ADVISORS",
+            "icon": "person"
+          },
+          {
+            "label": "16M SUBSCRIBERS",
+            "icon": "globe"
+          }
+        ]
+      },
+      "line": "Its next shoppers: AI agents.",
+      "stat": {
+        "at": 5.0,
+        "big": "16M",
+        "l1": "subscribers",
+        "l2": "across AppDirect marketplaces"
+      }
+    },
+    "target": {
+      "label": "02 / THE TARGET",
+      "name": "HARBR DATA",
+      "verb": "SELLS",
+      "what": "DATA, WITH RULES",
+      "visual": {
+        "type": "flow",
+        "right": [
+          "DATA",
+          "APIS",
+          "DASHBOARDS"
+        ],
+        "hub": "H",
+        "hub_label": "GOVERNED ACCESS",
+        "blocked_label": "NO ACCESS"
+      },
+      "line": "Customers include Moody's. An MCP plug lets AI agents in, under the same rules.",
+      "callout": {
+        "at": 6.0,
+        "kicker": "MCP INTERFACE",
+        "text": [
+          "AI agents can find and use data products",
+          "under the same governance controls."
+        ]
+      }
+    },
+    "hypothesis": {
+      "title": "WHY 1 + 1 > 2",
+      "cards": [
+        {
+          "at": 0.6,
+          "head": "DATA IS AI FUEL",
+          "body": "The release calls data an increasingly important input for AI."
+        },
+        {
+          "at": 6.5,
+          "head": "DISTRIBUTION",
+          "body": "Harbr's data products get AppDirect's storefronts and 14,000 advisors."
+        },
+        {
+          "at": 12.0,
+          "head": "THE AI BET",
+          "body": "My read: the next big shopper isn't a person. It's an agent."
+        }
+      ]
+    },
+    "you": {
+      "title": [
+        "YOUR AI ASSISTANT",
+        "NEEDS REAL DATA"
+      ],
+      "token": "AI",
+      "nodes": [
+        {
+          "title": "YOUR QUESTION",
+          "tag": "MARKET REPORT"
+        },
+        {
+          "title": "LICENSED DATA",
+          "tag": "CHECKED OUT"
+        },
+        {
+          "title": "THE ANSWER",
+          "tag": "AUDITED",
+          "final": true
+        }
+      ],
+      "threat": "SCRAPED GUESS",
+      "line": "Illustrative: the agent checks data out properly, with a record of who used what."
+    },
+    "watching": {
+      "rows": [
+        {
+          "title": "INTEGRATION",
+          "pill": "CLOSE: TBD",
+          "body": "Harbr keeps its brand. AppDirect also bought Tackle, vCom and PartnerStack."
+        },
+        {
+          "title": "TRUST",
+          "risk": true,
+          "body": "If agents buy data, the audit trail is the product."
+        }
+      ],
+      "big": [
+        "WHO CHECKS",
+        "THE AGENT?"
+      ],
+      "foot": "TERMS NOT DISCLOSED  //  NO SYNERGY TARGETS"
+    },
+    "card": {
+      "header": "APPDIRECT  >  HARBR DATA",
+      "rows": [
+        [
+          "VALUE",
+          [
+            "Price not disclosed"
+          ]
+        ],
+        [
+          "STRUCTURE",
+          [
+            "Acquisition announced Dec 15, 2026",
+            "Terms not disclosed · no premium disclosed"
+          ]
+        ],
+        [
+          "OWNERSHIP",
+          [
+            "Harbr keeps its brand within AppDirect"
+          ]
+        ],
+        [
+          "CUSTOMERS",
+          [
+            "Harbr: Moody's, other data providers,",
+            "enterprises and governments"
+          ]
+        ],
+        [
+          "SCALE",
+          [
+            "AppDirect: 1,000+ providers",
+            "14,000 advisors · 16M subscribers"
+          ]
+        ],
+        [
+          "LEADERSHIP",
+          [
+            "Marvin Reynolds (Harbr CCO)",
+            "becomes head of Harbr Data"
+          ]
+        ],
+        [
+          "CLOSE",
+          [
+            "Closing status not stated"
+          ]
+        ]
+      ],
+      "caveat": "No synergy targets disclosed. Company statements. Source: AppDirect release, Dec 15 2026."
+    }
+  }
+}
