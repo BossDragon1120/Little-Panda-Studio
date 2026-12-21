@@ -19,6 +19,7 @@ The script turns the photo the right way up, **removes all metadata** (including
 | `cat-and-smoothie.jpg` | Knowledge graph cat whodunit (AI Concepts #7) |
 | `church-golden-hour.jpg` | Handoverism (AI Concepts #4) |
 | `cliffs-and-water.jpg` | Single-player vs multiplayer carousel (`PALETTE=cliffs`) |
+| `ferry-building-market.jpg` | Agentic memory video (AI Concepts #10); cropped to keep the clock tower |
 | `fort-mason-pier.jpg` | Post-quantum cryptography (AI Concepts #6) |
 | `mushrooms.jpg` | 7 Powers book explainer video |
 | `pink-dahlia.jpg` | Hobbling (AI Concepts #5) |
