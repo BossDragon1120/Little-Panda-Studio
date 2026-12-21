@@ -294,7 +294,7 @@ def s_live(d, t):
 def s_why(d, t):
     pill(d, L, 326, '4  WHY BOTH?', AI, 1, MB(26), h=52)
     T(d, (L, 384), 'THINK + DO', fit(D, 'THINK + DO', R - L, 130), INKC, 1)
-    txt(d, (L, 548), 'The paper tried 3 ways. Only one worked well.', SB, 34, AI)
+    txt(d, (L, 548), 'The 2022 paper compared 3 ways:', SB, 34, AI)
     rows = (('THINK ONLY', 'Answers from memory.', 'Can make up facts.', False, PURP),
             ('ACT ONLY', 'Searches with no plan.', 'Gets lost, repeats itself.', False, AI),
             ('THINK + ACT', 'Plans, checks, adjusts.', 'Then answers. = ReAct', True, GRN))
