@@ -14,7 +14,10 @@ Story: Mia (made up) is a new hire. Her boss asks for "a ReAct agent by Friday",
   7 the twist: they work together (React = the screen, ReAct = the thinking behind it)
   8 cheat sheet + memory trick + comment ask
 
-Look: house frosted panel over Dana's ginkgo leaves photo, leaves only (no shoes), same crop as the pipeline-terms video:
+Look: house frosted panel over Dana's Golden Gate photo (v2, 2026-12-21), zoomed 1.37x and shifted so the bridge tower shows big
+above the panel:
+  python3 -c "from PIL import Image; im=Image.open('assets/photos/golden-gate-rocks-clouds.jpg'); s=1920/im.height*1.37; r=im.resize((int(im.width*s),int(im.height*s)),Image.LANCZOS); t=min(max(0,int(.29*r.height-90)),r.height-1920); r.crop((0,t,1080,t+1920)).save('/tmp/bg.jpg')"
+v1 used the ginkgo leaves photo, leaves only (no shoes), same crop as the pipeline-terms video:
   python3 -c "from PIL import Image; im=Image.open('assets/photos/ginkgo-leaves-sneakers.jpg'); h=int(im.height*0.70); w=int(h*1080/1920); l=(im.width-w)//2; im.crop((l,0,l+w,h)).resize((1080,1920),Image.LANCZOS).save('/tmp/bg.jpg')"
 Render:
   BG=/tmp/bg.jpg python3 shared/skills/course-explainer-video/course_explainer.py <this file> render
