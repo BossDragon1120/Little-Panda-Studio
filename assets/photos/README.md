@@ -28,3 +28,4 @@ The script turns the photo the right way up, **removes all metadata** (including
 | `golden-gate-footbridge.jpg` | Webhooks vs. polling (AI Concepts carousel + video, draft) |
 | `braided-bread.jpg` | Databases for AI video (Maya's bakery story), rotated 90 degrees |
 | `fairy-light-tree.jpg` | RAG training video (Leo's bike shop story, draft) |
+| `ferris-wheel-bay.jpg` | METR scale training video (draft) |

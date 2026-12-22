@@ -1,21 +1,25 @@
-"""AI Concepts training video: the METR scale (time horizon) (draft v1, 2026-12-22).
+"""AI Concepts training video: the METR scale (time horizon) (draft v2, 2026-12-22).
 
 Dana's ask: "I'd like to make one on the Mertz scale" (confirmed: METR's scale).
-House rules: no opening quiz, one running story, no call to action, explain every word on screen, big text, bigger panel,
+v2 (Dana, 2026-12-22): the made-up character is gone, everything else is the same.
+House rules: no opening quiz, no call to action, explain every word on screen, big text, bigger panel,
 topic name big, animated first frame.
 
-Story: Nina (made up) reads "AI hits 40 hours" and plans to hand AI her whole work week.
-  1 hook: the headline, Nina's plan, NOT QUITE stamp
+Story: the headline "AI hits 40 hours" sounds like AI can do a whole work week. It doesn't mean that.
+  1 hook: the headline, what it sounds like, NOT QUITE stamp
   2 who METR is, and the idea: a ruler marked in human time
   3 step 1: time the humans (five real tasks from METR's paper)
   4 step 2: test the AI, find the task size where it succeeds half the time
   5 the climb: 2 seconds (2019) to about 40 hours (2026)
   6 three things 40 hours does NOT mean
   7 how sure is METR: the range is 13 to 2,645 hours
-  8 back to Nina + cheat sheet (ends on the takeaway)
+  8 cheat sheet (ends on the takeaway)
 
 Colors: human time = blue, AI = orange, on every scene.
-Photo: Dana's cliffs-and-water, zoomed 1.12x so the peak shows above the panel:
+Photo (v2, 2026-12-22): Dana's Ferris wheel over the bay, shifted up so the whole wheel shows above the panel. The trees at the
+bottom come from their own place in the same photo; the join is a soft blend in the trees, behind the panel:
+  python3 -c "from PIL import Image; im=Image.open('assets/photos/ferris-wheel-bay.jpg').convert('RGB'); top=im.crop((237,740,1317,1920)); bg=im.crop((237,0,1317,1920)); m=Image.new('L',(1,1180),255); [m.putpixel((0,y),int(255*(1175-y)/95) if y<1175 else 0) for y in range(1080,1180)]; bg.paste(top,(0,0),m.resize(top.size)); bg.save('/tmp/bg.jpg',quality=93)"
+v1 used cliffs-and-water, zoomed 1.12x so the peak shows above the panel:
   python3 -c "from PIL import Image; im=Image.open('assets/photos/cliffs-and-water.jpg').convert('RGB'); s=1920/im.height*1.12; r=im.resize((int(im.width*s),int(im.height*s)),Image.LANCZOS); l=int((r.width-1080)*.62); r.crop((l,60,l+1080,1980)).save('/tmp/bg.jpg')"
 Render:
   BG=/tmp/bg.jpg python3 shared/skills/course-explainer-video/course_explainer.py <this file> render
@@ -112,18 +116,17 @@ def s_hook(d, t):
     n = int(round(4 + 36 * ease((t - 0.3) / 1.6)))
     T(d, (L + 14, 738), f'AI HITS {n} HOURS', fit(D, 'AI HITS 40 HOURS', R - L - 220, 124), WHITE, 1, 'lm')
     clock(d, R - 84, 718, 80, t, AI, 1, 5)
-    # Nina's plan
+    # what the headline sounds like
     a = 1
-    d.ellipse((L - 6, 900, L + 66, 972), fill=C(HUM, a)); T(d, (L + 30, 937), 'N', D(40), WHITE, a, 'mm')
-    d.rounded_rectangle((L + 86, 886, R + 14, 1040), 26, fill=C(WHITE, a), outline=C(HUM, a), width=3)
-    txt(d, (L + 112, 908), typed('"40 hours? That\'s my whole week.', t, -0.2), SB, 36, INKC, a, R - L - 130)
-    txt(d, (L + 112, 966), typed('AI can do my job. I\'m off to the beach!"', t, 1.2), SB, 36, INKC, a, R - L - 130)
+    d.rounded_rectangle((L - 14, 886, R + 14, 1040), 26, fill=C(WHITE, a), outline=C(HUM, a), width=3)
+    txt(d, (L + 14, 908), typed('40 hours? That\'s a whole work week.', t, -0.2), SB, 40, INKC, a, R - L - 28)
+    txt(d, (L + 14, 966), typed('So AI can do your job while you hit the beach!', t, 1.2), SB, 40, INKC, a, R - L - 28)
     stamp(d, MID + 150, 1090, 'NOT QUITE', REDC, prog(t, 3.6, 0.25), 76)
     card(d, 1180, 1410, AI, 1)
     txt(d, (L + 6, 1210), 'METR really did say 40.', SB, 44, INKC, 1, R - L - 12)
     a = prog(t, 4.3, 0.4)
-    txt(d, (L + 6, 1270), 'But it doesn\'t mean what Nina', SB, 44, AI, a, R - L - 12)
-    txt(d, (L + 6, 1330), 'thinks it means.', SB, 44, AI, a, R - L - 12)
+    txt(d, (L + 6, 1270), 'But it doesn\'t mean what it', SB, 44, AI, a, R - L - 12)
+    txt(d, (L + 6, 1330), 'sounds like.', SB, 44, AI, a, R - L - 12)
 
 
 def s_who(d, t):
@@ -232,7 +235,7 @@ def s_climb(d, t):
 
 
 def s_not(d, t):
-    head(d, '5  NINA\'S MISTAKE', REDC, '40 HOURS IS NOT...', 'Three easy ways to misread the score:')
+    head(d, '5  THE MIX-UP', REDC, '40 HOURS IS NOT...', 'Three easy ways to misread the score:')
     rows = (('1. HOW LONG AI WORKS', 'It\'s the size of the task in human time.', 'The AI often finishes much faster.'),
             ('2. A PROMISE', 'At 40 hours it succeeds about half', 'the time. That\'s a coin flip.'),
             ('3. EVERY KIND OF JOB', 'The tests are mostly coding, with clear', 'goals. Real jobs are messier.'))
@@ -293,9 +296,8 @@ def s_end(d, t):
     a = prog(t, 2.4, 0.4)
     if a > 0:
         d.rounded_rectangle((L - 14, 1040, R + 14, 1220), 24, fill=C(WHITE, a * 0.94), outline=C(HUM, a), width=3)
-        d.ellipse((L + 4, 1094, L + 76, 1166), fill=C(HUM, a)); T(d, (L + 40, 1131), 'N', D(40), WHITE, a, 'mm')
-        txt(d, (L + 100, 1096), 'Nina now hands AI one task at a time.', SB, 36, INKC, a, R - L - 110, 'lm')
-        txt(d, (L + 100, 1156), 'Then she checks its work.', SB, 36, GRN, prog(t, 3.1, 0.4), R - L - 170, 'lm')
+        txt(d, (L + 14, 1096), 'Best use: hand AI one task at a time.', SB, 40, INKC, a, R - L - 28, 'lm')
+        txt(d, (L + 14, 1156), 'Then check its work.', SB, 40, GRN, prog(t, 3.1, 0.4), R - L - 100, 'lm')
         tick(d, R - 48, 1138, GRN, prog(t, 3.4, 0.3), 1.2)
     T(d, (MID, 1290), 'A bigger task.', fit(D, 'A bigger task.', R - L, 72), INKC, prog(t, 4.0, 0.3), 'mm')
     T(d, (MID, 1372), 'Not a replacement for your week.', fit(D, 'Not a replacement for your week.', R - L, 60), AI, prog(t, 4.5, 0.3), 'mm')
