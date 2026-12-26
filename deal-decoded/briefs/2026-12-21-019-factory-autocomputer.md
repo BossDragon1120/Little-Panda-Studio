@@ -20,7 +20,7 @@ Factory, which makes AI coding agents called Droids for large companies, acquire
 
 ## What I'm watching
 
-- **Proof.** "90–95% of frontier at a fraction of the cost" is a goal, not a result. Watch for customer numbers.
+- **Proof.** Reaching 90–95% of frontier capability at a fraction of the cost is a goal, not a result. Watch for customer numbers.
 - **Talent.** This is a small team buy built around Singhal. Can Factory keep him while also absorbing Lumetric, Typedef and HumanLayer?
 
 ## Fact-check notes
