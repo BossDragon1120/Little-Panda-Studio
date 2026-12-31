@@ -2,7 +2,7 @@
 
 ## The deal
 
-Elias Neocleous & Co, a law firm in Cyprus, announced it is buying the technology and intellectual property of MyNomos.ai, a Cyprus-built AI tool that helps lawyers research Cypriot law and organize legal knowledge. The firm is folding it into NEOLAW.AI, the AI platform it runs for its own lawyers. Think of a restaurant that stops renting its kitchen equipment and buys the inventor's workshop instead.
+Elias Neocleous & Co, a law firm in Cyprus, announced it is buying the technology and intellectual property of MyNomos.ai, a Cyprus-built AI tool that helps lawyers research Cypriot law and organize legal knowledge. The firm is folding it into NEOLAW.AI, the AI platform it runs for its own lawyers. Think of a restaurant with its own kitchen buying a local inventor's best oven, and hiring the inventor too.
 
 ## Deal facts
 
